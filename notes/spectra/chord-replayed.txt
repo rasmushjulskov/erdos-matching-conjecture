@@ -1,0 +1,65 @@
+NOTE: Baseline dual replay recorded prior to commit 936c2d0 (which added the
+defensive k >= 5 guard in notes/chord/bounds.py and notes/chord/exact/limits.py,
+so those two source digests below differ from the release tree). Authoritative
+post-guard re-verification of all 6,383 witnesses runs in .github/workflows/ci-witnesses.yml.
+
+Finite matching certificates, 20 December 2026
+The saved covering has 6383 pieces. The first covering had 6416.
+Archive and extracted manifest, SHA-256
+8eaf259b38cd0e23a6146f3208f00cb00666da73d089278700bd4e84502af809  finite-matching-witnesses.zip
+1f2742a4bc36d98bdf9e04976c33b0b6ae1beef752a87458ce9df6e19cf02553  WITNESSES.sha256
+c888b5208511393a193a2de38b8560f082a494518f8275bb53ff5e57a0ad6609  notes/chord/exact/cover.txt
+
+Python and python-flint, extracted factors
+python3 -u notes/chord/inventory.py all witnesses/four witnesses/bulk witnesses/star
+PASS hashes on extracted packet
+complete all low grid 441 lines 436 rectangles 105 minimum 1.09511191151e-08
+complete all high grid 441 lines 314 rectangles 26 minimum 3.61604594133e-06
+complete all middle grid 441 lines 408 rectangles 82 minimum 2.40542308141e-09
+complete all far grid 441 lines 369 rectangles 98 minimum 1.18283351013e-07
+complete all small grid 441 lines 174 rectangles 105 minimum 6.92678419663e-08
+complete all medium grid 441 lines 311 rectangles 430 minimum 1.03312947921e-09
+complete all large grid 441 lines 318 rectangles 120 minimum 7.41914465304e-09
+PASS solver-free all 6383 strict signs and exact coverage 1803.6
+
+Python 3.12.8 with -S, integer checks on the original raw files
+The three counts on each certified line give grid, strips and rectangles.
+./notes/chord/exact/run.sh four witnesses/four
+certified four low 21 82 0 floor(minimum * 10^15) 1258879844 degrees {0: 74, 10: 29}
+certified four high 21 20 0 floor(minimum * 10^15) 3736043965612 degrees {0: 30, 10: 11}
+certified four middle 21 71 0 floor(minimum * 10^15) 60157784465 degrees {0: 58, 10: 34}
+certified four far 21 74 0 floor(minimum * 10^15) 95663062639 degrees {0: 60, 10: 35}
+certified four small 21 6 0 floor(minimum * 10^15) 226209261 degrees {0: 21, 9: 6}
+certified four medium 21 7 0 floor(minimum * 10^15) 63002316324 degrees {0: 23, 9: 5}
+certified four large 21 6 0 floor(minimum * 10^15) 47270713677 degrees {0: 21, 9: 6}
+PASS four low,high,middle,far,small,medium,large 413 signs and coverage in 49 seconds
+./notes/chord/exact/run.sh bulk witnesses/bulk
+certified bulk low 420 354 105 floor(minimum * 10^15) 10951120 degrees {0: 466, 6: 105, 10: 308}
+certified bulk high 420 294 26 floor(minimum * 10^15) 3616045941 degrees {0: 425, 5: 26, 10: 289}
+certified bulk middle 420 337 82 floor(minimum * 10^15) 2405423 degrees {0: 428, 6: 82, 10: 329}
+certified bulk far 420 295 98 floor(minimum * 10^15) 118283351 degrees {0: 441, 6: 98, 10: 274}
+PASS bulk low,high,middle,far 3271 signs and coverage in 1070 seconds
+./notes/chord/exact/run.sh star witnesses/star
+certified star small 420 168 105 floor(minimum * 10^15) 69432054 degrees {0: 420, 6: 105, 9: 168}
+certified star medium 420 304 430 floor(minimum * 10^15) 1033133 degrees {0: 442, 6: 430, 9: 282}
+certified star large 420 312 120 floor(minimum * 10^15) 7419144 degrees {0: 452, 6: 120, 9: 280}
+PASS star small,medium,large 2699 signs and coverage in 3487 seconds
+
+Matching digests for the arithmetic sources of both replays
+44650f41b3d135a43b1041d257de3817b80a404cb1d89736110e90a7cf0f3251  notes/chord/algebra.py
+80fdb35fdde28f3a14f8fdf4be798379365449f0f912b182967e228f0eef38c4  notes/chord/bounds.py
+e00a895caec321805af187792c96c54c8045ba2ce1e393ec57a0fd4db857e58c  notes/chord/exact/check.py
+15255bef098d6e28df0465f7a3932d87455b0087e8b615aab7e84528fb9a30b7  notes/chord/exact/dyadic.py
+f4640c107c7e00fede3565896b58a67ada576439aeae15e09492d4dd0d85e888  notes/chord/exact/grams.py
+a8fce7a3e97674ca58f46e5f7dcac018b70f7fab01946e635934d54968351acc  notes/chord/exact/inputs.py
+9ac95622c8ccd8b896ce0481ad97545b435fd345237c9e2273d3ecd8e7e7932b  notes/chord/exact/limits.py
+a19bca2e85b43cd6c2c174626120d85267194ebd53d89b4a6f85ae08d06bdd41  notes/chord/exact/sumcheck.py
+31f8b942d137394b638e758fb5c9341ce2647e5a1bd34cecd7173d4dd15f993c  notes/chord/exact/verify.py
+23385a9479f246e44bbed9ff0d76d71bd4093948d1b53c5424bee3e579245496  notes/chord/graph.py
+31b63155f86a8f41046eb835f808c30743b15e30e53cc8c32ddebd59268cbad5  notes/chord/inventory.py
+ba57d4ccf23a62665341607e8bc4b07da71f36481a35c425b8f1f4304976919d  notes/chord/links.py
+0bbbe16aa165ea4418b4e668b3fd716d31720a397cc95a69cecbc3b630420bb0  notes/chord/marked.py
+b6a3111d751c77f169f3d3476985eb3a75173079532a3f9c8f1e45df57724465  notes/chord/model.py
+10b445139cdd85cd63a86fe18bba6f83b7adaaf8fd251ee5384bd58fbe32eedc  notes/chord/sampling.py
+9465c13e649a5c65c359307709c1d08463ea03256879093df411ac0dbe52c45b  notes/chord/standalone.py
+cfdbfe119bdd054297fef1447b919d5c9b5ffcea06621d7dd43731218fa5f873  notes/chord/traces.py

@@ -1,0 +1,46 @@
+{"version": "0.1.0",
+ "sandboxed": true,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "kernel_reports":
+  {"nanoda": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+   "con-ron": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+   "Lean default": {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+  "export_solution":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "export_challenge":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "config":
+  {"theorem_names":
+   ["Erdos1020.erdos_1020_one", "Erdos1020.erdos_1020_boundary"],
+   "solution_module": "Solution",
+   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+   "external_kernels":
+   {"nanoda": ["/home/verifier/toolchain/bin/nanoda_bin"],
+    "con-ron":
+    ["/home/verifier/toolchain/bin/con-ron", "--jobs=1", "--verified"]},
+   "definition_names": [],
+   "challenge_module": "Challenge"},
+  "compare_statements":
+  {"output":
+   {"str":
+    {"string":
+     "Const does not match between challenge and target 'Erdos1020.f'"}},
+   "judgement": "failure"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_solution":
+  {"output":
+   {"proc":
+    {"stdout":
+     "✔ [1545/1549] Built MatchingSpec (317ms)\n⚠ [1547/1549] Built Solution (296ms)\nwarning: Solution.lean:6:32: Variable name `hr` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hr\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Solution.lean:7:5: Variable name `hrk` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hrk\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Solution.lean:13:37: Variable name `hr` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hr\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Solution.lean:13:58: Variable name `hk` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hk\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nBuild completed successfully (1549 jobs).\n",
+     "stderr": ""}},
+   "judgement": "success"},
+  "build_challenge":
+  {"output":
+   {"proc":
+    {"stdout":
+     "⚠ [1545/1547] Built Challenge (346ms)\nwarning: Challenge.lean:60:8: declaration uses `sorry`\nwarning: Challenge.lean:68:8: declaration uses `sorry`\nBuild completed successfully (1547 jobs).\n",
+     "stderr": ""}},
+   "judgement": "success"}},
+ "judgement": "failure"}

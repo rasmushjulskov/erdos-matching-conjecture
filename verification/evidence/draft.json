@@ -1,0 +1,32 @@
+{
+  "scope": "local source, configuration and draft metadata checks only",
+  "revision": "c18d9ea8e9c24a9e334bc0e6c0900b241162ea92",
+  "metadata_sha256": "2c6d91e3372ff96307ef6fec3374c703f31813175e0c72577ef2a5c0024fdf7d",
+  "cases": {
+    "files_checked": 3,
+    "theorems": [
+      "Erdos1020.erdos_1020_one",
+      "Erdos1020.erdos_1020_boundary"
+    ],
+    "solution_present": true,
+    "challenge_lines": 73,
+    "challenge_bytes": 2554,
+    "toolchain": "v4.37.1",
+    "manifest_packages": 9
+  },
+  "full": {
+    "files_checked": 3,
+    "theorems": [
+      "Erdos1020.erdos_1020"
+    ],
+    "solution_present": false,
+    "challenge_lines": 65,
+    "challenge_bytes": 2138,
+    "toolchain": "v4.37.1",
+    "manifest_packages": 9
+  },
+  "draft_blockers": [
+    "repository root has no conventional licence file (LICENSE, LICENCE, COPYING, UNLICENSE, or OFL)"
+  ],
+  "registry": "not submitted"
+}

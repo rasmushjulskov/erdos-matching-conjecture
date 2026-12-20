@@ -1,0 +1,300 @@
+\section{Certification over the whole parameter domain}\label{sec:verification}
+
+The programs under \code{notes/chord} implement the following
+calculation. This section separates the mathematical implication
+of a certificate from the numerical problem of finding one.
+
+\begin{checkstatement}\label{cert:full}
+For each \(k\ge4,r\ge3\), the moment systems of
+Sections~\ref{sec:moment}--\ref{sec:four} have a strictly negative
+certificate in every region of Table~\ref{tab:regions}, using the
+three indicated subdivisions of its last row.
+\end{checkstatement}
+
+\subsection{The sign test}
+
+Write \(M_j(z)\) for the symmetric matrices, including scalar
+inequalities as matrices of size one, and \(q_i(z)=0\) for the
+equalities. Here \(z\) is the list of moments. For arbitrary
+rectangular factors \(R_j\) and real coefficients \(a_i'\) any
+feasible assignment satisfies
+\begin{equation}\label{eq:sos}
+ 0\le \sum_j\tr(R_jR_j^T M_j(z))+\sum_i a_i' q_i(z)
+      =d_{\varnothing}+\sum_{p\ne\varnothing}d_p z^p .
+\end{equation}
+An off-diagonal entry stored once has multiplicity two. With
+\(\abs{z^p}\le B_p\), a strict upper bound
+\(d_{\varnothing}+\sum_{p\ne\varnothing}B_p|d_p|<0\)
+excludes feasibility. If the coefficient of \(v\) is negative,
+its contribution may instead use its proved lower bound.
+
+There is no need to identify the linear relations between all
+products of moments in the numerical search. We relax each distinct
+monomial to an independent coordinate. A numerical semidefinite
+solver suggests dual weights. Corrections of the linear dual
+equations and a matrix factorization give candidate factors in
+\eqref{eq:sos}. All these steps may be inexact. The verification
+multiplies the factors back out and accounts for every residual
+coefficient in the original inequalities. Its conclusion uses no
+solver tolerance or floating-point eigenvalue.
+
+\subsection{Bounding the monomials}
+
+Take \(C_0=5/2,\ V_0=9/4\) for \(\abs{c_i}\) and \(v\).
+For \(k\ge5\) these follow from \(f\le5/4,\ b\ge1/3,
+1/3\le\mu\le2/3\) and \eqref{eq:scalar}. Sharper choices are
+allowed only after checking \(C_u,J_u\le C_0\) and either the
+variance bound or the region endpoint \(v\le V_0\).
+For \(j\ge2\), \(\abs{S_j}\le C_0^{j-2}V_0\).
+
+For \(d=2,4,6,8\) put \(w_0=5V_0/4\). Bound \(\E\abs L^d\)
+by the sum of \(w_0^j C_0^{d-2j}\) over all partitions of a
+\(d\)-set into \(j\) blocks without singleton blocks, summed over
+\(j\). Likewise bound \(\E P_2^{d/2}\) by this summand over all
+partitions of a \((d/2)\)-set. The comparison with independent
+draws in Lemma~\ref{lem:first} applies in both cases. In the
+independent expansion, partition factors by equality of the draw
+positions. There are at most \(r^j\) ways to choose the positions,
+and \(r\E_i c_i^2=fv\le w_0\). These arguments work for both
+layers. Use the larger of the two bounds rounded up, denoted \(M_d\).
+
+For any product of local powers of total degree \(d\), use
+\(\abs{P_j}\le P_2^{j/2}\) for \(j\ge2\), then H\"older's inequality
+with \(\abs L^d,P_2^{d/2}\). For odd \(d\) apply Cauchy--Schwarz
+between the adjacent even orders, using \(M_0=1\).
+We have \(\norm J_2\le1/2\), \(\norm{U-u}_2\le1/(2b)\)
+and \(\abs u\le x\) by \eqref{eq:delta}, so \(\norm U_2\le2\).
+A moment with one field and local degree \(d\) is bounded by
+\(2\sqrt{M_{2d}}\), and one with two fields and no powers by 4.
+First projection and disjoint bilinear forms use the product of
+the two norm bounds since the relevant operators are contractions.
+
+For the conditional moments, a factor 4 suffices for conditioning
+on zero or one mark. Indeed \(D\ge(1-y)^r\ge8/27,\ E\ge1/3\)
+and \(T_1=E(1-y)/(1-y+xy)\ge8/27\) for \(k\ge5\).
+For the mark power \(h\) include \(C_0^h\).
+For the mark power sums \(M_j\) of Section~\ref{sec:marked} (distinct
+from the moment ceilings \(M_d\) above), \(|M_j|\le C_0^j\) since \(s_0\le1\).
+The count covariance is at most one by Cauchy--Schwarz. All
+probability variables are bounded by one. Products of unknowns
+use products of their bounds, rounded up. Some of these bounds
+are also explicit inequalities in the system.
+
+For \(k=4\), take the initial \(C_0,V_0\) without sharpening them.
+Here \(f\le4/3\), giving
+\(\abs{c_i}\le(4/3)\cdot .61/.39<5/2\) and
+\(fv\le(4/3)/(4\cdot.39^2)<5V_0/4\).
+The centred norm of \(U\) is at most \(1/(2\cdot.39)\),
+and \(\abs u\le3(4/9-.39)/.39\), giving \(\norm U_2<2\).
+Section~\ref{sec:four} gives the required conditioning probabilities.
+
+\subsection{Four domains, including the two unbounded directions}
+
+The grid consists of \(4\le k\le24,\ 3\le r\le23\).
+The first infinite strip varies \(x=1/(k-1)\) with \(k\ge25\)
+at each fixed \(3\le r\le23\). The second varies \(y=1/r\)
+with \(r\ge24\) at each fixed \(4\le k\le24\).
+The corner is \(0<x,y\le1/24\). The system uses only \(x,y,b,B\),
+\((B-b)/\rho\) and the two analogous smaller-rank weights
+\(b(k,t),b(m,t)\) as parameters. Its coefficients are obtained by
+addition, subtraction, multiplication and inversion starting from
+these parameters and rational constants.
+
+At a fixed point all inputs are rational by \eqref{eq:weights}.
+On a line, use
+\begin{equation}\label{eq:lineD}
+ D(k,r)=\prod_{i=1}^{k-1}\left(1-\frac1{k-iy}\right)
+       =\prod_{i=0}^{r-1}\left(1-\frac{y}{1+xyi}\right).
+\end{equation}
+Use the first product for fixed \(k\), the second for fixed \(r\).
+For \(D(m,r)\) the second replaces \(x\) by \(x/(1-x)\). A factor
+changes by \(x^2 y^2 i/((1+xyi)(1-x+xyi))\). Telescope to obtain
+\((B-b)/\rho\) without division by \(x\) at zero.
+
+Map the line segment to \([-1,1]\) using the variable \(m_0+h z\).
+The program encloses the scalar Taylor coefficients through order
+\(d-1\) at \(m_0\), then encloses the order \(d\) coefficient with
+centre anywhere in \(m_0+[-h,h]\) and the same slope \(h\).
+This gives a Taylor polynomial with a last coefficient enclosing
+the Lagrange remainder divided by \(z^d\). Nonfinite enclosures
+invalidate the check. For a verified fraction \(0<q\le1\), keep the
+integer denominators whose reciprocals lie in
+\([m_0-hq,m_0+hq]\), using exact ceiling and floor and allowing an
+infinite upper endpoint. The remaining denominator intervals are
+handled recursively. Single denominators can also be checked directly.
+
+\subsection{Enclosing the two-parameter corner}
+
+Here \(Y=y\) or \(Y=y/(1-y)\le1/23\). For \(r'=1/Y\) an integer,
+put \(F_j(Y)=Y\sum_{i=0}^{r'-1}(iY)^j\). Telescoping powers gives
+\[
+ F_0=1,\qquad
+ (j+1)F_j=1-\sum_{i<j}\binom{j+1}iY^{j-i}F_i .
+\]
+Write \(d'=D(k,r'),\ D'=D(m,r')\). Expanding the logarithms in
+the second product of \eqref{eq:lineD} gives
+\begin{align}
+ \log d'&=-\sum_{j\ge0}\frac{Y^j}{j+1}
+              +\sum_{j\ge1}x^j W_j,\qquad
+ W_j=\frac{(-1)^{j+1}F_j(Y)}{j}\sum_{i=1}^j(1-Y)^{-i},\notag\\
+ H'&=\frac{\log D'-\log d'}{x^2}
+       =\sum_{j\ge1}x^{j-1}W_j\sum_{i=1}^j(1-x)^{-i}.
+ \label{eq:series}
+\end{align}
+Keep all terms through \(j=25\). At the desired points
+\(0\le F_j\le1\) and \(x/((1-x)(1-Y))\le1/22\).
+The omitted tails are bounded respectively by
+\(2\sum_{j\ge26}22^{-j}\) and \(24\sum_{j\ge26}j22^{-j}\),
+each below \(2^{-90}\). Also \(\abs{H'}<2\). Put \(z=x^2 H'\),
+so \(\abs z<1/200\). Use \(D'=d'\exp z\) and
+\[
+ (D'-d')/x^2=d'H'\sum_{j\ge0}z^j/(j+1)! .
+\]
+In the latter sum keep \(0\le j\le14\), with another tail of
+magnitude below \(2^{-90}\). The routine \code{tail\_check} in
+\code{corner.py} verifies these elementary estimates.
+
+No bound on derivatives of the omitted tails is required.
+For any integer parameter pair in a rectangle, choose three
+\emph{constants} in the stated error intervals to give exact equality
+there, for each required \(Y\). Keep these constants fixed along
+every Taylor path and enclose all possible choices by ball arithmetic.
+This produces a family of analytic expressions of which some member
+has the desired values at the chosen point.
+
+Map each rectangle affinely to \([-1,1]^2\) with coordinates \(z,w\).
+In direction \((1,s')\) the order \(j\) Taylor term is a polynomial
+of degree at most \(j\) in \(s'\). Interpolate the coefficients by
+interval matrix inversion on \(j+1\) distinct rational slopes.
+For the order \(d\) remainder, use directions with both coordinates
+in \([-1,1]\) and centres anywhere in the box. If the absolute
+bound for that coefficient is \(E_0\), the remainder at \((z,w)\)
+is bounded by \(E_0\max(|z|,|w|)^d\), by the one-variable remainder
+theorem on the segment from the centre.
+
+\subsection{Polynomial factors and an integer sign}
+
+Let the factors in \eqref{eq:sos} be polynomials of total degree
+at most \(p\) on the normalized segment or rectangle. Expand the
+entire product with the Taylor coefficients, keeping all high degrees.
+In two variables one may use
+\(z^i w^j\mapsto Z^{i+(d+2p)j}\) for the polynomial part through
+degree \(d-1+2p\). This substitution has no collisions since the
+first exponent is always below \(d+2p\). Each coefficient of a
+nonconstant moment costs its absolute value times \(B_p\), and
+each nonconstant parameter term in the constant column costs its
+absolute value. Keep the sign of the constant coefficient of that
+column. At a smaller verified radius, powers of the radius multiply
+the respective costs. A remainder bound for a scalar entry is charged
+at the sum of absolute coefficients of the corresponding Gram
+weight, times the bound on its moment monomial. Include the factor
+of two on every off-diagonal entry.
+
+Here is the integer version of this test. Let \(F_0=2^{56},P_0=2^{78}\).
+Take arbitrary multiples of \(1/F_0\) for the coefficients of the
+factors and of \(1/F_0^2\) for equality multipliers. Form the Gram
+products over the integers with denominator \(F_0^2\) understood.
+For each scalar Taylor polynomial \(g\) with remainder bound \(E_0\)
+choose an integer polynomial \(a_0\) by rounding down the ball
+midpoints of \(P_0g\), and an integer upper bound \(b_0\) on
+\[
+ P_0 E_0+\sum_{i,j}\abs{P_0g_{ij}-(a_0)_{ij}}.
+\]
+The input entry lies in \((a_0+[-b_0,b_0])/P_0\) on the unit
+square. Multiply every integer Gram weight by the appropriate
+\(a_0\), collecting its monomial column. Charge \(b_0\) times
+the sum of absolute coefficients of that integer weight times
+the column bound. The remaining operations are integer polynomial
+arithmetic. The optional lower substitution for \(v\) uses only
+its polynomial part, when this part is certified negative over
+the square. The error for this column is still charged at the
+original absolute bound. After clearing the positive denominator,
+the final integer upper bound must be strictly negative.
+
+The first verification uses either the integer test or outward
+ball arithmetic for the entire product. The witness files allow
+a second run with no optimizer. The reader \code{standalone.py}
+reconstructs the system and all bounds from the region and the
+parameters. For points it uses integer factors and exact rational
+inputs, and for lines and rectangles the integer polynomial test.
+Its only third-party dependency is python-flint. It shares the
+moment formulas and Taylor enclosure routines with the first
+verification. A separate audit compares the formulas with literal
+set averages over the rationals, including fractional lower rows.
+
+\subsection{Coverage and reproducibility}
+
+Run \code{./notes/chord/replay.sh all} from the root of the supplied
+source tree with assertions enabled. Use \code{SAVE=1} to retain
+the raw factors and run the separate verifier. Detailed dependency
+versions and commands appear in \code{notes/chord/REPLAY.md}.
+Appendix~\ref{sec:integer} gives a second arithmetic method that
+uses only the Python standard library and the raw factors.
+For the one-parameter domains the coverage check sorts the certified
+integer intervals, checks adjacency with no gaps, and requires a
+final interval unbounded above. For rectangles, use rational
+subdivision and check the sum of leaf areas. Independently, every
+vertical slab between consecutive rectangle endpoints must be
+partitioned in height by the rectangles spanning that slab.
+
+\input{results}
+
+The three-row certificate is a different calculation, given in
+Appendix~\ref{sec:three}. The Lean files \code{GraphChord} and
+\code{Selector} check the graph inequality and the combinatorial
+reassignment. The files \code{LastShift}, \code{SelectorBound},
+\code{SelectorCount} and \code{SelectorAverage} check the preservation
+of insertion and layer counts, the exclusion probability
+\eqref{eq:Rsel}, and the averaged bound under the smaller chord.
+The files \code{ChordCut}, \code{ChordMass} and
+\code{ChordInterior} check the fractional trimming, its exact density
+equation, the counting bounds of Corollary~\ref{cor:linkmass} and the
+strict interior bounds for a violation. The file \code{ChordStep}
+derives the ordinary matching bound given two exclusions of such
+violations, for three rows and in the induction from four rows.
+The files \code{EqualityTransfer} and \code{GraphRigidity}
+reduce the classification for \(k\ge3\) to these same inputs and
+the upper-layer classification on the equality line for \(k,r\ge3\).
+They include the reverse shifts and a proof for graphs without
+additional hypotheses.
+
+Using the finite filtration and projection lemmas from \cite{wispi},
+\code{ChordNested} checks mixed-layer norm bounds, including
+\eqref{eq:lift}. The files \code{ChordBand}, \code{ChordProjection},
+\code{ChordMatrix} and \code{ChordJoint} establish the four tests
+\eqref{eq:bands} for arbitrary lists of features, allowing conditional
+randomness and positive semidefinite increases to the covariance.
+The modules from \code{ChordWeights} to \code{ChordExtend} check
+Lemma~\ref{lem:off}'s two conditional restrictions and the positivity
+of the matrices from \eqref{eq:bdrymeasure}, assuming the smaller
+two-layer inequality. The change of sampling order in
+\code{ChordCoupling} and \code{ChordTransport} gives
+\eqref{eq:contraction} for arbitrary label weights in
+\code{ChordContraction}. The files \code{ChordFlux} and
+\code{ChordFirstIdentity} verify \eqref{eq:boundary} and the
+lower bound obtained by dropping its nonnegative term.
+The modules from \code{ChordEquations} through \code{ChordClique}
+establish \eqref{eq:variance}, \eqref{eq:lowerM}, \eqref{eq:clique}
+and \eqref{eq:ve} including \(k=4\). They use the smaller two-layer
+inequality at \((k-1,r)\).
+Finally \code{ChordConclusion} combines the local reductions.
+Its remaining hypothesis \code{AnalyticInput} excludes a pair on
+\eqref{eq:score} which has both a missing upper row and a selected
+exterior upper row. It permits exactly the assumptions
+\eqref{eq:inputs} at \(k\ge4\), and no smaller estimates at \(k=3\).
+The files \code{CertGram} through \code{CertConclusion} establish
+the general implication of the coefficient sign test in
+\eqref{eq:sos}, including the optional use of the lower bound on
+\(v\). The files \code{CertAtlas} and \code{CertRegions} check
+coverage for the 6,383 saved domains and the split into seven moment
+regions. Here the files use rational endpoints translated to Lean
+literals by \code{exact/domains.py}. The one-dimensional check uses
+integer multiplication and consecutive denominator ranges. A
+sequence of horizontal and vertical cuts reconstructs the rectangle
+arrangement. The file \code{CertWindow} reduces the six bounds
+used in this split to scalar estimates, the lower bound on
+\(v\) and the exterior mass gap. The files \code{WeightProduct}
+through \code{CliqueGap} prove the required scalar estimates,
+including \(h>33/125\) and \(e<151/250\), using finite sums.
+The other moment bounds, the remaining analytic
+derivations and the individual sign computations are outside Lean.

@@ -1,0 +1,62 @@
+\section{Equality for arbitrary families}\label{sec:equality}
+
+Suppose \(k\ge3,\ r\ge2,\ n\ge kr\). Shift an extremal family
+and use the coefficient \(p\) of Proposition~\ref{prop:tower}.
+The deficit in the first estimate of \eqref{eq:tower} at \(l+1\)
+is the sum of the two deficits at \(l\). Thus equality at \(n\)
+forces equality in both estimates at every preceding stage.
+At \(N\) this gives equality in \(\LS(k,r)\). For the clique,
+\(p=0\) so there are no later edges. For the star, \(p=1\)
+and the first link is the whole lower star on \([N]\).
+
+Suppose the current link on \([l]\) is the lower star. The part
+of the next link avoiding \(l+1\) is contained in the current link
+by shifting. Its part containing \(l+1\) also has to hit the first
+\(m\) points. Otherwise one could replace \(l+1\) by an unused point
+of \([l]\) outside the marks and obtain an edge in the first part
+avoiding them. Such a point exists because \(l-m\ge r\).
+Thus the next link is contained in the lower star, with full size
+by equality. This proves the classification of shifted extremizers.
+
+\paragraph{Reversing one shift.}
+A shift replacing \(j\) by \(i<j\) sorts the pairs \(T+i,T+j\)
+for \(T\) an \((r-1)\)-set avoiding \(i,j\). Only pairs having
+a single accepted edge admit ambiguity. Edges containing both
+or neither of \(i,j\) are fixed.
+
+If the resulting family is the clique on \(A\), any effective
+shift requires \(i\in A,\ j\notin A\). Colour the tails in
+\(\binom{A-\{i\}}{r-1}\) according to the chosen label in the
+preimage. Disjoint tails of different colours would give two
+disjoint edges, which could be completed by partitioning the
+remaining \((k-2)r\) points of \(A-\{i\}\) into clique edges.
+All those further edges are fixed by the shift.
+
+If the result is the star with centres \(C\), the only ambiguous
+case is \(i\in C,\ j\notin C\). Colour the tails on
+\([n]\setminus(C\cup\{j\})\) in the same way. Disjoint tails
+of different colours again give a forbidden matching. The other
+\(k-2\) centres can each be completed with \(r-1\) unused points
+since \(n-k-2(r-1)\ge(k-2)(r-1)\). Those edges also remain fixed.
+
+In both arguments the tail ground set has more than \(2(r-1)\)
+points. The graph on its \((r-1)\)-sets joining disjoint pairs
+is connected. Two sets differing by one element have a common
+disjoint neighbour, and successive single-element replacements
+connect all the sets. Thus the colour is constant. The preimage
+is the same construction, possibly with \(i,j\) transposed.
+Reverse all shifts.
+
+\paragraph{Two rows.}
+If \(n=2r\) one must take exactly one edge from each complementary
+pair. If \(n>2r\) and \(r\ge2\), the star size \(\binom{n-1}{r-1}\) exceeds the
+clique size. In a shifted intersecting family, both the deletion
+at \(n\) and its link are intersecting. For the link, disjoint
+tails would permit replacing \(n\) in one edge by a point outside
+both tails. At equality the two sizes must reach
+\(\binom{n-2}{r-1}\) and \(\binom{n-2}{r-2}\) by Pascal's identity.
+By induction on \(r\) the link is a star since \(n-1>2(r-1)\).
+Insertion then forces the deletion to contain the star at the
+same centre, filling its entire size. The reverse-shift proof
+above applies since \(n-2>2(r-1)\). The induction starts with
+the trivial rank-one classification.

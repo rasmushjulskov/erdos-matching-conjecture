@@ -1,0 +1,24 @@
+{
+  "upstream": {
+    "repository": "google-deepmind/formal-conjectures",
+    "commit": "eba4bb653e77d345ced35adab1a25d20ca460701",
+    "sha256": {
+      "FormalConjectures/ErdosProblems/1020.lean": "477ea4a01b6644e5927875c802603c8d18bbb6b0571790a03b8e3f3d0ef32957",
+      "FormalConjecturesForMathlib/Combinatorics/Hypergraph/Finite.lean": "0823fba654c8fd849c821338e6624aefac6935a92836523dde9eb6524874949a",
+      "lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+      "lake-manifest.json": "10d39659a7f19aa47b943cea514371bbd5722c87777579f01bd8a05e331ea626",
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "sha256": {
+    "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+    "lakefile.toml": "60b1fad2c149d7c1c26072a3a9804ff3a349df49a21b5f687c0043cabb1177c3",
+    "lake-manifest.json": "26e4b8e60f50a09beaf7eed0f93b3845b561cdfd89cd6fc15b8284f75e05bcb7",
+    "MatchingSpec.lean": "d20d64d4ad5798bcf768cc38794672895cb47eb43793a176677b75fb8d28cbfa",
+    "statement.lean.in": "d77cefb31cd758d3a2d10261b72042b2b46d3a794fc6e522dc851fd12cd8c59b",
+    "full/statement.lean.in": "944e3dfc37a40a925502f003e15993d2f2d21249fff1df84e83ead8bdcfb49ff",
+    "licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  }
+}

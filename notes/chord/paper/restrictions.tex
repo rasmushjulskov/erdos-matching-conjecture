@@ -1,0 +1,346 @@
+\section{Restrictions off a row and the first projection}\label{sec:restrictions}
+
+Here and through Section~\ref{sec:marked} suppose \(k\ge5,\ r\ge3\)
+and assume \eqref{eq:inputs}. We treat \(k=4\) in
+Section~\ref{sec:four}. Use the trimmed lower layer of
+\eqref{eq:score} and suppose \(g<1\). Put
+\[
+ B=b(m,r),\qquad A=1-B,\qquad \delta=B-b,\qquad F=F(m,r).
+\]
+Thus \(F\) without arguments denotes the smaller problem's lower
+failure probability. The two functions whose spectra we need are
+\(G\) and \(\hH\). In particular set
+\begin{equation}\label{eq:T}
+ T=AG+B\hH,\qquad V=G-\hH,\qquad
+ \mu=\E T=A+\delta(1-e),\qquad \E V=e .
+\end{equation}
+Use the two fields
+\begin{equation}\label{eq:UJ}
+ U=\frac{A-KT}{\rho b},\qquad u=\E U=-\frac{\delta(1-e)}{\rho b},
+ \qquad J=\frac{h-K\hH}{\rho}.
+\end{equation}
+
+\subsection{Numerical bounds for the weights}
+
+All finite decimal constants below stand for rational numbers.
+For example \(.3678794<1/\exp(1)<.3678795\) follows by summing
+the exponential series through \(1/12!\) and bounding its tail by
+\(2/13!\).
+For \(s\ge3,\ d\ge2\) put \(a_s=(1-1/s)^{s-1}\).
+We use the following elementary estimates.
+\begin{lemma}\label{lem:weights}
+\(D(s,d)\) increases and \(F(s,d)\) decreases in \(d\), both with
+limit \(a_s\). Both decrease in \(s\), as does \(b(s,d)\).
+For \(s\ge4,\ d\ge2\),
+\[
+ \frac14\le D(s,d)\le a_s\le F(s,d)\le\frac47,\qquad
+ \frac13\le b(s,d)\le a_s\le \frac{27}{64}.
+\]
+Moreover
+\begin{equation}\label{eq:delta}
+ \frac{x^2}{6(1+x)}\le\delta<.09,\quad
+ B/b\le1+x^2,\quad
+ 0\le \log(F/E)\le\frac{x^2}{2(1-x)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The product for \(D(s,d)\) has factors
+\(((s-1)d-j)/(sd-j)\) for \(1\le j<s\). For \(F(s,d)\)
+add one to each numerator. These prove the assertions in \(d\).
+At \(d=2\) the values are \(s/(2(2s-1))\) and \(s/(2s-1)\).
+Also \(D(s,d)^{-1}=\prod_{i=0}^{d-1}((s-1)d+i)/((s-1)(d-1)+i)\)
+increases in \(s\). Since \(1/b(s,d)=1/D(s,d)-1/(d-1)\),
+the lower bound follows from
+\((1+z)^{1+1/z}\le3+z\) for \(z=1/(d-1)\in(0,1]\).
+Indeed let \(q_i=\binom di z^i\). For \(2\le i\le d\),
+\(2(d-1)q_{i+1}\le(d-2)q_i\). Sum
+\(d q_i\le 2(d-1)(q_i-q_{i+1})\) to obtain
+\(\sum_{i\ge2}q_i\le 2(d-1)q_2/d=1\). The first two terms
+sum to \(2+z\).
+
+For the upper bound write
+\[
+ D(s,d)^{-1}=a_s^{-1}\prod_{j=1}^{s-1}
+ \left(1+\frac{j}{s((s-1)d-j)}\right)
+ \ge a_s^{-1}\left(1+\frac{1}{2d-1}\right).
+\]
+Keep the linear terms and use convexity at the average \(s/2\).
+This suffices if \(a_s\le(d-1)/(2d-1)\), which holds for
+\(d\ge4\), and for \(d=3,\ s\ge7\). The three remaining cases
+with \(d=3\) follow by substitution. For \(d=2\) use
+\(b(s,2)=s/(3s-2)\). For \(s\ge8\) this is at most \(4/11<1/\exp(1)\),
+and \(4\le s\le7\) follow directly.
+
+The ratio \(F/E=D(m,r)/D(k,r)\) has factors \(1+z_i\) with
+\[
+ z_i=\frac{i}{(m(r-1)+i)((m-1)r+i)},\qquad 0\le i<r .
+\]
+Thus \(1/(2m(m+1))\le\sum_i z_i\le1/(2m(m-1))\).
+The ratio \(B/b\) is at least \(F/E\), proving the lower bound
+on \(\delta\). For the upper ratio use
+\[
+ B/b-1=(1+B/(r-1))(F/E-1)
+ \le(1+B/(r-1))\bigl(\exp(x^2/(2(1-x)))-1\bigr)\le x^2
+\]
+by \(\exp(z)\le1/(1-z)\) for \(0\le z<1\). The remaining claims
+follow from the bounds already proved.
+\end{proof}
+
+\subsection{Two conditional estimates}
+
+\begin{lemma}\label{lem:off}
+On \(G(X)=1\) one has \(U(X)\ge0\), \(K\hH(X)\le1-F\).
+For \(H(Y)>0\) one has
+\begin{equation}\label{eq:offY}
+ \E[U(X)\mid Y]\ge\frac{x}{\rho b}
+             \left(A-h+\rho\,\E[J(X)\mid Y]\right),
+\end{equation}
+where \(X\) is a uniform one-point extension of \(Y\). Also
+\(e\ge e_*:=yE\).
+\end{lemma}
+\begin{proof}
+Off a selected upper row the remaining pair on \(mr-1\) ordinary
+points is admissible. Applying \(\LS(m,r)\) gives \(KT\le A\),
+since sampling an upper row there and deleting one point gives a
+uniform lower row. The same applies to the fractional lower layer
+by averaging over thresholds.
+
+Corollary~\ref{cor:linkmass} at \((m,r)\) gives \(K\hH\le1-F\)
+on the same restriction. On the original pair the equality-line
+part of the corollary gives \(g\ge1-D\). Since \(g=a+be\) and
+\(1-D=a+byE\), this gives \(e\ge yE\).
+
+If \(H(Y)>0\), the complement of \(Y\) on \(mr\) points contains
+no \(m\) disjoint members of \(\GG\). Split this upper family at
+the largest point of the complement. Its link density \(c'\) is at
+least the mean \(h_Y\) of \(H\) on the complement. Indeed, a lower
+row avoiding the largest point and having positive weight belongs
+to the link by insertion. If it contains the largest point, replace
+that point by a uniform unused point. The resulting row belongs to
+the link whenever the original had positive weight, again by insertion.
+This procedure gives a uniform lower row avoiding the largest point.
+
+Also \(B\ge x\). To see this directly, partition the \(mr-1\) points of
+the smaller problem randomly into \(m-1\) upper rows and one lower row.
+At most \(m-1\) of these meet the marks of its star. Taking expectations
+gives \(1-F\le(m-1)D(m,r)\), as needed.
+Writing \(g_Y\) for the corresponding upper mean, the inequality
+\(\LS(m,r)\) on the two sections gives
+\[
+ g_Y\le(1-x)(1-Bc'/A)+xc'\le 1-x-(B-x)h_Y/A
+\]
+where the second inequality uses \(B\ge x\). Choosing \(X\) by extending \(Y\) and then
+sampling an upper row disjoint from \(X\) gives the uniform upper
+row disjoint from \(Y\). Thus the conditional mean of \(KT\) is
+\(Ag_Y+Bh_Y\le A-x(A-h_Y)\), which proves \eqref{eq:offY}.
+\end{proof}
+
+\subsection{A density gap at the clique}
+
+\begin{lemma}\label{lem:clique}
+One has \(h>1-2/\exp(1)>.264\) and \(e<.61\).
+\end{lemma}
+\begin{proof}
+Use \(A-K\hH=A KV+\rho b U\) in \eqref{eq:offY}. With
+\(\alpha=xA/(\rho(1-x))\), averaging gives
+\(b\ip{\hH}{U}\ge\alpha\ip{\hH}{KV}\).
+Since \(T=\hH+AV\), \(VU\ge0\) and \(\rho\alpha\le A\),
+\begin{align}
+ b\ip{T}{U}
+ &\ge\alpha\ip{\hH}{KV}+\rho b\alpha\ip{V}{U}
+   =\alpha A\ip{V}{K(1-V)}\notag\\
+ &\ge (1-xy)(1+x)A^2 e(1-e). \label{eq:lowerM}
+\end{align}
+Indeed the largest positive nonconstant eigenvalue of \(K\) is
+\(x^2(1-y)/((1-xy)(1-2xy))\le x^2\), and \(0\le V\le1\).
+In the other direction the smallest eigenvalue is \(-\rho\), so
+\(b\ip{T}{U}\le\Var T-\mu\delta(1-e)/\rho\).
+By \eqref{eq:lift}, \(\E\hH^2\le h^2+\ell h(1-h)\), while
+\(G\hH=\hH\). Expansion gives
+\begin{equation}\label{eq:variance}
+ \Var T\le (1-e)(ab+\delta^2 e)-B^2(1-\ell)h(1-h).
+\end{equation}
+Dividing by \(1-e>0\) now gives
+\begin{equation}\label{eq:clique}
+ (1-xy)(1+x)A^2 e+B^2(1-\ell)a(1-h)
+       +(\mu/\rho-\delta e)\delta\le ab .
+\end{equation}
+
+Put \(u_0=1/\exp(1)\), \(z=1-2u_0\). If \(h\le z\), using
+\(1-\ell\ge y\) and \eqref{eq:delta} yields
+\begin{equation}\label{eq:cliquesign}
+ (1+x)(1-xy)A^2(1-z/a)-ab+
+ \frac{((1-xy)A-.09x)x}{6(1+x)}+
+ \frac{y a(1-z)}9\le0 .
+\end{equation}
+The left side decreases as \(b,B,z\) increase on these ranges.
+At \(m=4\) use \(b=a_5,\ B=a_4,\ z=.266\) as upper bounds.
+The result exceeds \(.0015\) at \(y=0,1/3\).
+For \(m\ge5\) substitute \(b=u_0(1+x/2)\),
+\(B=u_0(1+x/(2(1-x)))\). These upper bounds follow since
+\(\log(1+x)-x+x\log(1+x/2)\) vanishes at zero and has derivative
+at least \(2x/(2+x)-x/(1+x)\ge0\).
+At \(y=0,1/3\) multiply the left side by \(a(1+x)(1-x)^2\).
+This gives polynomials of bidegree at most \((6,3)\) in \(x,u_0\).
+The program \code{selector/clique.py} checks the Bernstein coefficients
+over \([0,1/5]\times[.367,.368]\) by rational interpolation.
+All are positive except for the zero face at \(x=y=0\).
+The Bernstein basis is nonnegative, so \(x>0\) and linearity in \(y\)
+give a contradiction. Finally \(e=1-h/a<.61\).
+\end{proof}
+
+\subsection{The boundary and the size of the first projection}
+
+For a uniform upper row \(X\) delete a uniform \(i\in X\) to form
+\(Y=X-i\). Put
+\begin{equation}\label{eq:coeff}
+ c_i=\frac f b(\E[T\mid i\in X]-\mu),\quad
+ L(X)=\sum_{i\in X}c_i,\quad v=\E L(X)^2=s\sum_i c_i^2 .
+\end{equation}
+The coefficients are decreasing, with sum zero, and the centred
+linear projection of \(T\) is \(bL\). First record the point bounds
+\begin{align}
+ -J_0\le c_i\le C'\le C,\quad
+ C&=f(1-\mu)/b,\qquad J_0=f(\mu-(A+By)h n_0)/b,\notag\\
+ C'&=C-fBy(1-h)n_0/b . \label{eq:caps}
+\end{align}
+Indeed let \(h_i,h_{\neg i}\) be the lower means with and without
+\(i\), and \(g_i\) the upper mean with \(i\). Insertion gives
+\(g_i\ge h_{\neg i}\). Hence
+\[
+ \E[T\mid i\in X]=A g_i+B((1-y)h_i+yh_{\neg i})
+ \ge(A+By)h n_0 ,
+\]
+using \(B\ge r/N\) and \(1/n_0=1-t/N\). The upper bound follows
+from \(g_i\le1\) and the identity
+\[
+ 1-((1-y)h_i+yh_{\neg i})
+ =yn_0(1-h)+(1-yn_0)(1-h_i).
+\]
+
+The boundary weight we use is
+\[
+ P(X)=r^{-1}\sum_{i\in X}H(X-i)(L(X)-rc_i).
+\]
+It is supported on \(G=1\) by insertion. It is nonnegative, since
+pairing \((i,j)\) with \((j,i)\) gives the product
+\((H(X-i)-H(X-j))(c_j-c_i)\ge0\). In particular \(PU\ge0\).
+Write \(R=L(X)-x c_i\). A useful identity is
+\begin{equation}\label{eq:boundary}
+ \E[H(Y)U(X)R]=(1-x)\E[PU]+(1-xy)hv+
+            \frac{x}{b}\E[J(A-T)L].
+\end{equation}
+To check it, expose \(Y\) and a disjoint upper row \(Z\) first.
+The deleted point \(i\) is uniform on the \((m-1)r\) unused labels
+and its mean coefficient is \(-(L(Y)+L(Z))/((m-1)r)\).
+In \(r\E[H(Y)U(X)c_i]\) replace \(U(X)\) by
+\((A-T(Z))/(\rho b)\) before conditioning on \(Y,Z\).
+Then use \(\E[H(Y)\mid Z]=h-\rho J(Z)\) and
+\(\ip{T}{L}=bv\). This gives \eqref{eq:boundary} after expanding
+\(\E[PU]\).
+
+\begin{lemma}\label{lem:first}
+One has \(b^2v\ge .0075x+.11 e\) and \(v>.001\).
+\end{lemma}
+\begin{proof}
+From \eqref{eq:band}, \eqref{eq:lowerM} and \(\Var T\le1/4\),
+\begin{equation}\label{eq:ve}
+ (1-xy)(1+x)A^2 e(1-e)
+ \le b\ip{T}{U}\le b\mu u+b^2v+x^2/4 .
+\end{equation}
+Here \(1-e>.396,\ A\ge37/64\), so the left side is at least
+\(.13e\), and \(-b\mu u\ge.070x(1-e)\) by \eqref{eq:delta}.
+Using \(x\le1/4\) gives the first assertion.
+
+If \(v\le.001\) this implies \(x<.024,\ e<.0017\). For \(x\le x_0\)
+put \(B_0=.368(1+x_0/(2(1-x_0)))\ge B\), as in the clique estimate.
+Keeping the mean in \eqref{eq:ve} gives
+\[
+ b^2v\ge
+ \left(\frac{(1-B_0)(1-x_0/3)}{6(1+x_0)}-\frac{x_0}{4}\right)x+
+ \left((1-B_0)^2\cdot.9983-\frac{x_0}{6}\right)e .
+\]
+First \(x_0=.024\) gives \(x\le2v\). Then \(x_0=.002\) gives
+\(x\le1.5v,\ e\le.4v,\ y\le1.6v\) since \(e\ge yE\).
+Thus \(.367<b<B<.369\) by \(b\ge D\ge(1-y)^r\ge(1-y)/\exp(1)\), and \(h>.630\).
+The upper bound in \eqref{eq:ve}, \(T\ge\hH\), and \(U\ge0\)
+on \(G=1\) give
+\[
+ 0\le\ip{\hH}{U}\le\ip{T}{U}<.371v,\qquad
+ |u|\le .60v,\qquad \E U^2\le u^2+v+x^2/(4b^2)<1.006v .
+\]
+Here \(bv+x^2/(4b)<.371v\) since \(x\le1.5v,\ v\le.001\).
+For \(|u|\) use \(0\le\ip{T}{U}\le \mu u+.371v\).
+The linear projections of \(G,\hH\) have nonnegative inner product,
+so the squared norm for \(\hH\) is at most \(b^2v/B^2\le v\).
+Thus \(\norm J_2^2\le v+x^2/4<(1.001)^2v\).
+By \eqref{eq:boundary}, Cauchy--Schwarz and \(|A-T|\le2b\),
+\(\E[HUR]>.626v\).
+
+Here \(f<1.002\) and \(|c_i|<1.01\) by \eqref{eq:caps}.
+For a sum over a uniform \(j\)-set the expected value of any
+convex function of the sum is at most that for \(j\) independent
+draws with replacement. To see this, enlarge the distinct sampled
+points to a uniform \(j\)-set by adding random unused points.
+Conditional on that set the expected sum with multiplicities is
+the plain sum by symmetry. Apply Jensen's inequality.
+For \(j=r,t\) the fourth moment of the independent sum is at most
+\(f(1.01)^2v+3f^2v^2<1.03v\), since \(r\E_i c_i^2=fv\).
+As \(R=(1-x)L(X)+xL(Y)\), the same bound holds for \(\E R^4\).
+The weight \(HU\) is nonnegative, so
+\[
+ (.626v)^2<\E[HU]\E[HUR^2]
+ \le.371v\sqrt{1.006v\cdot1.03v}.
+\]
+This is impossible. The comparisons are checked in
+\code{boundary/small.py}.
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+If \(k\ge25,\ r\ge24\), then \(v>1/16\).
+\end{lemma}
+\begin{proof}
+Suppose \(v\le V_0=1/16\). Write \(d=1/24\), so \(x,y\le d\),
+and put \(b_0=.351,\ B_0=.377,\ f_0=1.042,\ C_0=1.045\).
+Then \(b_0<b<B<B_0,\ f<f_0\) by Lemma~\ref{lem:weights}
+and the estimate for \(a_s\) in the clique proof.
+First Lemma~\ref{lem:first} gives \(e<.081\). Equation~\eqref{eq:ve}
+and the lower bound on \(\delta\) give
+\[
+ B_0^2 v\ge
+ \left(\frac{(1-B_0)(1-d^2)\cdot .919}{6(1+d)}-\frac d4\right)x
+ + (1-B_0)^2\cdot .919e .
+\]
+Consequently \(x\le2v,\ e\le.4v\le.025,\ h>.607\).
+By \eqref{eq:caps} and \(B/b\le1+x^2\), \(|c_i|\le C_0\).
+The preceding moment comparison gives \(\E R^4\le K_4v\),
+\(K_4=f_0C_0^2+3f_0^2 V_0<1.343\).
+With the full mean term, \eqref{eq:ve} yields
+\[
+ \E[HU]\le B_0 v-\gamma x,\qquad
+ \gamma=\frac{(1-B_0)\cdot.975(1-d^2)}{6(1+d)B_0}
+           -\frac{d}{4b_0}>.227 .
+\]
+Also \(\norm J_2^2\le v+x^2/4<(1.011)^2v\) and
+\eqref{eq:boundary} gives
+\[
+ \E[HUR]\ge(1-d^2)\cdot.607v-\gamma_1 x,\qquad
+ \gamma_1=(1-b_0)\cdot1.011 V_0/b_0<.117 .
+\]
+
+Write \(W=U-u-L(X)\). This contains only higher harmonics,
+so \(\norm W_2\le x/(2b_0)\). Use \(U=R+u+W+xc_i\),
+\(u\le0,\ \E c_i^2=yfv<.053^2\) and the pointwise inequalities
+\(z(z-1)_+\le4z^4/27,\ (z-1)_+\le z^2/4\).
+Keeping only the upper tail and applying Cauchy--Schwarz gives
+\[
+ \E[HUR]\le\E[HU]+\E[HU(R-1)_+]
+ \le\E[HU]+\tfrac4{27}K_4v+
+      x\left(\tfrac1{2b_0}+.053\right)\frac{\sqrt{K_4 V_0}}4.
+\]
+The coefficient of \(x\) in the last term is less than \(.108\),
+whereas \(\gamma-\gamma_1>.110\). Also
+\((1-d^2)\cdot.607-B_0-4K_4/27>.0299\) (over \(.030\) using the exact
+\(K_4\)), a contradiction.
+The scalar checks are in \code{boundary/tail.py}.
+\end{proof}

@@ -1,0 +1,77 @@
+\section{The four-row step}\label{sec:four}
+
+We verify that the same system applies at \(k=4,\ m=3\) with three
+small changes to the selector and exterior bounds. The inductive
+assumptions are still \eqref{eq:inputs}. The scalar comparisons here
+are implemented in \code{chord/four\_scalar.py}.
+
+\subsection{The two density restrictions}
+
+The explicit expression \(B=b(3,r)=(4r-2)/(9r-4)\) gives
+\(3/7\le B<4/9\). Also \(.39<b\le27/64\) and \(\delta>.021\).
+For \(r\ge20\) use \(b\ge D(4,20)\),
+\(B\ge b(3,20)\) and \(b\le27/64\). Check \(3\le r<20\)
+directly. Write \(a_0=37/64,\ A_0=5/9\).
+
+Lemma~\ref{lem:off} still applies by Corollary~\ref{cor:linkmass}
+and \(B\ge x\). The proof of \eqref{eq:clique} applies since
+\(\rho\alpha/A=x/(1-x)\le1\) and the second disjoint multiplier is at
+most \(x^2\). If \(h\le z_0=.264\), the left side minus the right
+side of \eqref{eq:clique} is at least
+\begin{multline*}
+ (1-y/3)\tfrac43 A_0^2(1-z_0/a_0)-a_0(1-a_0)\\
+ +\big((3-y)A_0-(4/9-.39)\big)\cdot .021
+ +(3/7)^2y a_0(1-z_0).
+\end{multline*}
+This affine function is positive at \(y=0,1/3\), giving
+\(h>.264,\ e<.61\).
+By \eqref{eq:ve}, with \(c_0=32 A_0^2/27,\ m_0=8 A_0\cdot.021/3\),
+\[
+ b^2v\ge c_0(z_0/.61)e+m_0(1-e)-1/36>.0075x+.11 e,
+\]
+where \(1-e=h/a>z_0/.61\). In particular \(v>.001\).
+
+\subsection{The centred selector bound}
+
+Now \(\beta=b(3,t)\in[3/7,4/9)\).
+Use the weaker estimate \(\norm{3K_e+L_e/2}\le1\) on centred
+functions. For degree one use \(w_0=h_0^2-1\le4/5,\ l_0^2\le1\)
+in the block of Lemma~\ref{lem:selectop}. Its squared Frobenius
+norm is
+\[
+ (1-\beta)^2w_0+\frac{1}{4(1+w_0)}
+ +l_0^2(1/4+\beta(1-\beta)w_0)
+ \le (4/7)^2(4/5)+1/4+9/20<1 .
+\]
+On higher degrees the bounds for \(9Q_i^2\) at \(i=t+1,t,t-1\)
+can be taken to be \(27/10,1,1\), since the first is at most
+\((1+1/t)/((1-1/(3t))(1-2/(3t)))\) and the others at most one.
+The outer product calculation gives
+\(3^4\norm{K_e}^2\le(2\cdot27/10+1)\cdot3/9<9/4\)
+on these degrees. Add the norm \(1/2\) for the nested term.
+On centred layer constants the norm is \(1/2\).
+
+Use \eqref{eq:smalltest} for \(u=\pi\), with
+\(\lambda=7/6,\ o=1/3,\ q=1/25\). At \(t=2\) we have
+\(D(3,2)=3/10<1/3\), so keep both endpoints in \(C_1\).
+The three signs \eqref{eq:signs} hold for \(2\le t\le13\)
+by substitution. For the common tail \(t\ge14\) use
+\begin{gather*}
+ b(3,14)\le\beta\le4/9,\quad D(3,t)\le4/9,\quad
+ F(3,t)\le F(3,14),\\
+ 27/64\le E\le F(4,15),\qquad 0\le 1/t\le1/14 .
+\end{gather*}
+Consequently \(\pi>1/25\) unless the pair is the star. Also
+\[
+ w\ge\min(1,(1-E)/(1-\beta))\pi>1/30
+\]
+since \((1-F(4,3))/(1-3/7)>5/6\).
+This replaces the entropy argument for four rows.
+
+The three changes in the marked system are the bounds
+\(\pi\ge1/25,\ w\ge1/30\), and \(o^2=x^2\) in
+\eqref{eq:selPSD}. All interval and point comparisons continue
+to hold, including \(B\ge r/N,\ \phi\ge E\ge b\). In particular
+\(D\ge8/27,\ E\ge27/64,\ T_1\ge(27/64)(6/7)>1/4\).
+The changes to the elementary absolute bounds are given in the
+next section.

@@ -1,0 +1,98 @@
+# Palomar v0.4 metadata for the two unconditional elementary cases (k = 1 and n = r*k - 1).
+version: v0.4
+project:
+  name: Two elementary cases of the Erdős Matching Conjecture
+  description: >-
+    Among families of r-element subsets of n labelled vertices with no k pairwise
+    disjoint members, the maximum size is zero for k = 1 and is the size of the
+    complete family when n = r*k - 1. Both give the conjectured formula for
+    r ≥ 3 in their respective ranges.
+  authors:
+    - Rasmus Hjulskov
+  responsible_maintainers:
+    - Rasmus Hjulskov
+  license: MIT
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 05C65]
+
+sources:
+  - title: "Erdős Problems, Problem 1020"
+    contributors:
+      - name: Paul Erdős
+        role: problem proposer
+    id: https://www.erdosproblems.com/1020
+    relationship: adapts
+    note: >-
+      The parameter restrictions and precise meaning of the extremum follow
+      the Formal Conjectures statement below. Only two special cases are proved.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/eba4bb653e77d345ced35adab1a25d20ca460701/FormalConjectures/ErdosProblems/1020.lean
+    relationship: adapts
+    note: >-
+      The Formal Conjectures Authors, Apache-2.0. The statements specialize
+      Erdos1020.erdos_1020. The three definitions are transcribed from this file
+      and FormalConjecturesForMathlib/Combinatorics/Hypergraph/Finite.lean at the
+      same commit. The open theorem is never imported.
+
+status:
+  scope: >-
+    For r ≥ 3 the first result has k = 1 and n ≥ r*1 - 1. The second has k > 0
+    and n = r*k - 1. This proof development makes no claim for k ≥ 2 and n ≥ r*k.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: [GPT family]
+      framework: AI coding assistant
+      tool_setup: >-
+        Read public statement and registry guidance, adapted the definitions,
+        wrote both Lean proofs and the local verification scripts,
+        and ran the Lean, Comparator, con-ron and NanoDa checks.
+      prompting_notes: >-
+        Prepare standalone, unconditional special-case verification and keep the
+        full target separate. No automation generated trusted proof data.
+  notes: >-
+    This disclosure covers the standalone verification directory (the two
+    elementary cases) only; AI use across the main proof candidate is
+    documented in the repository README and preprint. The agent also drafted
+    the documentation and metadata here. No independent human mathematical
+    review or registry verification is claimed.
+
+fidelity:
+  divergences: >-
+    Specialized the quantified statement at k = 1 or n = r*k - 1. Retained
+    natural subtraction and both terms of the maximum. Replaced upstream utility
+    imports and catalogue annotations with three Mathlib imports, and changed
+    the toolchain from Lean 4.34.1 to 4.37.1.
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: >-
+    Local mechanical checks and agent self-checks only. No independent human
+    mathematical review, registry verification or editorial review is claimed.
+
+alignment:
+  namespace: Erdos1020
+  statements:
+    - source: "Problem 1020 at k = 1"
+      lean: Erdos1020.erdos_1020_one
+      module: Solution
+      status: proved
+      note: Any nonempty family contains a singleton matching.
+    - source: "Problem 1020 at n = r*k - 1"
+      lean: Erdos1020.erdos_1020_boundary
+      module: Solution
+      status: proved
+      note: A matching would use more vertices than are available.
+
+acknowledgements: >-
+  The Formal Conjectures Authors supplied the statement and definitions.
+  Lean, Mathlib and the Palomar template supported this verification exercise.

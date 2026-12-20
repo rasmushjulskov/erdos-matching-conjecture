@@ -1,0 +1,259 @@
+\section{A finite system of moment inequalities}\label{sec:moment}
+
+We now have quantitative restrictions on a possible obstruction.
+This section gives the moment matrices used to exclude four regions
+of the \((e,v)\)-plane. They will also be used in the fifth region,
+together with Section~\ref{sec:marked}. The formulas are implemented
+in \code{chord/model.py} and \code{chord/sampling.py}.
+All moment variables here are real numbers associated to a single
+hypothetical family. We never need a converse realizing an arbitrary
+assignment of these numbers by a family.
+
+\subsection{Regions and power sums}
+
+Define
+\[
+ P_j(X)=\sum_{i\in X} c_i^j,\qquad
+ S_j=s\sum_{i=1}^{N}c_i^j,\qquad
+ P_p=\prod_{j\in p}P_j,\quad S_p=\prod_{j\in p}S_j
+\]
+for tuples \(p\) of positive integers. Use an empty product of one.
+The degree of a tuple is its sum. Thus \(P_1=L,\ S_1=0,\ S_2=v\).
+Analogous notation is used on \(Y\).
+For the star the upper singleton probability is \(E\). Conditional
+on a specified mark belonging to \(X\), the chance of no other mark
+is \(En_0\). The coefficients on the two groups are \(c_*\)
+and \(-\tau c_*\), with
+\begin{equation}\label{eq:starparams}
+ \tau=\frac{y}{(1+x)(1-y)},\qquad
+ c_*=\frac f b(D+B e_*-ByE n_0),\qquad
+ v_*=s_0 c_*^2(1+\tau).
+\end{equation}
+This follows from \eqref{eq:coeff} and the fact that \(\hH\)
+equals \(1-y\) on an upper singleton and one on multiple hits.
+
+By Lemmas~\ref{lem:off}, \ref{lem:clique}, \ref{lem:first} and
+\eqref{eq:variance}, we may impose
+\begin{equation}\label{eq:scalar}
+ \begin{gathered}
+ e_*\le e\le .61,\qquad h\ge .264,\qquad b^2v\ge .0075x+.11e,\\
+ .001\le v\le\frac{1}{4b^2}\le\frac94,\qquad
+ v\le (1-e)(ab+\delta^2)/b^2.
+ \end{gathered}
+\end{equation}
+In the corner \(x,y\le1/24\), Lemma~\ref{lem:tail} permits replacing
+the lower bound .001 by \(1/16\) in the low region.
+The closed regions in Table~\ref{tab:regions} cover all possibilities.
+
+\begin{table}[htbp]
+\centering
+\caption{Ranges of the two scalar moments.}\label{tab:regions}
+\begin{tabular}{lll}
+\toprule
+Region & \(e\) & \(v\)\\ \midrule
+low    & \([e_*,e_*+.1]\) & \([.001,.85v_*]\)\\
+high   & \([e_*,e_*+.1]\) & \([1.1v_*,9/4]\)\\
+middle & \([e_*+.1,e_*+.3]\) & \([.001,9/4]\)\\
+far    & \([e_*+.3,.61]\) & \([.001,9/4]\)\\
+star   & \([e_*,e_*+.1]\) & \([.85v_*,1.1v_*]\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For an interval \([e_l,e_h]\) use the constants
+\[
+ C_u=C(e_h)-fBy(1-a(1-e_l))n_0/b,\qquad J_u=J_0(e_h)
+\]
+in \eqref{eq:caps}. Indeed \(C\) is increasing and \(J_0\) is
+increasing since \((A+By)a n_0>\delta\). Thus
+\(-J_u\le c_i\le C_u\).
+
+\subsection{The probability space and the matrices}
+
+Sample \(X,i,Y\) as in \eqref{eq:coeff}, and let \(\mathsf H\)
+be the random threshold indicator of \(H(Y)\) defined in
+Section~\ref{sec:intro}. Put \(\calT=AG(X)+B\mathsf H\).
+We have \(\E[\calT\mid X]=T(X)\). The states in the program are
+specified by the following table.
+\[
+\begin{array}{c|ccccccccc}
+ \text{state}&\mathrm p&\mathrm o&\mathrm g&\mathrm t&\mathrm w&
+                 \mathrm v&\mathrm d&\mathrm h&\mathrm q\\ \hline
+ \text{weight}&1&1&G&\calT&\mathsf H&G-\mathsf H&1-G&
+                 \mathsf H&1-\mathsf H\\
+ \text{power argument}&X&Y&X&X&X&X&X&Y&Y
+\end{array}
+\]
+Every weight is nonnegative. For state \(a'\) write \(M_{a'}(p)\)
+for its weighted expectation of \(P_p\), and \(F_{a',Z}(p)\) for
+the same expectation with an additional factor \(Z(X)\), \(Z=U,J\).
+We also take moments with two fields and no powers. These are
+\code{raw}, \code{field} and \code{square} in the program. The
+corresponding Gram matrices \(\E[\text{weight}\,ff^T]\) are
+positive semidefinite for every vector of local features \(f\).
+It is harmless to include global factors such as \(v\) or \(S_3\)
+in these features. Use states \(\mathrm w,\mathrm v,\mathrm d,
+\mathrm h,\mathrm q\) with the following lists.
+\begin{itemize}
+\item All \(P_p\) of degree at most four, and \(U,J\).
+\item All \(P_p\) of degree at most three, \(U,J\), the products
+of \(e\) or \(v\) with \(1,L,P_2,L^2\), and \(L^4,S_3,S_4\).
+\end{itemize}
+In the lower states the local powers have argument \(Y\), while fields
+still have argument \(X\). Throughout, the degree counts only the
+local powers.
+
+For states \(\mathrm w,\mathrm v\) use the additional nonnegative
+weights \(U\) and \(1-F-h+\rho J\), by Lemma~\ref{lem:off}.
+For state \(\mathrm h\) use
+\begin{equation}\label{eq:lowres}
+ U-\big((1-xy)(A-h)+xJ\big)/b
+\end{equation}
+as additional weight on lower features. Its conditional mean is
+nonnegative by \eqref{eq:offY}. For these tests take the list
+\(1,L,P_2,L^2,e,v\). Also
+\(\rho b U\le A\), giving the scalar tests with additional factor
+\(U(A-\rho bU)\) in states \(\mathrm w,\mathrm v\).
+
+We use ordinary Gram matrices for the measure \(s\sum_i\delta_{c_i}\).
+One list is \(c,c^2,c^3,c^4\), with the first three entries also
+tested under weight \((C-c)(J_0+c)\). Another list is
+\(1,c,c^2,c^3\) for the measure multiplied by \(y\), with the same
+interval weight on its first three entries. This scaling gives mass
+\(s_0 n_0\) at degree zero. The covariance test is
+\((v S_{i+j}-S_{i+1}S_{j+1})_{i,j=2,3}\succeq0\), by Cauchy--Schwarz
+or a Schur complement. We use the outer product on \(1,e,v\)
+multiplied by each endpoint difference for \(e,v\) and the product
+of the two differences for the same variable. All other scalar-only
+Gram matrices are outer products of their indicated vectors multiplied
+by nonnegative expressions.
+
+\subsection{Spectral matrix inequalities}
+
+Let \(C_0,L_1,D_1,D_2\) now denote, for any list of functions on
+the joint space, the covariance matrix, the Gram matrix of their
+centred linear projections on \(X\), and the forms
+\(\ip{f_i}{\calD f_j},\ip{f_i}{\calD^2 f_j}\).
+With \(R=C_0-L_1,\ W=D_1-L_1,\ Z=D_2-L_1\) the matrices
+\begin{equation}\label{eq:bands}
+ cR+W,\qquad cd_0R-W,\qquad
+ c^2d_0R+(cd_0-c)W-Z,\qquad
+ \begin{pmatrix}R&W\\W&Z\end{pmatrix}
+\end{equation}
+are positive semidefinite. Indeed for any remaining eigenvalue
+\(z\in[-c,cd_0]\) the first three scalar factors are
+\(c+z,cd_0-z,(c+z)(cd_0-z)\). The last matrix corresponds to the
+outer product on \(1,z\). We may increase the covariance matrix
+in positive semidefinite order.
+
+For \(G,\hH\) use all four tests in \eqref{eq:bands}. Increase the
+variance of \(\hH\) to \(\ell h(1-h)\), with the other covariance
+entries \(g(1-g),h(1-g)\) unchanged. Use \(L_1\succeq0\) with
+nonnegative cross entry. Its entries are obtained by giving the
+squared norm of the projection of \(\hH\) one variable, then using
+the projection \(bL\) of \(T\). The two identities
+\begin{equation}\label{eq:fieldident}
+ \calD\calT=b(U-u),\qquad \calD\mathsf H=J
+\end{equation}
+determine the disjoint forms and their squares from field moments.
+Also impose \(b^2v\le\Var T\) with the enlarged variance.
+
+For the joint list
+\begin{equation}\label{eq:joint}
+ P_1,P_2,P_3,\calT,\mathsf H,\mathsf H P_1(Y),
+ \mathsf H P_1(Y)^2,\calT P_1,\calT P_2,\calT P_3,
+ \mathsf H P_2(Y),\calT P_1^2
+\end{equation}
+unmarked powers have argument \(X\). Compute covariances by
+\(\calT^2=\mathsf H+A^2(G-\mathsf H)\), \(\calT\mathsf H=\mathsf H\),
+and \(\mathsf H^2=\mathsf H\). Use \(L_1\succeq0\) omitting the
+duplicate linear direction \(\calT\). Apply the first two matrices
+of \eqref{eq:bands} to entries 4 through 12.
+Each \(P_j(X)\) is a constant plus a linear function, so
+\begin{equation}\label{eq:projrule}
+ \E[T P_j]=\mu f S_j+b S_{j+1}.
+\end{equation}
+Equations \eqref{eq:fieldident} and \eqref{eq:projrule} determine
+every entry involving \(\calT\) alone or \(\mathsf H\) alone in
+the first disjoint form. Other unknown first or disjoint correlations
+are retained as shared scalar variables. In the first Gram the linear
+projection of \(\mathsf H\) equals that of \(\hH\).
+
+\subsection{Rules for the local expectations}
+
+For clarity we describe how the program obtains its entries even as
+\(k,r\) grow. A typical one is an expectation of a product of local
+power sums of degree at most eight. Expand the product, grouping
+its factors according to equal sampled points. For a uniform sample
+of size \(l\) from a population of size \(M\), the inclusion
+probability of \(j\) distinct specified points is \((l)_j/(M)_j\).
+Remove the distinctness restriction by partition inversion. Each
+merging of \(h\) blocks gives the factor \((-1)^{h-1}(h-1)!\).
+Equivalently, for a final block of size \(d\), sum over its
+refinements into \(h\) blocks using the Stirling number
+\(\left\{\begin{smallmatrix}d\\h\end{smallmatrix}\right\}\)
+times this factor. Multiply over final blocks, using the inclusion
+probability with \(j\) the sum of their \(h\)'s.
+The power sum of the population is \(S_l/s\) at exponent \(l\).
+For a sample disjoint from \(X\) replace this by \(S_l/s-P_l(X)\).
+When taking the disjoint covariance, terms with no local factors
+drop out, so division by \(\rho\) cancels without a pole at \(x=0\).
+
+For insertion into \(Y\) use \(P_j(X)=P_j(Y)+c_i^j\), with \(i\)
+uniform off \(Y\). Thus the conditional mean of \(c_i^j\) is
+\((S_j/s-P_j(Y))/(mr)\). For deletion from \(X\), use the reverse
+identity with mean \(P_j(X)/r\) for the deleted power. These rules
+give upper moments of \(\mathsf H\) from lower ones. The pure
+population terms involving a single field follow by self-adjointness
+of \(K\), using \eqref{eq:UJ} and the disjoint sampling formula.
+Unspecified mixed moments are separate variables.
+
+\subsection{Boundary matrices}
+
+On an upper row \(X\), for any nonnegative symmetric function of
+\(c_i,c_j\), the sum
+\begin{equation}\label{eq:bdrymeasure}
+ \frac1r\sum_{i,j\in X}H(X-i)(c_j-c_i)\,q(c_i,c_j)
+\end{equation}
+is nonnegative by pairing \((i,j)\) with \((j,i)\).
+It vanishes off \(G=1\), so we can also multiply by \(U(X)\).
+Use squares of linear combinations from the list
+\[
+ 1,\ L,\ c_i+c_j,\ P_2,\ L^2,\ (c_i+c_j)L
+\]
+inside this sum, keeping only the first three with \(U\).
+Other tests use the factors
+\[
+ (c_i-c_j)^2,\quad(C_u-c_i)(C_u-c_j),\quad
+ (J_u+c_i)(J_u+c_j),\quad
+ (C_u-c_i)(J_u+c_j)+(C_u-c_j)(J_u+c_i)
+\]
+times squares from \(1,L\), keeping only 1 with \(U\).
+All these factors are nonnegative by \eqref{eq:caps}.
+
+Here is the contraction used for a field on the boundary.
+Write \(M(p)=M_{\mathrm h}(p)\), \(F_U(p)=F_{\mathrm h,U}(p)\) and
+\[
+ D(p,l)=b^{-1}\ip{\mathsf H P_p(Y)}
+                {\calD((A-\calT)P_l(X))}.
+\]
+It is read from the joint disjoint form or, for the empty tuple,
+from \(\calD\mathsf H=J\). For \(l>0\),
+\begin{align}
+ r\E[\mathsf H P_p(Y) U(X)c_i^l]
+ =\frac{x}{1-x}\bigg(&\frac{S_l}{s}F_U(p)-F_U(p\cup\{l\})
+       -uf S_l M(p)\notag\\
+       &+\frac{S_{l+1}}{\rho}M(p)+D(p,l)\bigg).
+ \label{eq:contraction}
+\end{align}
+Indeed, expose \(Y\) and the disjoint upper row \(Z\) as for
+\eqref{eq:boundary}. The power sum on unused labels is
+\(S_l/s-P_l(Y)-P_l(Z)\). For the last term apply disjoint averaging
+to \((A-\calT)P_l\), whose mean is
+\(\rho b u fS_l-b S_{l+1}\) by \eqref{eq:projrule}.
+This proves \eqref{eq:contraction}. In its uses a nonempty \(p\)
+is one of \((1),(2),(1,1)\) and \(l\le3\), so the directions are
+present in \eqref{eq:joint}. Expand \(P_p(X)\) by insertion into
+\(Y\). This yields the entries of all the boundary matrices and the
+identities between the two expansions of
+\(\E[\mathsf H U P_p(X)]\) through degree three.

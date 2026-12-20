@@ -1,0 +1,264 @@
+\section{Extra restrictions in the star region}\label{sec:marked}
+
+In the last region of Table~\ref{tab:regions} the two scalar moments
+can approach their star values. To use the exterior gap of
+Lemma~\ref{lem:gap} we keep the first \(m\) labels separate.
+All moment rules in Section~\ref{sec:moment} remain in force.
+
+\subsection{Singleton costs and the point budget}
+
+Write \(M_j=s\sum_{i\le m}c_i^j,\ N_j=s\sum_{i>m}c_i^j\), using
+\(M_0=s_0\) and \(yN_0=s_0 P_0\), \(P_0=xP/r=(1+x)(1-y)\).
+Put
+\[
+ q=M_1/s_0,\qquad l=c_m,\qquad z=c_{m+1}.
+\]
+The two group means are \(q,-\tau q\). Thus
+\(C'\ge q\ge l\ge z\ge-\tau q,\ q\ge0\).
+Use \(p_j,t_j\) from Section~\ref{sec:selector}. Failed marks form
+a suffix at every threshold, so \(p_j\) is the failure probability
+at the last mark. We have
+\begin{equation}\label{eq:monotone}
+ t_1\ge t_0,\quad p_1\ge p_0,\quad
+ xp_j\le t_j\le p_j\le1-u_j .
+\end{equation}
+The first two inequalities follow by insertion. For the last one
+replace a uniform exterior point of a successful row by the last mark.
+
+The probabilities of zero and one mark are \((D,E)\) on the upper
+layer and \((E,T_1)\) on the lower. In the units of
+\eqref{eq:singleton}, the failure masses on rows containing marks are
+\[
+ w_0=(1-E)u_0-a(e-e_*),\qquad w_1=Eu_1+a(e-e_*).
+\]
+Indeed subtract the exterior successes from \(g,h\) and compare with
+the star. Thus \(w_j\ge T_j t_j,\ w_0+w_1=w\).
+Write
+\[
+ D_0=A/a,\qquad D_1=B(1-xy)/b .
+\]
+The equality behind the point bound \eqref{eq:caps} is
+\begin{equation}\label{eq:budget}
+ s(C'-c_i)= (A/b)\PP(G=0,\ i\in X)+ D_1\PP(\mathsf H=0,\ i\in Y).
+\end{equation}
+To verify it subtract the conditional mean of \(T\) given \(i\in X\)
+from its upper bound used for \(C'\), and use
+\(1-yn_0=(1-y)(1-xy)\).
+
+Sum \eqref{eq:budget} over marks. A singleton failure costs one mark,
+and any other marked failure costs between two and \(r-j\).
+Consequently
+\begin{align}
+ \sum_{j=0}^1 D_j(2w_j-T_jt_j)
+ &\le s_0(C'-q)\le \frac{D_0w_0+(1-y)D_1w_1}{y},\label{eq:sumloss}\\
+ s_0(C'-l)&\ge D_0T_0p_0+D_1T_1p_1 .\notag
+\end{align}
+The second estimate keeps just the singleton failures at the last
+mark. Subtracting these failures separately from \eqref{eq:budget}
+gives a nonnegative measure supported on the marks with moments
+\begin{equation}\label{eq:markbudget}
+ C'M_h-M_{h+1}-
+ \sum_{j=0}^1 D_j T_j\,\E[c_{\rm mark}^h\ind_{\rm failure}
+                          \mid\text{one mark, layer }j].
+\end{equation}
+Use its Gram matrices on \(1,c\) under weights \(1,C_u-c,c-l\).
+
+\subsection{An operator constraint at an exterior row}
+
+Split the interval for \(\pi\) into \([.03,.14],[.14,.26],[.26,1]\),
+called small, medium and large. These cover the possible values by
+Lemma~\ref{lem:gap} together with the exterior bound
+\(\pi\ge\tfrac34 w\) of Section~\ref{sec:selector}. Impose \(w\ge1/25\), strengthened to \(1/20\)
+where \(r\ge5\) has been checked. Write \(R_h^+\) for the weighted
+average of the right sides of \eqref{eq:Rchord} with weights
+\(1-\beta,\beta\). Let \(u_R=\min(\bar R,\beta/\lambda)\),
+where \(\lambda=1+x/2\). For the left endpoint \(L_0'\) of the
+interval let
+\begin{equation}\label{eq:selPSD}
+ \begin{pmatrix}
+ R_2^+&u_R&\beta-\lambda u_R\\
+ u_R&1&0\\
+ \beta-\lambda u_R&0&o^2(1-L_0')/L_0'
+ \end{pmatrix}\succeq0,\qquad 0\le u_R\le R_1^+,\quad
+ \lambda u_R\le\beta .
+\end{equation}
+Indeed this is the Schur complement form of \eqref{eq:select}
+with the mean truncated at \(\beta/\lambda\). If it is truncated
+the last off-diagonal entry is zero, and reducing the mean only
+increases the variance budget.
+
+\subsection{An operator constraint at each exterior label}
+
+Put \(Y'=1/t,\ \alpha_0=d,\ \alpha_1=\phi\) with \(d,\phi\)
+from \eqref{eq:linkbound}. The values of \(R_j^*\) in
+\eqref{eq:linksel} at \(0,1,m\) are
+\(\alpha_j,\alpha_j+x a_j',1\), where
+\[
+ a_0'=\frac{d}{1-Y'},\qquad
+ a_1'=\frac{\phi(1-Y')}{1-Y'+xY'} .
+\]
+Convexity gives \(1-\alpha_j-a_j'\ge0\).
+For a mean normalized number of failures \(T\) and a probability
+\(V\) of positive count, the mean increase above \(\alpha_j\) is
+bounded by either expression
+\[
+ Q_j(T,V)=(1-\alpha_j)T,\qquad
+ Q_j^+(T,V)=(1-\alpha_j)T-
+        (1-\alpha_j-a_j')\frac{x}{1-x}(V-T).
+\]
+The latter uses the chord from 1 to \(m\), with the exact value
+at zero. The same proof as for \eqref{eq:linkbound} gives
+\begin{equation}\label{eq:linksharp}
+ (1-\phi)u_{0i}+\phi u_{1i}
+ \le\frac{1-\phi}{d}\,Q_0+Q_1
+\end{equation}
+with either choice evaluated at \(T=t_{j,-i},V=p_{j,-i}\).
+Write
+\[
+ o_j=1-\frac{t-j}{P},\qquad
+ a_{ji}=\PP(\text{failure and }i\text{ present}\mid
+                        \text{one mark, layer }j).
+\]
+Then \(T=(t_j-a_{ji})/o_j\le t_j/o_j\) and
+\(V\ge(p_j+o_j-1)/o_j\). Substituting these upper and lower bounds
+respectively gives two uniform right sides \(L_0',L_1'\) for
+\eqref{eq:linksharp}. Here the primes refer only to this paragraph
+and the following estimates.
+
+For an exterior \(i\), keep the exterior and singleton failures in
+\eqref{eq:budget} and divide by \(s\). This gives
+\begin{align}
+ C'-c_i&\ge\eta_0(1-Bxy-Au_{0i}-B(1-xy)u_{1i})
+                +\sum_{j=0}^1 D_j T_j a_{ji}/s,\notag\\
+ \eta_0&=\frac{E}{s_0(1+x)b} .\label{eq:exbudget}
+\end{align}
+For example the upper exterior contribution is
+\((A/b)D(r/P)(1-u_{0i})/s\), and the lower one is
+\(D_1 E(t/P)(1-u_{1i})/s\). By insertion \(u_{0i}\ge u_{1i}\).
+As \(\phi\ge E\ge b\), we have
+\[
+ Au_{0i}+B(1-xy)u_{1i}
+ \le\frac{a}{1-\phi}\big((1-\phi)u_{0i}+\phi u_{1i}\big).
+\]
+To see this it suffices to check \(u_{1i}=0\) and \(u_{1i}=u_{0i}\).
+Thus for both \(h'=0,1\),
+\begin{equation}\label{eq:sharp}
+ z\le C'-\eta_0(1-Bxy)+\eta_0 a L_{h'}'/(1-\phi).
+\end{equation}
+
+For \eqref{eq:linksharp} and \eqref{eq:exbudget}, sum the differences
+between the larger and smaller sides against \(s\) times squares in
+\(y,c_i,c_i^2\). In the link comparison retain
+\(T=(t_j-a_{ji})/o_j\) while using the lower bound on \(V\).
+The \(h\)-th weighted sums of \(a_{ji}\) use just the conditional
+singleton failure moments of \(P_h-c_{\rm mark}^h\). Those of
+\(u_{ji}\) are exterior acceptance moments of \(P_h\) multiplied
+by \(P/(r-j)\). At exponent zero the program stores an additional
+factor \(y\) throughout these sums, so its constant-entry rule
+multiplies by one more \(y\).
+
+On either exterior slice with zero or one fixed mark the conditional
+acceptance links are decreasing in the exterior label. For the
+covariances \(\Delta_1,\Delta_2\) of these links with \(c_i,c_i^2\)
+we have
+\[
+ \Delta_1\ge0,\qquad (-J_u+d')\Delta_1\le\Delta_2\le(z+d')\Delta_1,
+ \qquad d'=-\tau q.
+\]
+Indeed the function \((z-c)(c-d')\) has nonnegative covariance with
+any weight increasing in coefficient order. It suffices to test
+upper final segments. A segment above \(d'\) has nonnegative mean,
+while the full mean is nonpositive. If it starts below \(d'\), its
+omitted initial segment has the smallest values since the function
+is increasing below \(d'\) and nonnegative above. Reflecting gives
+the other inequality. Average over fixed marks. In the mark variable
+itself, failure has nonpositive covariance with \(c_i\).
+
+\subsection{Ordered power moments}
+
+For the two groups use ordinary moment matrices and matrices
+multiplied by one or both endpoint differences. The mark interval
+is \([-\tau C_u,C_u]\), with \(C'\) also allowed as upper bound.
+For the exterior interval use \([-J_u,C_u]\). In particular
+\[
+ V_m=M_2-s_0q^2\ge0,\quad V_a=N_2-s_0\tau q^2\ge0,\qquad
+ M_2/s_0\le(C'+l)q-C'l .
+\]
+The last statement is the interval inequality on \([l,C']\).
+The matrix called \code{top indicator} uses \(c,c^2,c\ind_{\rm marked}\).
+The exterior centred moments \(v_j=s\sum_{i>m}(c_i+\tau q)^j\)
+have \(v_2=V_a\), with the ordinary moment and interval inequalities
+on \([-J_u+\tau q,z+\tau q]\). For example \(v_3+J_uv_2\ge0\).
+Also \(N_3\le zN_2\), for which the upper bound in \eqref{eq:sharp}
+can be substituted for \(z\).
+
+There is one useful global cubic bound. For \(Z=l\) or \(z\),
+\(C_1=C_u\) or \(C'\), and \(d'=-\tau C_1\), we have
+\begin{equation}\label{eq:cubic}
+ S_3\le 2d'v+(C_1-d')^2s_0 q+Z(v-s_0(1+\tau)C_1^2).
+\end{equation}
+Sum \((c_i-Z)(c_i-d')^2\) with weights \(s\). Exterior terms
+are nonpositive. On the marks the square is at most \((C_1-d')^2\).
+Use \(S_1=0\) and \(N/m=1+1/\tau\). Taking \(d'=0\) in the same
+argument also gives \(S_3\le C_u^2s_0 q+Z(v-s_0 C_u^2)\),
+since \(\abs{c_i}\le C_u\) on the marks.
+
+\subsection{Conditioned projections and matrix tests}
+
+Separate the state weights \(\mathrm w,\mathrm v,\mathrm d,
+\mathrm h,\mathrm q\) by the number of marks on the layer of the
+power argument. For counts zero and one take conditional expectations.
+For count at least two take the unnormalized expectation obtained
+by subtracting these two contributions from the unconditional moment.
+Lower powers use \(Y\) and fields still use \(X\).
+When there is one mark, we may include a power of its coefficient.
+Use the Gram lists
+\begin{gather*}
+ 1,q,q^2,e,v,M_2,u_0,u_1,L,qL,P_2,L^2,U,J,\\
+ c_{\rm mark}q,\quad c_{\rm mark},\quad c_{\rm mark}^2,\quad c_{\rm mark}L
+ \quad\text{(extra entries at count one)}.
+\end{gather*}
+With additional weight \(U\) on \(\mathrm w,\mathrm v\), or
+\eqref{eq:lowres} on \(\mathrm h\), use \(1,q,e,v,u_0,u_1,L\)
+and add \(c_{\rm mark}\) at count one. For the residual part with
+at least two marks use only 1 in these additional tests. In the
+lower case the count is determined by \(Y\), as required by the
+conditional inequality.
+
+Population powers at fixed count zero or one are given by ordinary
+sampling from \(\Omega\), with an independent uniform mark at count
+one. To compute raw moments for state \(\mathrm w\), first choose
+whether the deleted label is a mark. At count \(j=0,1\) this has
+probability \(jy\). In that branch start with \(H\) on an exterior
+lower row, then add a uniform mark. Otherwise start with \(H\) on
+a lower row with \(j\) marks and insert a uniform unused exterior
+point. Its \(l\)-th mean power is
+\[
+ \frac{N_l/s-P_l(Y)+j c_{\rm mark}^l}{P-(r-1-j)} .
+\]
+This determines the conditional moments used by the method
+\code{inserted} in \code{chord/traces.py}.
+
+Finally adjoin the two indicators of counts zero and one on \(X\)
+to \(G,\hH\) in the first two tests of \eqref{eq:bands}. For the
+upper count \(M\), \(\E M=1/n_0,\ \Var M=s_0(1-y/n_0)\).
+By symmetry the first projections of the indicators are proportional
+to the centred count. The covariance of \(T\) with the count is
+\(bs_0q\), and the covariance of \(\hH\) with the count is the
+variable \code{anchor}. Test positivity of the linear Gram matrix
+for the count and these last two base functions \(G,\hH\).
+Given a first row with one mark, the probabilities of zero and one
+marks in a disjoint upper row are \(D(m,r),F(m,r)\). Given a first
+row with zero marks, the probability of zero is \(D(m,r)-xF(m,r)\).
+These are the elementary hypergeometric probabilities on \(mr-1\)
+points. Symmetry gives the remaining entry of the disjoint form.
+For numerical evaluation cancel \(x\) in
+\((D-D(m,r))/\rho\) by using \((B-b)/\rho\).
+
+This describes the restrictions in \code{chord/marked.py},
+\code{chord/links.py} and \code{chord/traces.py}. The other
+scalar tests in these files are products of established nonnegative
+quantities and outer products of global scalars. In particular
+\(0\le V_a\le v\) and \(V_a+s_0(1+\tau)q^2=v-V_m\).
+Thus the same finite collection of necessary inequalities applies
+for all \(k\ge5,r\ge3\) in the indicated region.

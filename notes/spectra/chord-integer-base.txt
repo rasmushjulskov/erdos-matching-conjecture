@@ -1,0 +1,49 @@
+PASS 22 affine three-row weights in both certificates
+PASS five region rows and three subdivisions
+PASS 93 unique labels and 5 references
+m 4 positive sign margins in millionths [166000, 980, 640940]
+m 5 positive sign margins in millionths [162630, 7173, 593777]
+m 6 positive sign margins in millionths [160192, 10603, 647017]
+m 7 positive sign margins in millionths [158361, 12748, 721353]
+m 8 positive sign margins in millionths [156832, 14203, 796828]
+m 9 positive sign margins in millionths [155388, 15248, 873045]
+m 10 positive sign margins in millionths [154189, 16033, 949773]
+m 11 positive sign margins in millionths [153178, 16642, 1026866]
+m 12 positive sign margins in millionths [152316, 17128, 1104228]
+m 13 positive sign margins in millionths [151572, 17523, 1181795]
+m 14 positive sign margins in millionths [150924, 17851, 1259521]
+m 15 positive sign margins in millionths [150355, 18128, 1337374]
+PASS 72 rational parameter regions and the final large-m sign
+m=4, y 0 lower bound in millionths 6248
+m>=5, y 0 24 positive Bernstein coefficients, minimum in millionths 1892
+m=4, y 1/3 lower bound in millionths 1563
+m>=5, y 1/3 28 positive Bernstein coefficients, minimum in millionths 1825
+PASS 66 small parameter regions
+w 1/25 m >= 15 r >= 3 rectangles 48 min slack x 10^6 > 21204 near 15 3
+w 1/20 m >= 15 r >= 5 rectangles 176 min slack x 10^6 > 3682 near 15 5
+w 1/18 m >= 24 r >= 6 rectangles 66 min slack x 10^6 > 19694 near 24 6
+w 1/16 m >= 64 r >= 12 rectangles 15 min slack x 10^6 > 19017 near 64 12
+PASS scalar estimates for the first projection including the strict fourth-power comparison
+mean credit 0.22766843296656514
+boundary loss 0.11683386752136753 tail loss 0.10711885327635327 margin 0.03020976574074074
+PASS four-row scalar bounds, selector margin 123861/7840000
+PASS 21346 scalar divisions were exact
+PASS 324 rational values, four exponential products and zero-divisor rejections
+PASS 1960 parameter enclosures against binomial counts
+PASS 3936 packed entries against direct Gram products and binary64 decoding
+PASS strict, zero and wrong signs, uncertainty costs and lower substitution
+PASS coverage including six deliberately invalid covers
+PASS 114 positive constant entries and six zeros
+PASS degree 1 star kernel and 5 positive leading minors
+PASS degree 2 star kernel and 8 positive leading minors
+PASS d 3 intervals 263
+PASS d 4 intervals 332
+PASS d 5 intervals 97
+PASS d 6 intervals 94
+PASS d 7 intervals 83
+PASS d 8 intervals 79
+PASS d 9 intervals 76
+PASS d 10 intervals 74
+PASS d 11 intervals 72
+PASS d >= 12 rectangles 3256
+PASS three-row bound, scalar comparisons and integer arithmetic tests

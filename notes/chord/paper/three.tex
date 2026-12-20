@@ -1,0 +1,508 @@
+\section{The three-row certificate}\label{sec:three}
+
+In this appendix \(N=3r-1,\ t=r-1\). With the same admissibility
+conditions the required assertion is
+\begin{equation}\label{eq:three}
+ g+\frac{4r-2}{5r-2}h\le1 .
+\end{equation}
+The equality cases will also follow. The proof uses a separate
+certificate of size independent of \(r\), with no smaller-rank
+hypotheses. Rank two was proved in Lemma~\ref{lem:graph}. Hence
+assume \(r\ge3\). All program references here are relative to
+\code{notes/slice-exchange}.
+
+\subsection{Single and pair indicators}
+
+Permute the labels uniformly into three ordered rows of \(t\)
+slots and two individual spare slots. Use \(h_i\) for the lower
+indicator on row \(i\), and \(g_{ij}\) for the upper indicator on
+row \(i\) with spare \(j\), numbering from zero. The score of a
+row is the number of successful spares, changed to 3 when \(h_i=1\).
+By insertion a row scored 3 accepts both spares. A row scored 1
+accepts the smaller spare by shifting. For sorted scores
+\(a\le b\le c\), the partition condition excludes
+\(c=3,\ a\ge1,\ b\ge2\). The other fifteen types are \code{STATES}
+in \code{slice3.py}. Let \(p\) be their probability vector.
+Conditional on a type, all six placements of its rows, with
+multiplicities, and both orders of the spares are equally likely
+by slot symmetry. Hence every product of these indicators has
+an explicit mean linear in \(p\), obtained from twelve placements.
+
+Use \(g,h\) also as rank labels. Write \(f_g=G,\ f_h=H\).
+For a group of slots \(A\) of the appropriate size, \(f_a(A)\)
+means the indicator after placing the labels. For disjoint slot
+groups \(A,B\), let
+\[
+ q_{ab}=f_a(A)f_b(B),\qquad W_{ab}=f_a K_{ab}f_b,
+\]
+where \(K_{ab}\) averages over a disjoint second row.
+Thus \(W_{ab}\) is the conditional expectation of \(q_{ab}\)
+given the first set of labels. We place \(A\) on row 0 with
+spare 0 if upper, and \(B\) on row 1 with spare 1 if upper.
+Let \(C\) be the remaining group.
+
+Here are all 41 weighted quadratic forms. To compute an inner
+product, use the sum over orthogonal components as described below.
+When subtracting a raw mean linear in \(p\), homogenize by multiplying
+it by \(\sum_i p_i=1\).
+\begin{itemize}
+\item For each \(ab=gg,gh,hh\), \(F_{ab}\) records the nested
+inner product of the two single indicators, and \(K_{ab}\) records
+the disjoint inner product. Also take the two upper products
+\(g_{00}g_{01}\) and \(g_{00}g_{10}\), called \code{same} and
+\code{spare}. In these eight forms subtract the respective raw
+mean from the sum of components, giving zero.
+\item Pair \(q_{ab}\) with each of the following single indicators,
+again subtracting the raw mean to give zero.
+\[
+ \begin{array}{c|l}
+ gg & g_{00},h_0,h_2,g_{20}\\
+ gh & g_{00},h_0,h_1,h_2,g_{11},g_{21}\\
+ hh & h_0,h_2,g_{00},g_{20}
+ \end{array}
+\]
+\item For all eight ordered triples \(a,b,c\), use the identity
+\(\ip{W_{ab}}{K_{ac}f_c-W_{ac}}=0\) since the two factors have
+disjoint support.
+\item For each \(ab=gg,gh,hh\), \(Q_{ab}\) is the sum of the
+squared norms of the retained orthogonal projections of \(q_{ab}\),
+including the constant, minus its mean. This is nonpositive by
+Bessel's inequality and \(q_{ab}^2=q_{ab}\).
+\item There are eight nonpositive exchange forms \(I_{ab},N_{ab}\)
+defined next, for all ordered \(a,b\).
+\end{itemize}
+The certificate gives a linear combination \(\Sigma\) with
+strictly positive weights on all eleven inequalities. Consequently
+\(\Sigma\le0\) for actual families.
+
+\subsection{Exchange inequalities}
+
+On a fixed layer let
+\(D\varphi(A)=\sum_{i\in A,j\notin A}(\varphi(A)-\varphi(A-i+j))\).
+Write \(D_{A:C}\) for the restricted sum with target in \(C\), and
+\[
+ T_{ab}(\varphi)=\frac{N-|A|}{|C|}\E[q_{ab}D_{A:C}\varphi(A)] .
+\]
+For a shifted real test on the first slice,
+\begin{equation}\label{eq:exchange}
+ T_{gh}(\varphi)\le\tfrac12\ip{G}{D\varphi},\qquad
+ T_{hg}(\varphi)+T_{hh}(\varphi)\le\ip{H}{D\varphi}.
+\end{equation}
+Indeed, fix the first row and a target outside it. The prefactor
+cancels the probability of exclusion of that target from \(B\).
+Average both orientations of the swap. The first flag contributes
+half the product of its difference and the test difference,
+which is nonnegative. The other factor is the mean on the complement
+of the union of the adjacent sets. When the difference is nonzero
+one endpoint belongs to the family. For an upper endpoint the
+remaining \(2t\) labels have no complementary pair of lower
+members, since one could be extended by the unused point. The
+corresponding mean is at most \(1/2\). For a lower endpoint the
+remaining \(2r-1\) labels have no complementary upper and lower
+members by the same reasoning, so the two means sum to at most one.
+
+For shifted \(u\) solve \(D\varphi=u-\E u\) with mean zero.
+The connected slice graph gives existence and uniqueness. For
+\(i<j\), subtract the equations at \(R+i,R+j\). The operator on
+their difference is \(D'+NI\), where \(D'\) is the smaller slice
+Laplacian off \(i,j\), by sorting swaps according to whether they
+use \(i\) or \(j\). A negative minimum is impossible since the
+right side is nonnegative. Thus \(\varphi\) is shifted.
+For \(I_{ab}\) take \(u\) to be the nested average of \(f_b\)
+on the first slice. For \(N_{ab}\) take \(u=-K_{ab}f_b\).
+Both are shifted by coupling the two averages with a transposition.
+Use left minus right in \eqref{eq:exchange} for the first rank \(a\).
+These forms have zero constant contribution.
+
+\subsection{Harmonic coordinates on the permutation space}
+
+Use harmonic arrays as in Lemma~\ref{lem:spectra}, now on both
+labels and slots. Use the counting inner product on label arrays
+and uniform mean on slot arrays. Choose a counting-orthonormal
+basis \(v\) of the label harmonics in each degree \(d\).
+For a harmonic slot array \(u\) the corresponding function on
+bijections \(\sigma\) from slots to labels is
+\begin{equation}\label{eq:iso}
+ \sqrt{\frac{D_d}{\binom Nd}}\sum_{|J|=d}u(J)v(\sigma J),
+ \qquad D_d=\binom Nd-\binom N{d-1}.
+\end{equation}
+For fixed \(v\) this map is isometric, with orthogonal images for
+different \(v\) or degrees. Indeed the kernel
+\(\E[v(\sigma J)v'(\sigma J')]\) depends only on \(|J\cap J'|\).
+Expand it in \(\binom{|J\cap J'|}i\). Terms below either degree
+annihilate the corresponding harmonic arrays by summing over
+supersets. At equal degrees only a multiple of the identity survives
+on harmonics. The kernel vanishes on their orthogonal complement
+and its trace is \(\ip{v}{v'}\), giving the normalization
+in \eqref{eq:iso}.
+
+For a group \(A\) of \(a\) slots, its invariant harmonic taking
+value one on \(d\)-sets inside the group is
+\begin{equation}\label{eq:psi}
+ \psi_A(J)=(-1)^{d-i}\frac{(a-i)_{d-i}}{(N-a)_{d-i}},
+ \quad i=|J\cap A|,\qquad
+ P_a=\norm{\psi_A}^2=\frac{(a)_d(N-d+1)_d}{(N)_d(N-a)_d}.
+\end{equation}
+The recurrence is harmonic deletion. To check the norm, sum by
+intersection size and use
+\[
+ \sum_{j=0}^d\binom dj (a-d+j)_j/(N-a)_j
+       =(N-d+1)_d/(N-a)_d ,
+\]
+which is Vandermonde's identity after clearing denominators.
+There is no such component for \(a<d\). Averaging a harmonic
+array \(u\) under permutations preserving \(A\) gives
+\(u(A^d)\psi_A\), with \(u(A^d)\) the average on \(d\)-sets
+in \(A\). Thus \(\ip{u}{\psi_A}=P_a u(A^d)\).
+
+These components span all single flags, since the dimensions through
+degree \(a\) sum to \(\binom Na\). The Laplacian \(D\) has eigenvalue
+\(d(N-d+1)\), by substitution in \eqref{eq:psi} at \(J\subseteq A\)
+and invariance. For a fixed label basis vector write the single
+arrays as \(z_g\psi_A,z_h\psi_B\) on their respective groups.
+Use pair arrays \(u_{gg},u_{gh},u_{hh}\) from the orthogonal
+projections of the pair indicators, invariant under permutations
+within \(A,B,C\), symmetric in \(A,B\) for equal ranks.
+These invariances hold since the projections commute with slot
+permutations. The coefficient of \(W_{ab}\) is \(u_{ab}(A^d)\).
+All placements of a given pair are related by slot permutations,
+so only these three arrays are required. We retain degrees through
+\(r\). All single-dependent inner products are then exact. Any
+unused components of pair indicators enter only through the Bessel
+inequalities.
+
+\subsection{Coordinates and exchange coefficients}
+
+In formulas that use rank sizes, \(g\) stands for \(r\), and \(h\)
+stands for \(t\). For \(d<r\) a pair array is determined by the
+values \(u_{ij}=u(A^iB^jC^{d-i-j})\) with \(i+j=d\), identifying
+symmetric entries when appropriate. For \(i+j<d\), use
+\[
+ (|C|-d+i+j+1)u_{ij}=-(|A|-i)u_{i+1,j}-(|B|-j)u_{i,j+1}.
+\]
+The norm uses the weights
+\(\binom{|A|}i\binom{|B|}j\binom{|C|}{d-i-j}/\binom Nd\).
+The disjoint conditional expectation of \(f_b\) on the first group
+has coefficient \(\kappa_b z_b\), where
+\(\kappa_b=(-1)^d(b)_d/(N-b)_d\).
+A nested inner product uses the smaller \(P\).
+A single test on a group \(F\) of size \(f\) paired with a pair
+array gives \(z_f P_f u(F^d)\). When \(F\) consists of a base and
+a spare, a uniform \(d\)-subset uses the spare with probability
+\(d/r\). The two upper moments with one common base or one common
+spare give the following multiples of the upper squared norm,
+respectively,
+\[
+ 1-\frac{d(N-d+1)}{r(N-r)},\qquad
+ (1-d/r)\kappa_r+\frac dr(-1)^{d-1}\frac{(r-1)_{d-1}}{(N-r)_{d-1}}.
+\]
+The first formula averages over one swap. The second conditions
+on use of the common slot in \eqref{eq:psi}.
+
+The coefficient from the restricted swaps in \eqref{eq:exchange} is
+\begin{equation}\label{eq:exd}
+ D_{ab}=\frac{N-a}{N-d+1}\left[u_{ab}(A^d)-u_{ab}(A^{d-1}C)\right].
+\end{equation}
+Indeed, for each swap the replacement appears with probability
+\(d/a\) in a uniform \(d\)-subset of the first row. The inverse
+Laplacian divides by \(d(N-d+1)\), and the scaled sum counts
+\(a(N-a)\) swaps. Put
+\(b_g=z_g/2-D_{gh}\), \(b_h=z_h-D_{hg}-D_{hh}\).
+For \(I_{ab},N_{ab}\) this gives
+\[
+ -P_{\min(a,b)}z_b b_a,\qquad P_a\kappa_b z_b b_a ,
+\]
+respectively. These instructions generate the full quadratic
+forms in \code{slice3.degree} for \(d=1,2\).
+
+\subsection{A matrix of fixed size for all higher degrees}
+
+For \(3\le d\le r\), set
+\[
+ x=1/r,\quad y=d/r,\quad z=1/d,\quad \rho=\kappa_r,\quad
+ \delta=(1-y)(1-y/2),\quad s=\sqrt\delta.
+\]
+Put \(p_A=\sqrt{P_a/P_r}\) for a group of size \(a\), so
+\(p_g=1,\ p_h=s\). Retain just the six coordinates
+\[
+ (Z_g,Z_h,V_{gg},V_{gh},V_{hg},V_{hh}),\qquad
+ Z_a=\sqrt{P_a}z_a,\qquad V_{ab}=\sqrt{P_a}u_{ab}(A^d).
+\]
+On each pair space use \(e_A=\psi_A/\sqrt{P_a}\) and the vector
+\(m_A\) representing the functional
+\[
+ \ip{m_A}u=\sqrt{P_r}\frac{N-a}{N-d+1}
+ \left[u(A^{d-1}C)+\frac{a-d+1}{N-a}u(A^d)\right] .
+\]
+Then \(\sqrt{P_a}D_{ab}=\ip{e_A-p_A m_A}{u_{ab}}\). Use
+the analogous vectors at \(B\). For symmetric pairs project by
+averaging the \(A,B\) directions. A single test of size \(f\)
+inside \(C\) has direction \((p_f/p_C)e_C\) against the normalized
+single coefficient. A lower test in an upper group contributes
+\(s e_A\). An upper test adjoining a spare from \(C\) to a lower
+group contributes \(s e_A+(1-\delta)m_A\), since
+\(d(N-d+1)/(r(N-t))=1-\delta\). For \(gg\), an upper test on
+\(C\) with a spare in \(A\) contributes \(s e_C\) after symmetry.
+In this last case \(C\) is a lower group and the spare averages
+over its entire complement. This lists all the required directions.
+
+With group sizes \(a,b,c\) the Gram entries before symmetrizing are
+\begin{equation}\label{eq:exgram}
+ \begin{aligned}
+ \ip{e_A}{e_B}&=p_Ap_B\rho, &
+ \ip{m_A}{e_A}&=0,\\
+ \ip{m_A}{e_B}&=p_B\rho, &
+ \ip{m_A}{e_C}&=-\frac bc p_C\rho,\\
+ \norm{m_A}^2&=\frac{b(a-d+1)(N-a-d)}
+  {c\,d(N-d+1)(N-a-1)p_A^2}, &
+ \ip{m_A}{m_B}&=\rho\left(1-\frac{(N-a)(N-b)}{dc(N-d+1)}\right).
+ \end{aligned}
+\end{equation}
+Here is a direct derivation that includes \(d=r\).
+For a group \(F\) of size \(f\ge d\) write
+\(\chi_F=\psi_F/P_f\). It represents the functional
+\(u\mapsto u(F^d)\). As a consequence of \eqref{eq:psi},
+\(\chi_F(J)=\rho/P_r\) whenever \(J\cap F=\varnothing\).
+This gives the first entry.
+
+Write \(A+i=A\cup\{i\}\), and average over one slot chosen uniformly
+from the indicated set. We have
+\begin{equation}\label{eq:oneslot}
+ m_A=\sqrt{P_r}\frac{(N-a)(a+1)}{d(N-d+1)}
+ \left(\E_{i\in C}\chi_{A+i}-\E_{i\notin A}\chi_{A+i}\right).
+\end{equation}
+Indeed, a uniform \(d\)-subset of \(A+i\) uses \(i\) with probability
+\(d/(a+1)\). The cases in which it does not use \(i\) cancel.
+By harmonic deletion the average of \(u(A^{d-1}i)\) over all
+outside \(i\) is \(-(a-d+1)u(A^d)/(N-a)\), interpreted as zero
+when \(a=d-1\). This proves \eqref{eq:oneslot}.
+
+The right side vanishes at \(J\subseteq A\). For \(J\cap A=\varnothing\),
+the two possible values of \(\chi_{A+i}(J)\), according as \(i\)
+is outside or inside \(J\), are
+\(\rho/P_r\) and \(-(N-a-d)\rho/((a+1)P_r)\). Thus
+\[
+ m_A(J)=\frac{\rho}{\sqrt{P_r}}
+ \left(1-\frac{(N-a)|J\cap C|}{dc}\right).
+\]
+Testing on \(A^d,B^d,C^d\) gives the next three entries where
+these directions exist. Applying the functional defining \(m_B\)
+to the values on \(B^{d-1}C\) and \(B^d\) gives the cross term
+in \eqref{eq:exgram}, again omitting the second term if \(b=d-1\).
+
+Finally take \(J\) of type \(A^{d-1}C\). In \eqref{eq:oneslot}
+the two possible intersection sizes with \(A+i\) are \(d-1,d\).
+The difference in the two values of \(\chi_{A+i}(J)\), larger
+minus smaller, is \((N-d+1)/((N-a-1)P_{a+1})\).
+The probability of intersection size \(d\) increases by
+\(1/c-1/(N-a)\) on restricting to \(C\).
+Evaluating the defining functional on \(m_A\) itself now gives
+\[
+ \norm{m_A}^2=\frac{P_r}{P_{a+1}}\,
+ \frac{b(a+1)(N-a)}{c\,d(N-d+1)(N-a-1)} .
+\]
+This is the norm in \eqref{eq:exgram} by \eqref{eq:psi}. When
+\(a=t,\ d=r\), the displayed expression uses \(P_{a+1}=P_r\)
+and \((a+1)(N-a)=2r^2\), with no division by a vanishing norm.
+
+At \(d=r\) the lower single and its first-row \(V\) coordinates
+are zero. Unavailable \(e\) directions may be omitted.
+The program pads them with orthogonal dummy unit directions having
+zero retained value and zero test coefficient. Their cross terms
+vanish at \(s=0\). The same convention applies to \(C\) of lower rank.
+
+Let \(U\) list the retained directions of a pair and \(E_0\) the
+other directions, as columns. Write their Gram matrix as
+\(\left(\begin{smallmatrix}G_0&B_0\\B_0^T&C_0\end{smallmatrix}\right)\).
+The matrix \(G_0\) is \((1+p_A^2\rho)/2\) for a symmetric pair,
+and the two by two correlation matrix with off-diagonal \(s\rho\)
+for a mixed pair. It is positive definite since \(|\rho|<1\).
+For a positive pair norm weight \(\sigma\) and linear coefficient
+\(UL_1Z+E_0L_2Z\) in the pair array, minimize
+\(\sigma\norm u^2+\ip u{UL_1Z+E_0L_2Z}\) subject to \(U^*u=V\).
+Writing \(u=UG_0^{-1}V+u_\perp\) and completing the square gives
+\begin{equation}\label{eq:exschur}
+ \sigma V^TG_0^{-1}V+
+ V^T(L_1+G_0^{-1}B_0L_2)Z-
+ \frac{Z^TL_2^T(C_0-B_0^TG_0^{-1}B_0)L_2Z}{4\sigma}.
+\end{equation}
+No independence of the other directions is needed. Apply
+\eqref{eq:exschur} to all three pairs and add the \(W\) identities
+and the terms involving singles alone. This is the six by six
+matrix constructed in \code{tail3.tail}. Positive definiteness
+forces all six retained variables to vanish in the equality case.
+The positive pair norm terms then force the pair arrays to vanish too.
+
+\subsection{The certificate data}
+
+To make the certificate reconstructible, Table~\ref{tab:weights}
+gives all its free coordinates. The two integers \(A,B\) in each
+entry specify the weight \((A+3Bx)/1000\). The other 19 weights
+are determined by linear equations over \(\Q(x)\) as follows.
+\begin{table}[htbp]\centering
+\small
+\caption{Free weights for the three-row certificate}\label{tab:weights}
+\begin{tabular}{lrr@{\qquad}lrr}
+\toprule
+Form & \(A\)& \(B\)&Form & \(A\)& \(B\)\\
+\midrule
+\(F_{gh}\)&35527&-12029&\(W_{ghg}\)&15489&14883\\
+\(K_{gh}\)&30175&9578&\(W_{ghh}\)&6584&579\\
+\code{spare}&10883&-1500&\(W_{hgh}\)&-31457&34487\\
+\(gg.g_{00}\)&-8476&-1199&\(W_{hhg}\)&26607&-36624\\
+\(gg.h_0\)&2979&4049&\(W_{hhh}\)&4499&1729\\
+\(gh.g_{00}\)&-13081&13839&\(N_{gg}\)&3238&8408\\
+\(gh.h_1\)&-18967&5035&\(I_{gh}\)&16&3064\\
+\(gh.h_2\)&4792&1971&\(N_{gh}\)&12271&-12061\\
+\(gh.g_{11}\)&-38349&12726&\(I_{hg}\)&27342&-14746\\
+\(hh.h_0\)&-11749&2762&\(N_{hg}\)&1166&-1030\\
+\(hh.g_{00}\)&-35391&19463&\(N_{hh}\)&16&21437\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let \(\ell\) be the vector of excesses of the left side of
+\eqref{eq:three} over one, evaluated on the fifteen types.
+It has one strictly positive entry \(j=033\), one zero at \(222\),
+and all others strictly negative. Let \(\epsilon_i\) be coordinate
+vectors. Nonnegative \(p\) with \(\ell^Tp\ge0\) are generated by
+\[
+ u_j=\epsilon_j,\qquad
+ u_i=\epsilon_i-(\ell_i/\ell_j)\epsilon_j\quad(i\ne j).
+\]
+In fact the coefficients are \(\ell^Tp/\ell_j\) on \(u_j\)
+and \(p_i\) elsewhere. Require the constant matrix of \(\Sigma\)
+on this basis to vanish on the six upper triangle entries among
+\(003,113,222\).
+
+In degrees one and two require the full matrices of \(\Sigma\)
+to annihilate the star vector of that degree. This vector is obtained
+by marking an unordered pair of slots as the two centres, and taking
+each single or pair event on this pair of slots. For an event \(f\)
+of mean \(\mu\), the linear coefficient at slot \(i\) is
+\[
+ \gamma_i=\frac1{N-2}\sum_{j\ne i}(f(ij)-\mu),
+\]
+leaving the harmonic degree-two residual
+\(f(ij)-\mu-\gamma_i-\gamma_j\). Evaluate each array on its group
+or boundary coordinates as above. These vectors indeed give the
+star directions in \eqref{eq:iso}, up to a common scalar per label
+basis vector. The event is evaluated on the inverse images of the
+two fixed centres, so summing the linear coefficients uses the
+centred indicator of the two centres on the label side. The
+quadratic residual uses the harmonic projection of their pair
+indicator on the label side. The first coordinate is nonzero for
+both slot vectors.
+
+There are six and nine coordinates respectively, listing singles
+first, then \(gg,gh,hh\) in increasing order of the number of slots
+in the first group, keeping the smaller index when symmetric.
+Use the six upper triangle equations in row order followed by these
+six and nine kernel equations. Omit rows 5 and 7 numbered from zero
+to solve a square system, then recheck \emph{all} 21 equations.
+The exact checks in \code{replay.sh} are the following.
+\begin{enumerate}
+\item On \(0\le x\le1/3\), \code{cert3.py} checks the signs of the
+weight denominators, the eleven strictly positive inequality weights
+and the excesses. The constant matrix in the generator basis has
+114 strictly positive upper triangle entries and the six prescribed
+zeros. In particular it is strictly positive on any vector of
+positive excess. In degrees one and two deleting the first coordinate
+gives respectively five and eight strictly positive \(LDL^T\) pivots.
+With the kernel equations this proves positive semidefiniteness and
+identifies the whole kernel.
+\item For \(3\le d\le11\), \code{fixed3.py} checks all six pivots
+of the reduced matrix on \(0\le x\le1/d\). A congruence multiplies
+\(Z_h,V_{hg},V_{hh}\) by \(s\) and a factor \(\delta\) is cancelled
+from just their pivots. This gives rational functions for the original
+pivots. All are strictly positive up to the endpoint by continuity
+of the unscaled matrix and nonvanishing of preceding pivots. To check
+the sign of a polynomial on \([l,u]\), check the endpoints and use
+nonnegative coefficients after substituting \((l+uz)/(1+z)\) and
+clearing the denominator, bisecting if needed.
+\item For \(d\ge12\) the first three factors of
+\((r)_d/(2r-1)_d\) multiply to at most \(1/8\) and each further
+factor is at most \(1/2\). Use \(0\le y\le1,\ 0\le z\le1/12\),
+\(x=yz,\ |\rho|\le1/4096\). The program \code{boxes3.py} encloses
+the weights by endpoint values after a derivative sign check or
+by a certified derivative bound. All interval operations round
+outwards on the grid \(2^{-46}\mathbb Z\), using integer square
+root for \(s\). A symmetric matrix with entrywise enclosure
+\(M\pm E\) is bounded below by \(M-\operatorname{diag}(E\mathbf1)\)
+since \(2|uv|\le u^2+v^2\). The integer-scaled leading principal
+minors of this lower matrix are positive on 3,224 boxes partitioning
+the rectangle.
+\end{enumerate}
+Thus \(0\ge\Sigma\ge0\) for any pair of nonnegative excess,
+with a contradiction for positive excess. This proves
+\eqref{eq:three}.
+
+\paragraph{Finite cross-checks.}
+As a test of the formulas, \code{placements3.py} runs through the
+ordered bases and ordered spares for six families at each of
+\(r=3,4\). It projects onto the kernel of the deletion matrix
+directly. For a slot \(d\)-set \(J\), the vector of coefficients
+at \(J\) in the label harmonic basis is the projection of
+\(\E[f\mid\sigma J=\cdot]\) onto that basis, multiplied by
+\(\sqrt{D_d/\binom Nd}\). This follows by taking inner products
+in \eqref{eq:iso}. One can therefore compute the products of
+coefficients without choosing a basis, using the counting projection
+matrix. The program also solves the full slice Laplacian and sums the
+restricted swaps. These tests compare all 41 forms. Independently,
+\code{audit3.py} compares the Gram and Schur matrices with full
+finite linear algebra for \(3\le d\le r\le10\). The extra check
+\code{chord/exact/added\_slot.py} evaluates \eqref{eq:oneslot}
+directly and compares 25,585 entries of the three Gram matrices
+for \(3\le d\le r\le36\), including the missing directions.
+
+\subsection{Equality in the three-row calculation}
+
+At equality the constant term of \(\Sigma\) is zero. Its matrix
+in the generator basis is nonnegative entry by entry. The diagonal
+alone shows that only the three generators with indices
+\(003,113,222\) can occur. Since each generator may also use \(033\),
+the only possible score patterns, in any placement, are
+\[
+             003,\qquad 033,\qquad 113,\qquad 222 .
+\]
+Every placement has positive probability. We give the remaining
+argument directly from these patterns.
+
+Suppose \(G(X)=0\), \(i\in X\) and \(B\) is any \(t\)-set disjoint
+from \(X\) with \(H(B)=0\). Then \(G(B+i)=0\). Indeed, use first
+rows \(X-i,B\), spares \(i,v\) with \(v\) outside \(X\cup B\),
+and the remaining points as the third row. The first row rejects
+\(i\), so its score is at most one. If the second row has a success,
+both scores must be one. In that case the same spare succeeds
+in both rows by shifting.
+
+Now fix \(v\notin X\) and split the complement of \(X+v\) into
+two \(t\)-sets \(B,C\). Use \(X-i,B,C\) with spares \(i,v\).
+The scores of \(B,C\) are independent of \(i\in X\) by the preceding
+paragraph. For the first row, \(v\) succeeds exactly when the other
+two scores sum to four. We have proved
+\[
+       G(X-i+v)\ \text{is independent of }i\in X
+       \quad\text{whenever }G(X)=0,\ v\notin X .
+\]
+
+If \(w\in X\), inserting any \(v>w\) outside \(X\) in place of
+\(w\) gives another missing row by shifting. Thus the same is true
+in place of \emph{any} point. It follows that every \(r\)-set on
+\(\{w,\ldots,N\}\) is missing. To reach such a target, replace points
+outside it by points of the target, retaining \(w\) until the last
+replacement if it must be removed.
+
+If the upper family is full we have the clique. Otherwise let \(w\)
+be the smallest label occurring in a missing row. The upper family
+consists of all sets hitting \([w-1]\). If \(w\ge4\), take a missing
+\(X\) and a \(t\)-set \(B\) disjoint from it containing 1 but
+neither 2 nor 3. There are \(2r-4\) available points for its other
+\(r-2\) entries. All extensions of \(B\) are present, so the first
+paragraph about a missing \(X\) forces \(H(B)=1\). With \(B\) as
+one row and 2 and 3 as spares, that row scores three and both others
+score at least two, an impossibility. Hence \(w\le3\).
+Corollary~\ref{cor:linkmass} gives \(g\ge1-D\), so the upper family
+must be the full two-centre star. Insertion and the equality line
+then give exactly its lower star. The implication from the four
+patterns is checked in \code{ThreeRigidity}.

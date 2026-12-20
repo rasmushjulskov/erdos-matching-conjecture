@@ -1,0 +1,46 @@
+{"version": "0.1.0",
+ "sandboxed": true,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "kernel_reports":
+  {"nanoda": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+   "con-ron": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+   "Lean default": {"output": {"str": {"string": ""}}, "judgement": "skipped"}},
+  "export_solution":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "export_challenge":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "config":
+  {"theorem_names":
+   ["Erdos1020.erdos_1020_one", "Erdos1020.erdos_1020_boundary"],
+   "solution_module": "Solution",
+   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+   "external_kernels":
+   {"nanoda": ["/home/verifier/toolchain/bin/nanoda_bin"],
+    "con-ron":
+    ["/home/verifier/toolchain/bin/con-ron", "--jobs=1", "--verified"]},
+   "definition_names": [],
+   "challenge_module": "Challenge"},
+  "compare_statements":
+  {"output":
+   {"str":
+    {"string":
+     "Challenge and solution theorem statement do not match: 'Erdos1020.erdos_1020_one'"}},
+   "judgement": "failure"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "skipped"},
+  "build_solution":
+  {"output":
+   {"proc":
+    {"stdout":
+     "✔ [1547/1569] Built MatchingSpec (288ms)\n✔ [1567/1569] Built Solution (373ms)\nBuild completed successfully (1569 jobs).\n",
+     "stderr": ""}},
+   "judgement": "success"},
+  "build_challenge":
+  {"output":
+   {"proc":
+    {"stdout":
+     "⚠ [1545/1547] Built Challenge (300ms)\nwarning: Challenge.lean:60:8: declaration uses `sorry`\nwarning: Challenge.lean:68:8: declaration uses `sorry`\nBuild completed successfully (1547 jobs).\n",
+     "stderr": ""}},
+   "judgement": "success"}},
+ "judgement": "failure"}

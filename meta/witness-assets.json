@@ -1,0 +1,46 @@
+{
+  "total_witnesses": 6383,
+  "cover_sha256": "c888b5208511393a193a2de38b8560f082a494518f8275bb53ff5e57a0ad6609",
+  "release_tag": "v1.0.0",
+  "zenodo_doi": "10.5281/zenodo.25459030",
+  "assets": {
+    "four": {
+      "filename": "witnesses-four.tar.gz",
+      "sha256": "1a731b156b3d7e5312b499534a79dee54a7d585b4782f43f92774271a9043293",
+      "bytes": 47636677,
+      "files": 413,
+      "regions": {
+        "far": 95,
+        "high": 41,
+        "large": 27,
+        "low": 103,
+        "medium": 28,
+        "middle": 92,
+        "small": 27
+      }
+    },
+    "bulk": {
+      "filename": "witnesses-bulk.tar.gz",
+      "sha256": "3e235224a1b02f834b7d432a0603d2f03f908b8f8669d32d4f18c660b4e88876",
+      "bytes": 482633776,
+      "files": 3271,
+      "regions": {
+        "far": 813,
+        "high": 740,
+        "low": 879,
+        "middle": 839
+      }
+    },
+    "star": {
+      "filename": "witnesses-star.tar.gz",
+      "sha256": "daa048caf062ceb5af9445f179df3d8ae14af3eef1d827625703e971332e1654",
+      "bytes": 1306785901,
+      "files": 2699,
+      "regions": {
+        "large": 852,
+        "medium": 1154,
+        "small": 693
+      }
+    }
+  }
+}

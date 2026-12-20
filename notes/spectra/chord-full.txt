@@ -1,0 +1,32 @@
+First full coverage reconstruction, exact rational endpoints.
+Smallest margins below are rounded, actual acceptance used strict signs.
+Four-row induction
+grid 147 minimum 2.26209381e-07
+lines y 4 4 7 pieces 266 minimum 1.25888278e-06
+Four unmarked general regions
+grid 1680 minimum 2.93658093e-07
+lines x 3 23 84 pieces 906 minimum 4.8924617e-09
+lines y 5 24 80 pieces 407 minimum 1.16039232e-08
+surface low 105 minimum 6.7093894e-07
+surface high 26 minimum 0.000223723774
+surface middle 82 minimum 5.93992548e-07
+surface far 98 minimum 2.34871362e-07
+Three marked general regions
+grid 1260 minimum 6.77001013e-08
+lines x 3 23 63 pieces 633 minimum 6.2429518e-09
+lines y 5 24 60 pieces 151 minimum 7.4503999e-06
+surface small 105 minimum 6.9267842e-08
+surface medium 430 minimum 1.03312948e-09
+surface large 120 minimum 1.89979445e-07
+All seven regions at all k >= 5 and r >= 3
+grid 2940 minimum 6.77001013e-08
+lines x 3 23 147 pieces 1539 minimum 4.8924617e-09
+lines y 5 24 140 pieces 558 minimum 1.16039232e-08
+surface low 105 minimum 6.7093894e-07
+surface high 26 minimum 0.000223723774
+surface middle 82 minimum 5.93992548e-07
+surface far 98 minimum 2.34871362e-07
+surface small 105 minimum 6.9267842e-08
+surface medium 430 minimum 1.03312948e-09
+surface large 120 minimum 1.89979445e-07
+PASS each integer grid, infinite strip and complete rectangle cover

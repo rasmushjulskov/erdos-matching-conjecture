@@ -1,0 +1,199 @@
+numpy 2.5.5
+scipy 1.18.1
+clarabel 0.11.1
+python-flint 0.9.0
+Finite weighted chord. First complete four-region coverage.
+All margins below are rounded displays. Successful signs were checked with Arb.
+Finite grid k=5..24 r=3..23
+row 3 80 14 18.0
+row 4 160 27 37.2
+row 5 240 38 54.2
+row 6 320 51 72.4
+row 7 400 57 87.5
+row 8 480 64 103.9
+row 9 560 69 117.2
+row 10 640 74 130.7
+row 11 720 80 143.0
+row 12 800 86 154.5
+row 13 880 89 163.6
+row 14 960 92 172.4
+row 15 1040 97 182.7
+row 16 1120 99 190.6
+row 17 1200 101 198.4
+row 18 1280 103 206.0
+row 19 1360 105 213.7
+row 20 1440 106 220.1
+row 21 1520 107 226.6
+row 22 1600 111 235.6
+row 23 1680 115 244.7
+verified 1680 minimum 2.936580930668147e-07
+Lines give region, variable, fixed parameter, first varying denominator, pieces, tries, minimum gap.
+line low x 3 24 10 11 4.16685965e-06
+line high x 3 24 11 11 0.0062567798
+line middle x 3 24 10 11 5.06188592e-05
+line far x 3 24 8 8 0.00161542471
+line low x 4 24 14 15 8.15886848e-06
+line high x 4 24 10 10 0.00430186499
+line middle x 4 24 16 16 2.84423764e-05
+line far x 4 24 8 8 0.00073208877
+line low x 5 24 13 14 1.66614059e-05
+line high x 5 24 10 10 0.00610822959
+line middle x 5 24 13 13 2.33062993e-07
+line far x 5 24 8 8 0.000469359656
+line low x 6 24 13 14 1.51748648e-05
+line high x 6 24 8 8 0.00158986756
+line middle x 6 24 20 21 4.8924617e-09
+line far x 6 24 16 16 0.000113666988
+line low x 7 24 12 13 5.57246743e-07
+line high x 7 24 10 10 0.00151930661
+line middle x 7 24 10 10 2.88903391e-06
+line far x 7 24 8 8 6.22161409e-05
+line low x 8 24 12 13 9.86421658e-06
+line high x 8 24 8 8 0.00348982781
+line middle x 8 24 10 10 7.91667903e-07
+line far x 8 24 8 8 2.59511175e-05
+line low x 9 24 12 13 8.50316923e-06
+line high x 9 24 10 10 0.00126415723
+line middle x 9 24 10 10 8.95149327e-07
+line far x 9 24 8 8 7.07919343e-06
+line low x 10 24 14 15 8.12690864e-06
+line high x 10 24 8 8 0.00049458905
+line middle x 10 24 10 10 2.05362283e-06
+line far x 10 24 8 8 4.24224871e-05
+line low x 11 24 13 14 4.07881516e-06
+line high x 11 24 8 8 0.000962158069
+line middle x 11 24 10 10 3.07824309e-06
+line far x 11 24 8 8 3.18596378e-05
+line low x 12 24 13 14 3.20838674e-06
+line high x 12 24 6 6 0.00197701089
+line middle x 12 24 10 10 4.88986718e-06
+line far x 12 24 8 8 2.43002688e-05
+line low x 13 24 13 14 5.46869343e-06
+line high x 13 24 6 6 0.00306063799
+line middle x 13 24 10 10 3.60078114e-07
+line far x 13 24 8 8 1.86036907e-05
+line low x 14 24 13 14 2.80165746e-06
+line high x 14 24 6 6 0.00402285227
+line middle x 14 24 16 18 8.26821984e-08
+line far x 14 24 8 8 1.42327888e-05
+line low x 15 24 13 14 8.38219238e-07
+line high x 15 24 6 6 0.00347217388
+line middle x 15 24 22 22 1.57246826e-07
+line far x 15 24 8 8 1.0823577e-05
+line low x 16 24 13 14 3.94611676e-07
+line high x 16 24 6 6 0.0046142816
+line middle x 16 24 15 16 7.29868507e-07
+line far x 16 24 11 11 7.77695236e-06
+line low x 17 24 13 14 3.49540153e-07
+line high x 17 24 6 6 0.00482256207
+line middle x 17 24 12 12 1.17201915e-07
+line far x 17 24 11 11 4.58920336e-06
+line low x 18 24 15 16 2.05952787e-05
+line high x 18 24 6 6 0.0050855099
+line middle x 18 24 16 16 2.38496906e-07
+line far x 18 24 11 11 1.73564815e-06
+line low x 19 24 13 14 1.09511952e-08
+line high x 19 24 6 6 0.00533524702
+line middle x 19 24 12 12 5.9951969e-07
+line far x 19 24 13 13 2.64377938e-05
+line low x 20 24 13 14 6.93834589e-06
+line high x 20 24 6 6 0.00563686766
+line middle x 20 24 12 12 2.46429258e-06
+line far x 20 24 13 13 7.87023001e-06
+line low x 21 24 15 16 2.04692532e-05
+line high x 21 24 6 6 0.00588371678
+line middle x 21 24 10 10 5.39708457e-07
+line far x 21 24 13 13 2.26274039e-05
+line low x 22 24 15 16 2.06268801e-05
+line high x 22 24 6 6 0.00602816352
+line middle x 22 24 10 10 2.60673174e-06
+line far x 22 24 13 13 2.08988221e-05
+line low x 23 24 15 16 2.00825806e-05
+line high x 23 24 6 6 0.00609881803
+line middle x 23 24 10 10 4.34023762e-06
+line far x 23 24 13 13 1.97876915e-05
+line low y 5 24 4 4 8.27196526e-05
+line high y 5 24 2 2 0.00703932422
+line middle y 5 24 4 4 0.000246766744
+line far y 5 24 2 2 0.000945060281
+line low y 6 24 3 4 9.93381493e-05
+line high y 6 24 4 4 0.00938713499
+line middle y 6 24 4 4 8.07932134e-05
+line far y 6 24 4 4 0.000488372241
+line low y 7 24 5 6 8.9018739e-05
+line high y 7 24 6 6 0.00736564808
+line middle y 7 24 4 4 7.45678073e-06
+line far y 7 24 4 4 1.23451817e-05
+line low y 8 24 3 4 9.1320589e-05
+line high y 8 24 2 2 0.00482424202
+line middle y 8 24 4 4 3.04718439e-05
+line far y 8 24 6 6 0.000394124178
+line low y 9 24 3 4 9.15597911e-05
+line high y 9 24 2 2 0.00589259309
+line middle y 9 24 6 6 0.000102151472
+line far y 9 24 6 6 0.000253292289
+line low y 10 24 3 4 8.7762917e-05
+line high y 10 24 6 6 0.0055625368
+line middle y 10 24 6 6 1.23048587e-05
+line far y 10 24 5 6 0.000312870985
+line low y 11 24 4 4 4.49895653e-05
+line high y 11 24 10 10 0.0029298872
+line middle y 11 24 6 6 1.68415967e-05
+line far y 11 24 6 6 1.18283535e-07
+line low y 12 24 4 4 5.80701189e-05
+line high y 12 24 6 6 0.00896250122
+line middle y 12 24 6 6 3.52202574e-05
+line far y 12 24 6 6 4.8374767e-05
+line low y 13 24 4 4 4.56083493e-06
+line high y 13 24 4 4 0.00313858024
+line middle y 13 24 10 10 1.16039232e-08
+line far y 13 24 6 6 9.84200848e-05
+line low y 14 24 4 4 2.60779233e-05
+line high y 14 24 8 8 0.00124273605
+line middle y 14 24 6 6 1.08392463e-05
+line far y 14 24 6 6 0.000134434913
+line low y 15 24 4 4 3.93596692e-05
+line high y 15 24 8 8 0.00238233714
+line middle y 15 24 6 6 4.94604889e-05
+line far y 15 24 6 6 0.000151962726
+line low y 16 24 4 4 4.61436084e-05
+line high y 16 24 8 8 3.61604634e-06
+line middle y 16 24 4 4 4.39488325e-06
+line far y 16 24 4 4 3.69471944e-05
+line low y 17 24 4 4 5.11896541e-05
+line high y 17 24 9 9 0.0052906471
+line middle y 17 24 4 4 6.50749014e-06
+line far y 17 24 4 4 7.11159037e-05
+line low y 18 24 4 4 1.01936021e-05
+line high y 18 24 8 8 0.00068229883
+line middle y 18 24 4 4 9.38495388e-05
+line far y 18 24 4 4 9.70445582e-05
+line low y 19 24 4 4 2.1152864e-05
+line high y 19 24 8 8 0.00665793397
+line middle y 19 24 4 4 0.000162956449
+line far y 19 24 4 4 7.40645193e-06
+line low y 20 24 4 4 2.8231784e-05
+line high y 20 24 10 10 0.00341959636
+line middle y 20 24 4 4 0.000215374296
+line far y 20 24 4 4 4.79290869e-05
+line low y 21 24 4 4 3.32315732e-05
+line high y 21 24 10 10 0.00573960936
+line middle y 21 24 4 4 0.000245486656
+line far y 21 24 4 4 7.33563957e-05
+line low y 22 24 4 4 3.68154929e-05
+line high y 22 24 8 8 0.00133685667
+line middle y 22 24 4 4 2.24758755e-05
+line far y 22 24 4 4 9.02464328e-05
+line low y 23 24 4 4 3.94017761e-05
+line high y 23 24 10 10 0.0074188731
+line middle y 23 24 4 4 7.72059396e-05
+line far y 23 24 4 4 0.000104731347
+line low y 24 24 4 4 4.0940918e-05
+line high y 24 24 10 10 0.00467470173
+line middle y 24 24 4 4 0.000117417492
+line far y 24 24 4 4 0.000115166957
+Surfaces give region, first denominator, leaves, trials, new searches, minimum gap.
+surface high 24 26 36 4 0.000223723774
+surface middle 24 82 132 25 5.93992548e-07
+surface low 24 105 178 27 6.7093894e-07
+surface far 24 98 164 24 2.34871362e-07

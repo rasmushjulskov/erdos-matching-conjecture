@@ -1,0 +1,163 @@
+\section{The matching bound and its two-layer form}\label{sec:intro}
+
+Write \([n]=\{1,\ldots,n\}\). A matching of size \(k\) is a collection
+of \(k\) pairwise disjoint sets. Our convention throughout is that
+\(k\) counts the rows of a forbidden matching and \(r\) counts the
+points in a row. See also the problem statement in \cite{problem}.
+
+\begin{theorem}[Matching bound]\label{thm:matching}
+Let \(k\ge2,\ r\ge1,\ n\ge kr\). If \(\FF\subseteq\binom{[n]}r\)
+has no matching of size \(k\), then
+\begin{equation}\label{eq:emc}
+ |\FF|\le \max\left\{\binom{kr-1}{r},\
+                  \binom nr-\binom{n-k+1}r\right\}.
+\end{equation}
+Both entries of the maximum have constructions. For \(k\ge3\), every
+extremal family is one of these constructions up to a permutation.
+\end{theorem}
+
+The clique consists of all \(r\)-sets in a fixed \((kr-1)\)-set.
+The star consists of all \(r\)-sets meeting a fixed \((k-1)\)-set.
+The first construction has too few points to contain a matching,
+and the second has too few centres. If \(n<kr\) the entire layer
+is allowed. At rank one the statement follows by counting singletons.
+For \(k=2\) one has the usual intersecting families. At \(n=2r\)
+any transversal of the complementary pairs is extremal. For \(n>2r\)
+the only extremal families are stars.
+
+\paragraph{Known results.}
+The conjecture \eqref{eq:emc} was proposed by Erd\H{o}s \cite{erdos1965},
+who proved it for sufficiently large \(n\ge n_0(k,r)\). The intersecting
+case \(k=2\) is the Erd\H{o}s--Ko--Rado theorem \cite{ekr1961}, the
+graph case \(r=2\) is due to Erd\H{o}s and Gallai \cite{eg1959}, and the
+rank three case \(r=3\) was resolved in full by Frankl \cite{frankl2017}.
+For three rows (\(k=3\)), Kleitman \cite{kleitman1968} settled
+\(n=3r\), Frankl \cite{frankl2013} settled \(n\ge 5r-2\), and recent
+preprints and formalizations address \(r\in\{4,5,6\}\) \cite{bencemuk1},
+\(n\ge 3r+10\sqrt{r}\) and all \(n\) for sufficiently large \(r\)
+\cite{bencemuk2}, and all \(r\) in Lean~4 \cite{wispi};
+Appendix~\ref{sec:three} gives a self-contained uniform harmonic proof
+of the stronger two-layer inequality \(\LS(3,r)\) needed as our inductive
+base. Progressive quantitative bounds on \(n\) were established by
+Bollob\'as, Daykin and Erd\H{o}s \cite{bde1976}, Frankl \cite{frankl2013}
+(for \(n\ge (2k-1)r-(k-1)\)), Frankl and Kupavskii \cite{fk2019}
+(stability for \(n\ge (2+o(1))(k-1)r\)), and Frankl and Kupavskii
+\cite{fk2022} (for \(n\ge \tfrac53(k-1)r-\tfrac23(k-1)\) and large \(k\)).
+Two recent preprints resolve asymptotic regimes: Iarovikova et al.\
+\cite{ikt} for large \(n\), and Ling \cite{ling} for \(r+k\ge 2^{45}\)
+(including the rainbow version). By contrast, the present work targets
+all finite \((k,r,n)\) simultaneously.
+
+\paragraph{The local problem.}
+Assume \(r\ge2\) and put
+\[
+ m=k-1,\qquad t=r-1,\qquad N=kr-1,\qquad
+ S(n,j)=\binom nj-\binom{n-m}j .
+\]
+A family is shifted if replacing a member of an edge by a smaller
+unused label preserves membership. Take shifted families
+\(\GG\subseteq\binom{[N]}r\), \(\HH\subseteq\binom{[N]}t\),
+with indicators \(G,H\) and respective uniform densities \(g,h\).
+We call the pair admissible if both conditions below hold.
+\begin{enumerate}
+\item Every extension of a row in \(\HH\) by one point belongs to \(\GG\).
+\item There is no partition of \([N]\) into \(m\) rows of \(\GG\)
+and one row of \(\HH\).
+\end{enumerate}
+Equivalently, on adjoining the last point \(\st\) to each member of
+\(\HH\), the union with \(\GG\) is a shifted family of \(r\)-sets on
+\(kr\) points with no perfect matching. The point \(\st\) will be
+called distinguished and the other points ordinary.
+
+For \(s,d\ge2\) define the failure probabilities and the lower weight
+\begin{equation}\label{eq:weights}
+ D(s,d)=\frac{\binom{s(d-1)}d}{\binom{sd-1}d},\quad
+ F(s,d)=\frac{d}{d-1}D(s,d),\quad
+ b(s,d)=\frac{D(s,d)}{1-F(s,d)+D(s,d)} .
+\end{equation}
+At \((k,r)\) abbreviate these by \(D,E,b\) and put \(a=1-b\).
+The shifted star has \(g=1-D,\ h=1-E\) and \(aD=b(1-E)\).
+The shifted clique has \(g=1,\ h=0\). The line joining these two
+density pairs is the equality line in the following assertion.
+
+\begin{theorem}[Two layers]\label{thm:ls}
+For every \(k,r\ge2\), an admissible pair satisfies
+\begin{equation}\label{eq:ls}
+ \LS(k,r)\qquad ag+bh\le a .
+\end{equation}
+For \(k\ge3\) equality occurs only for the two shifted pairs just described.
+\end{theorem}
+
+\paragraph{Antecedents.}
+The assertion \eqref{eq:ls} and its usefulness for the matching
+conjecture precede this work. It is the inequality in L\'opez
+\cite[eq.~(2), Proposition~2]{lopez} (see also the six-sets study
+\cite{lopez6}) and occurs in the Ladder
+reduction of Open Math Agents \cite{oma}. In the original counting
+normalization it reads
+\[
+ S(N,t)\left(\binom Nr-|\GG|\right)\ \ge\ \binom{N-m}r|\HH|.
+\]
+We give the reduction in Section~\ref{sec:tower} for completeness.
+The hard part is to establish this stronger inequality at all finite
+pairs of ranks and matching sizes.
+
+The proof is informed by the large-ground-set work of Iarovikova
+et al.\ \cite{ikt} and the rainbow matching work of Ling \cite{ling}.
+In particular we adapt the ideas of reassigning labels, estimating
+a mixed moment off a selected set, and bounding the entropy of point
+degrees. We work on uniform finite layers throughout. No asymptotic
+threshold from those papers enters the argument. We make no rainbow
+claim here.
+
+\paragraph{Organization of the proof.}
+Induct on \(k+r\). Complementation settles \(k=2\), and a
+missing-pair argument settles \(r=2\). The three-row case, proved in
+Appendix~\ref{sec:three}, uses a separate certificate uniform in
+\(r\). For \(k\ge4,\ r\ge3\) the only inductive assumptions are
+\begin{equation}\label{eq:inputs}
+ \LS(m,r),\qquad \LS(k,t),\qquad \LS(m,t).
+\end{equation}
+They are used respectively off an upper row, after deleting \(k\)
+points, and after deleting an exterior row and \(m\) points.
+
+Suppose the score \(ag+bh\) is at least \(a\).
+If \(g=1\) the second condition forces \(\HH=\varnothing\).
+Otherwise reduce \(H\) to achieve equality. Remove maximal lower
+rows in the shift order, allowing a fraction of the final row.
+All thresholds remain shifted. The resulting function, still denoted
+by \(H\), has values in \([0,1]\). A lower row of positive weight
+belonged to the original family, and every strict predecessor of it
+is still fully present. We have
+\begin{equation}\label{eq:score}
+ e=g-h,\qquad g=a+be,\qquad h=a(1-e),\qquad 0\le e<1 .
+\end{equation}
+Whenever Boolean products on one row are needed, take the indicator
+\(\ind_{U_0\le H(Y)}\) for one independent uniform \(U_0\in(0,1)\).
+Averages over that threshold recover the fractional values. The upper
+indicator remains Boolean.
+
+The smaller inequalities give a lower bound on \(h\) away from the
+clique and on the mass outside the star. We then study the linear
+projection of a particular mixture of \(G\) and the lift of \(H\).
+Its variance \(v\), together with \(e\), splits the problem into
+five regions. In the region containing the star parameters we also
+keep track of how often the first \(m\) labels are hit. The final
+contradiction in each region has the form of a sum of nonnegative
+expected squares whose value is strictly negative. The coefficients
+depend on \(1/m,1/r\). Their verification is finite even when both
+denominators are unbounded.
+
+\begin{proof}[Conclusion from the component claims]
+The three-row argument and the two elementary bases start the
+induction. For \(k\ge5\), Sections~\ref{sec:restrictions}--\ref{sec:marked}
+give the required matrix inequalities for any trimmed pair other
+than the star or clique. Section~\ref{sec:four} provides the changes
+for four rows. The certificates in Section~\ref{sec:verification}
+exclude all these possibilities. If the trimmed pair is the star,
+the original lower family cannot contain an additional row. Such a
+row avoids the \(m\) centres and has an extension avoiding them, contrary
+to insertion. Thus the original pair itself is the star. This proves
+Theorem~\ref{thm:ls} by induction. Section~\ref{sec:tower} proves
+\eqref{eq:emc}, and Appendix~\ref{sec:equality} treats equality.
+\end{proof}

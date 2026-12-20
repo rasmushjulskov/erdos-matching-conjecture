@@ -1,0 +1,95 @@
+\section{Averaging on finite layers}\label{sec:harmonic}
+
+We give the spectral facts used below. On the \(j\)-sets of a
+universe of size \(l\) the function inner product is uniform
+expectation. For arrays indexed by \(d\)-sets we will also use the
+counting inner product, specified when needed. Put
+\((u)_d=u(u-1)\cdots(u-d+1)\), with \((u)_0=1\).
+
+\begin{lemma}\label{lem:spectra}
+For \(0\le i,j\le l/2\), averaging a function of a uniform \(j\)-set
+over sets disjoint from a given \(i\)-set has normalized multiplier
+\[
+ (-1)^d Q_i Q_j,\qquad
+ Q_a^2=\frac{(a)_d}{(l-a)_d}
+\]
+in each common degree \(d\). For nested sampling with \(j\le i\)
+the multiplier is \(Q_j/Q_i\). Degrees absent on one side contribute
+zero.
+\end{lemma}
+\begin{proof}
+Write \(U_j\) for the operator summing an array on \(j\)-sets over the
+\(j\)-subsets of a \((j+1)\)-set, with \(U_j^*\) its counting adjoint.
+Counting common extensions gives
+\[
+ U_j^* U_j-U_{j-1}U_{j-1}^*=(l-2j)I .
+\]
+Thus \(U_j\) is injective for \(j<l/2\). The harmonic arrays \(v\)
+in degree \(d\) are the kernel of \(U_{d-1}^*\), with degree zero
+the constants. Their dimension is
+\(\binom ld-\binom l{d-1}\), using \(\binom l{-1}=0\).
+On rank \(a\ge d\) lift \(v\) to \(v_a(X)=\sum_{J\in\binom Xd}v(J)\).
+Then \(U_a v_a=(a+1-d)v_{a+1}\) and
+\(U_a^*v_{a+1}=(l-a-d)v_a\) by the displayed identity and induction.
+Consequently the images of distinct degrees are orthogonal, and
+\[
+ \E v_a^2=\frac{\binom{l-2d}{a-d}}{\binom la}\sum_J v(J)^2
+ =\frac{(a)_d(l-a)_d}{(l)_{2d}}\sum_J v(J)^2.
+\]
+Indeed, the counting squared norms in successive ranks have ratio
+\((l-a-d)/(a+1-d)\). The dimensions sum to \(\binom la\).
+
+Nested sampling multiplies the unnormalized lift by \((j)_d/(i)_d\).
+For a disjoint sample its conditional mean at \(X\) is
+\((j)_d/(l-i)_d\) times \(\sum_{J\cap X=\varnothing}v(J)\).
+By inclusion-exclusion this sum is \((-1)^d v_i(X)\), since all
+proper lower sums vanish by harmonicity. Dividing by the respective
+norms proves the formulas. The transpose case of nested sampling
+uses the same normalized multiplier by adjointness.
+\end{proof}
+
+From now on use
+\begin{gather*}
+ x=1/m,\qquad y=1/r,\qquad n_0=xN/r=1+x(1-y),\\
+ \rho=\frac{r}{N-r}=\frac{x}{1-xy},\qquad
+ f=\frac{N-1}{N-r},\qquad s=\frac{r(N-r)}{N(N-1)},\qquad s_0=s/x .
+\end{gather*}
+The variable \(n_0\) is a scaled population size. Let \(K\) be
+disjoint averaging on \(r\)-sets of \([N]\), and
+\(\hH(X)=r^{-1}\sum_{i\in X}H(X-i)\). Here \(X-i\) denotes deletion,
+and we use \(Y+i\) for insertion. For \(k\ge4,\ r\ge3\), the centred
+deletion lift has squared norm
+\begin{equation}\label{eq:lift}
+ \ell=(1-y)(1-xy)
+\end{equation}
+by the nested multipliers. Disjoint averaging has eigenvalues
+\((-1)^d(r)_d/(N-r)_d\). Their magnitudes decrease and the first
+nonconstant one is \(-\rho\). Define the self-adjoint operator
+\[
+ \calD=(\E-K)/\rho .
+\]
+It is the identity on centred linear functions. On higher degrees
+its eigenvalues lie in \([-c,cd_0]\), where
+\begin{equation}\label{eq:band}
+ c=\frac{x(1-y)}{1-2xy}\le x,\qquad
+ d_0=\frac{x(1-2y)}{1-3xy}\le x .
+\end{equation}
+The same statement holds on a joint probability space with extra
+randomness given \(X\), if we average over this randomness before
+applying \(\calD\) and lift the result back to the joint space.
+This adds only zero eigenvalues.
+
+For any function \(T\) on the upper layer, its centred linear
+projection is \(\sum_{i\in X} a_i\), where
+\(a_i=f(\E[T\mid i\in X]-\E T)\). Indeed \(\sum_i a_i=0\), and
+for any two coefficient vectors \(\alpha,\beta\) of sum zero,
+\begin{equation}\label{eq:linear}
+ \E\left[\left(\sum_{i\in X}\alpha_i\right)
+          \left(\sum_{j\in X}\beta_j\right)\right]
+   =s\sum_i\alpha_i\beta_i
+\end{equation}
+by the inclusion probabilities for one and two points. This verifies
+the projection by testing it against the point indicators. Shifted
+functions have decreasing point coefficients by swapping two labels.
+Their linear projections therefore have nonnegative inner product,
+by the elementary inequality for similarly ordered sequences.

@@ -1,0 +1,27 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Rasmus Hjulskov
+
+This license covers the original manuscript ("A finite two-layer approach to
+the Erdős matching conjecture" in notes/chord/paper/ and
+notes/chord/FiniteMatching.pdf), original explanatory documentation, and
+original certificate records and verification indices in
+notes/chord/exact/cover.txt, notes/spectra/, and meta/, where such rights
+apply. It does not impose restrictions on the use of mathematical facts, ideas,
+formulas, or results as such.
+
+Please credit Rasmus Hjulskov, identify this work by title and version or
+commit, link to the license, retain existing third-party attribution, and
+indicate changes. These permissions include commercial reuse, subject to the
+license terms.
+
+License and attribution summary:
+https://creativecommons.org/licenses/by/4.0/
+
+Full legal code:
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+Original software, including original Lean 4 proofs, verification scripts, CI
+workflows, and the standalone verification harness, is separately licensed
+under the MIT License. Third-party material retains its existing license terms.
+See LICENSE and THIRD-PARTY-NOTICES.md.

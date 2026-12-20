@@ -1,0 +1,33 @@
+{
+  "target": "upstream compatibility of the two cases only",
+  "lean": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "upstream": "eba4bb653e77d345ced35adab1a25d20ca460701",
+  "sources": {
+    "Solution.lean": "cb81c22085af9c0fef800d00f5520200baf473dd1c819b455834a899a1693bae",
+    "MatchingSpec.lean": "198dfa9c1d3a260cab81b727efbc4c193be3c74fe7b3348425274bb4ba04bd14",
+    "FormalConjecturesForMathlib/Combinatorics/Hypergraph/Finite.lean": "0823fba654c8fd849c821338e6624aefac6935a92836523dde9eb6524874949a",
+    "FormalConjecturesForMathlib/Combinatorics/Hypergraph/Basic.lean": "b1719a6665154f31d14d7999cbe034ebf2942728d3b52b3f7f5b92cc20422e62",
+    "FormalConjecturesForMathlib/Combinatorics/SetFamily/PropertyB.lean": "318833034fd920b3cef2f0e466621de34660c92ee7f593156011c21b6b342934"
+  },
+  "axioms": {
+    "Erdos1020.erdos_1020_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1020.erdos_1020_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "replayed_modules": [
+    "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Basic",
+    "FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB",
+    "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite",
+    "MatchingSpec",
+    "Solution"
+  ],
+  "runner_sha256": "6919f74a790a1e10c86dd28b43f28ee703b38d06b95ac3a93262f63d1195297b"
+}

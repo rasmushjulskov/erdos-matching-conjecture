@@ -1,0 +1,86 @@
+{
+  "target": "cases",
+  "theorems": [
+    "Erdos1020.erdos_1020_one",
+    "Erdos1020.erdos_1020_boundary"
+  ],
+  "platform": "Linux aarch64",
+  "lean": "Lean (version 4.37.1, aarch64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "upstream": "eba4bb653e77d345ced35adab1a25d20ca460701",
+  "inputs": {
+    "Challenge.lean": "edb22d6c86cc95dbe90db1c2fbd09ceab375664075acd92ca73f7d3ff430c036",
+    "MatchingSpec.lean": "d20d64d4ad5798bcf768cc38794672895cb47eb43793a176677b75fb8d28cbfa",
+    "Solution.lean": "cb81c22085af9c0fef800d00f5520200baf473dd1c819b455834a899a1693bae",
+    "comparator.json": "4b5b56e8e80331e580f67520e975eb5d0b2b812c990c1512d1164d310daff968",
+    "lake-manifest.json": "26e4b8e60f50a09beaf7eed0f93b3845b561cdfd89cd6fc15b8284f75e05bcb7",
+    "lakefile.toml": "60b1fad2c149d7c1c26072a3a9804ff3a349df49a21b5f687c0043cabb1177c3",
+    "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+  },
+  "runner": {
+    "verify": "326d3b679ec17cf8a8553f5f21f318a6794341c90c033c7e68b495ca7089c75d",
+    "audit.py": "2676b844fe1e837874ad644aa66995dd5cda4a9e14f9fe28cb40e43b46c3d577",
+    "judge.py": "0a30abfeaf88e83d301d7597849eadba4c23a1fb3d61b8856a0f730b066437e0",
+    "kernels.py": "a4129325243f327ba4b592058df658148e57807e1141cd05ca91515fa767bb37",
+    "pins.json": "1a662667a5264c78fb3a64f00750f8a7136b7f1ce0c353c0261d354dcee072f9"
+  },
+  "registry": "not submitted",
+  "sandboxed_comparator": true,
+  "dependency_build": "source",
+  "controls": {
+    "valid": {
+      "leanchecker": 0,
+      "con-ron": 0,
+      "nanoda": 0
+    },
+    "ill_typed": {
+      "leanchecker": 1,
+      "con-ron": 1,
+      "nanoda": 101
+    }
+  },
+  "comparator_kernels": [
+    "Lean default",
+    "con-ron",
+    "nanoda"
+  ],
+  "axioms": {
+    "Erdos1020.erdos_1020_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos1020.erdos_1020_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "modules": [
+    "MatchingSpec",
+    "Solution"
+  ],
+  "export_sha256": "febd0aea9e6e52e11adc6236bd35c7ac836f28c78caeffa80e8f2204209d462b",
+  "direct_kernel_exit_codes": {
+    "leanchecker": 0,
+    "con-ron": 0,
+    "nanoda": 0
+  },
+  "negative_tests": {
+    "weaker": "Challenge and solution theorem statement do not match: 'Erdos1020.erdos_1020_one'",
+    "hypothesis": "Challenge and solution theorem statement do not match: 'Erdos1020.erdos_1020_one'",
+    "axiom": "Illegal axiom detected: 'Erdos1020.forbidden'",
+    "case-as-full": "Challenge and solution theorem statement do not match: 'Erdos1020.erdos_1020'",
+    "definition": "Const does not match between challenge and target 'Erdos1020.f'"
+  },
+  "comparator_sha256": {
+    "positive": "5ee40551ac7ac1f48b794a6cae554d4634c7af43d852058418d77cca0a2ab2b4",
+    "weaker": "02aeef7add542c760c3a54a4b166e01fc6ff79ec02a0b61012939754a01d5e0f",
+    "hypothesis": "22fd763c8d59fa07245d46951e49343a2173eab014b700a305746f5366b22384",
+    "axiom": "a8d18fa1de9cde7dd3a80302b47667bd2b6beb6edbf499bea27555fa2ac13d2e",
+    "case-as-full": "ca6c7f9870af6f2f635e7ffc42883c0ddd6347a16f5660c8a81fe8325aa97ac1",
+    "definition": "db629a0d055c440e289b6cf6fd895ca9ff9d265bbc29fcc729bcfc2ddb3798b0"
+  },
+  "full_conjecture": "not verified by this run",
+  "finished_utc": "2026-12-20T16:45:37.116313+00:00"
+}

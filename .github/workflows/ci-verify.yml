@@ -1,0 +1,194 @@
+name: Verify Lean core, Palomar harness, integrity & exact arithmetic
+
+# All jobs run strictly on GitHub-hosted ubuntu-24.04 runners (never attach
+# self-hosted runners to a public repository). Project .olean files (`EMC.*`,
+# `Erdos1020General.*`) are NEVER cached across runs — they are compiled from
+# scratch outside the Mathlib tree on every run. Upstream Lean toolchain and
+# prebuilt Mathlib .olean files come from pinned revisions via `elan` and
+# Mathlib's official `lake exe cache` (cached via actions/cache keyed on the
+# pinned toolchain, module list, and closure manifest).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integrity-and-privacy:
+    name: Lexical scan, privacy leak gate, manifests & upstream pin
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Lexical hygiene scanner regression tests & full Lean scan
+        run: |
+          python3 -B tests/test_lean_scan.py
+          python3 -B scripts/lean_scan.py
+
+      - name: Privacy, secret, workspace-leak & manifest gate
+        run: |
+          python3 -B tests/test_leak_scan.py
+          python3 -B scripts/leak_scan.py
+          sha256sum -c --quiet meta/sources.sha256
+          echo "Verified $(wc -l < meta/sources.sha256) source manifest entries."
+
+      - name: Verify 8-shard witness cover partition & Palomar unit tests
+        run: |
+          python3 -B scripts/witness_shards.py plan
+          python3 -B verification/test_verification.py
+          ./verification/verify upstream
+
+  lean-palomar-harness:
+    name: Palomar multi-kernel Comparator (Lean 4.37.1, bubblewrap, negative controls)
+    needs: integrity-and-privacy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install bubblewrap for Comparator Linux sandboxing
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy --no-install-recommends bubblewrap zstd
+          # Ephemeral GitHub-hosted ubuntu-24.04 runner exception only: Ubuntu 24.04
+          # restricts unprivileged user namespaces via AppArmor by default, blocking
+          # bwrap's --unshare-all loopback setup. Do not apply globally on shared hosts.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bwrap --version
+          bwrap --unshare-all --ro-bind / / /bin/true
+
+      - name: Restore pinned Lean 4.37.1 toolchain cache (never project objects)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.elan
+          key: palomar-elan-${{ runner.os }}-${{ hashFiles('verification/lean-toolchain') }}
+
+      - name: Install and verify Lean 4.37.1
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          ELAN_INIT_COMMIT="a39a93da45933cf1244b1cda1a300b5804366a15"
+          ELAN_INIT_SHA256="4e745b036b1b79a11c88efd607032cf10bf81ed51eada7a8428078975cb26727"
+          if ! command -v elan >/dev/null 2>&1; then
+            TMP_ELAN="$(mktemp)"
+            curl -fsSL "https://raw.githubusercontent.com/leanprover/elan/${ELAN_INIT_COMMIT}/elan-init.sh" -o "$TMP_ELAN"
+            echo "${ELAN_INIT_SHA256}  ${TMP_ELAN}" | sha256sum -c --quiet
+            sh "$TMP_ELAN" -y --default-toolchain none --no-modify-path
+            rm -f "$TMP_ELAN"
+          fi
+          TOOLCHAIN="$(tr -d '[:space:]' < verification/lean-toolchain)"
+          elan toolchain install "$TOOLCHAIN"
+          elan default "$TOOLCHAIN"
+          lean --version
+
+      - name: Run sandboxed Comparator, con-ron, NanoDa & negative controls (special cases)
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          ./verification/verify cases
+
+      - name: Truthful status gate for full unconditional DeepMind target
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          if [[ -f verification/full/FullSolution.lean ]]; then
+            echo "FullSolution.lean present — running full unconditional Comparator gate."
+            ./verification/verify full
+          else
+            set +e
+            ./verification/verify status | tee "${{ runner.temp }}/palomar-status.json"
+            code=${PIPESTATUS[0]}
+            set -e
+            if [[ "$code" -ne 2 ]]; then
+              echo "ERROR: Expected exit code 2 when FullSolution.lean is absent, got $code" >&2
+              exit 1
+            fi
+            {
+              echo "## Palomar verification status"
+              echo ""
+              echo "- Special cases (\`k = 1\` and \`n = r*k - 1\`): **PASSED** sandboxed \`lake comparator\`, \`leanchecker\`, \`con-ron\`, \`nanoda_bin\`, and all negative controls."
+              echo "- Full unconditional \`Erdos1020.erdos_1020\` target: **OPEN / NOT CLAIMED** (\`verification/full/FullSolution.lean\` absent; status gate exited 2 as required)."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload Palomar verification logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: palomar-verification-evidence
+          path: |
+            verification/build/*/result.json
+            verification/build/*/evidence/*.json
+          if-no-files-found: warn
+          retention-days: 90
+
+  lean-proof-core:
+    name: Pure-kernel Lean proof core (from-source build, --fresh replay & full-env 3-axiom audit)
+    needs: integrity-and-privacy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Restore pinned Lean & targeted Mathlib cache (never project objects)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.elan
+            ${{ runner.temp }}/mathlib4
+          key: lean-core-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'meta/mathlib-modules.txt', 'meta/lean-closure.json') }}
+
+      - name: Install and verify pinned Lean & Mathlib revision
+        run: bash ci/install-lean.sh "${{ runner.temp }}/mathlib4"
+
+      - name: Compile all 110 modules from scratch, replay per-module + 6-root --fresh, audit every declaration
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          ulimit -s 65536
+          python3 -u -B ci/verify-lean-core.py \
+            --mathlib-root "${{ runner.temp }}/mathlib4" \
+            --receipt "${{ runner.temp }}/lean-core-receipt.json" \
+            --memory-mb 4000
+
+      - name: Upload Lean proof core verification receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lean-core-receipt
+          path: ${{ runner.temp }}/lean-core-receipt.json
+          if-no-files-found: error
+          retention-days: 90
+
+  arithmetic-and-paper:
+    name: Stdlib 3-row/domain/entropy exact arithmetic, C++ oracle self-test & spot check
+    needs: integrity-and-privacy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run zero-dependency stdlib exact checks (3-row cert, scalar bounds, 6,383-domain cover, entropy)
+        run: |
+          ./notes/chord/exact/run.sh basic
+          python3 -S notes/selector/entropy.py
+
+      - name: Build and self-test C++17 oracle & run direct set-family row spot check
+        run: |
+          ./tools/build.sh
+          ./tools/emc test
+          python3 -S notes/chord/direct/run.py 4 3 0 medium

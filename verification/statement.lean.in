@@ -1,0 +1,11 @@
+/-- Erdős 1020 at matching size one. Any single edge is already such a matching. -/
+theorem erdos_1020_one (r : ℕ) (hr : 3 ≤ r) (n : ℕ)
+    (hrk : r * 1 - 1 ≤ n) :
+    f n r 1 = max ((r * 1 - 1).choose r)
+      (n.choose r - (n - 1 + 1).choose r) := by
+
+/-- Erdős 1020 at the smallest admissible population. Even the complete family
+cannot fit `k` disjoint edges on `r * k - 1` vertices. -/
+theorem erdos_1020_boundary (r : ℕ) (hr : 3 ≤ r) (k : ℕ) (hk : 0 < k) :
+    f (r * k - 1) r k = max ((r * k - 1).choose r)
+      ((r * k - 1).choose r - (r * k - 1 - k + 1).choose r) := by

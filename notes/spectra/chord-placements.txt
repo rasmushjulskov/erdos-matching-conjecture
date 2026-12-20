@@ -1,0 +1,13 @@
+PASS rank 3 sums sizes 34 6 placements 5040 strict exchanges 8
+PASS rank 3 star sizes 36 13 placements 5040 strict exchanges 0
+PASS rank 3 frankl:2 sizes 40 10 placements 5040 strict exchanges 0
+PASS rank 3 hm sizes 34 10 placements 5040 strict exchanges 8
+PASS rank 3 chm sizes 46 1 placements 5040 strict exchanges 8
+PASS rank 3 clique sizes 56 0 placements 5040 strict exchanges 0
+PASS rank 4 sums sizes 200 42 placements 184800 strict exchanges 8
+PASS rank 4 star sizes 204 81 placements 184800 strict exchanges 0
+PASS rank 4 frankl:2 sizes 215 70 placements 184800 strict exchanges 0
+PASS rank 4 hm sizes 195 71 placements 184800 strict exchanges 8
+PASS rank 4 chm sizes 295 1 placements 184800 strict exchanges 8
+PASS rank 4 clique sizes 330 0 placements 184800 strict exchanges 0
+PASS 1139040 labelled placements and direct tests of all 41 forms

@@ -1,0 +1,214 @@
+\section{Reassigning labels and detecting the star}\label{sec:selector}
+
+Mark the first \(m\) labels. Write \(\Omega\) for the other
+\(P=kt\) ordinary labels. The exterior restrictions of \(G,H\) are
+\(G_0,H_0\) on the \(r\)-sets and \(t\)-sets of \(\Omega\).
+Their densities \(u_0,u_1\) satisfy \(u_0\ge u_1\) by insertion.
+Write
+\begin{equation}\label{eq:exterior}
+ \beta=b(m,t),\quad \pi=(1-\beta)u_0+\beta u_1,\qquad
+ w=(1-E)u_0+E u_1 .
+\end{equation}
+The score gained outside the star equals \(bw\). It covers the
+entire loss on rows containing marks. Thus \(w=0\) forces the star.
+We will prove that otherwise \(w>1/25\) and \(\pi>1/(2k)\).
+
+\subsection{An intersecting selector for each role}
+
+Call \(s\) families \(\mathcal A_i\) cross-dependent if no choice
+of one row from each is pairwise disjoint. Let \(\mathcal B_i\)
+be an intersecting family for each \(i\). Then
+\[
+ \mathcal E=\left(\bigcap_{i=1}^s\mathcal A_i\right)
+       \cup\bigcup_{i=1}^s(\mathcal A_i\cap\mathcal B_i)
+\]
+has no matching of size \(s\). In such a matching give each row outside
+the intersection a witnessing role \(i\). These roles are distinct by
+intersection in \(\mathcal B_i\). Assign unused roles to the other
+rows arbitrarily, contradicting cross-dependence.
+
+Take \(t\)-sets on \(st\) labels, one distinguished. Suppose replacing
+the distinguished point by any unused ordinary point preserves all
+the families involved. This remains true for \(\mathcal E\).
+We may shift \(\mathcal E\) among ordinary points without changing
+either layer size or introducing a matching. These shifts preserve
+insertion. On a two-point orbit they sort the pair of indicators,
+taking the maximum on the left and the minimum on the right. When
+inserting a point outside the two shifted positions, both original
+implications hold, hence so do the sorted ones. For insertion at
+a shifted position either source or target is fixed and both original
+implications apply.
+
+Choose distinct ordinary labels \(z_1,\ldots,z_s\) uniformly without
+replacement and let \(\mathcal B_i\) consist of all sets containing
+\(z_i\). On layer \(j=0,1\) the row has \(t-j\) ordinary points.
+If \(d\) roles reject it, its probability of exclusion is
+\begin{equation}\label{eq:Rsel}
+ R^{(s)}_j(d)=\ind_{d>0}
+ \frac{\binom{st-1-t+j}{s-d}}{\binom{st-1}{s-d}} .
+\end{equation}
+Indeed, the selectors of the \(s-d\) accepting roles have to miss
+the row. Applying \(\LS(s,t)\) to the shifted family and averaging
+shows that the mean exclusion probability, with lower layer weight
+\(b(s,t)\), is at least \(b(s,t)\).
+
+\subsection{Two operators on the exterior}
+
+For \(j=0,1\), on a \((t-j)\)-set \(Z\subseteq\Omega\) let
+\(d_j(Z)\) count the marks whose addition fails to produce an accepted
+row on layer \(j\). For \(j=1\) the full row also includes \(\st\).
+For a fractional lower family use one shared threshold for the
+\(m\) choices. Put
+\[
+ t_j=\E d_j/m,\quad p_j=\PP(d_j>0),\qquad
+ R_j(Z)=\E_{\rm threshold}\,R^{(m)}_j(d_j(Z)).
+\]
+The ratio of singleton to empty mark probabilities on each layer,
+or direct counting, gives
+\begin{equation}\label{eq:singleton}
+ T_0 t_0+T_1 t_1\le w,\qquad
+ T_0=\frac{1-E}{1-y},\qquad T_1=\frac{E(1-y)}{1-y+xy}.
+\end{equation}
+Here the upper and lower masses have been multiplied by \(a/b\)
+and 1, respectively. In these units \(T_0,T_1\) are precisely
+the masses of the two single-mark events.
+
+On exterior rows of sizes \(t+1,t\) put \(I=(G_0,H_0)\), and on
+sizes \(t,t-1\) put \(R=(R_0,R_1)\). On both pairs of layers give
+the components masses \(1-\beta,\beta\). Let \(K_e R\) at a row
+of the first pair independently choose a layer of the second pair
+and average over the rows there disjoint from the initial row.
+Let \(L_e R\) keep the same layer index and delete one ordinary
+point uniformly. Both averages preserve the respective means.
+
+\begin{lemma}\label{lem:selectop}
+On the support of \(I\) we have \(K_e R\ge\beta\) and \(L_e R=0\).
+On centred functions \(\norm{K_e+L_e/(2m)}\le3/(4m)\).
+\end{lemma}
+\begin{proof}
+For a selected exterior upper row \(X\) remove \(X\) and the \(m\)
+marks. The remaining \(mt\) points include the distinguished label.
+For each role take the family of \(t\)-sets entering the original
+family on addition of that mark. They have insertion and are
+cross-dependent since any disjoint choice could be adjoined to
+\(X\). Apply \eqref{eq:Rsel} at each threshold. For a selected exterior
+lower row, first replace \(\st\) by a uniformly chosen unused
+exterior point. Insertion gives a selected upper row, and averaging
+the resulting estimate leaves the ordinary test row uniform off the
+initial lower row. This proves \(K_eR\ge\beta\). For \(L_e\),
+replacing the deleted exterior point by any mark always succeeds by
+shifting. In the lower case the replacement is a strict predecessor
+of a positive row and thus has weight one.
+
+We bound \(mK_e+L_e/2\) by degrees using Lemma~\ref{lem:spectra}.
+On the centred part of the layer constants its norm is \(1/2\).
+Put \(Y=1/t\le1/2\),
+\(h_0^2=(1+Y)/(1-xY)\), \(l_0^2=(1-Y)/(1+xY)\) and
+\(w_0=h_0^2-1\le5/7\). In degree one, using square roots of layer
+masses to pass to Euclidean coordinates, the negative of the block is
+\[
+ M=\begin{pmatrix}
+  (1-\beta)h_0-1/(2h_0)&\sqrt{\beta(1-\beta)}h_0l_0\\
+  \sqrt{\beta(1-\beta)}&(\beta-1/2)l_0
+ \end{pmatrix}.
+\]
+Write \(v_0=(5-3w_0)/(5+2w_0)\ge l_0^2\).
+As \(1/3\le\beta\le1/2\), the diagonal entries of \(9I/16-M^TM\)
+are bounded below by
+\[
+ P_0=9/16-4w_0/9-1/(4(1+w_0)),\qquad
+ P_1=9/16-v_0(1+w_0)/4 .
+\]
+The squared off-diagonal entry is at most \(8v_0 w_0^2/81\)
+since \(\beta(1-\beta)^3\le8/81\). Both diagonal bounds are positive.
+Multiplying \(P_0P_1-8v_0 w_0^2/81\) by \(20736(w_0+1)(2w_0+5)\)
+gives
+\[
+ 10125+7875w_0-18250w_0^2-8020w_0^3-768w_0^4,
+\]
+concave and positive at both endpoints.
+
+For \(d\ge2\) the factors \(Q_i\) decrease with \(d\).
+In degree two the three values of \(m^2 Q_i^2\) at \(i=t+1,t,t-1\)
+are bounded above respectively by
+\[
+ A_0=\frac{1+Y}{(1-Y/4)(1-Y/2)},\quad
+ A_1=\frac{1-Y}{1-Y/4},\quad A_2=(1-Y)(1-2Y).
+\]
+These bounds are decreasing in the displayed order. The disjoint
+block is an outer product, so its squared norm times \(m^4\) is at
+most \((2A_0+A_1)(2A_1+A_2)/9\le1\). Subtracting this bound from
+one gives
+\[
+ \frac{Y(8Y^4-36Y^3+79Y^2-138Y+168)}{9(4-Y)^2(2-Y)}\ge0.
+\]
+Nested averaging is a contraction. Thus these blocks have norm
+at most \(1/m+1/2\le3/4\) in the scaled sum.
+\end{proof}
+
+\subsection{Consequences for small exterior mass}
+
+Put \(\lambda=1+x/2,\ o=3x/4\), and \(\bar R=\E R\). For
+\(\pi>0\), testing the operator on \(I\) and \(R\) and using
+\(\Var I\le\pi(1-\pi)\) gives
+\begin{equation}\label{eq:select}
+ \beta-\lambda\bar R\le
+ o\sqrt{(1-\pi)(\E R^2-\bar R^2)/\pi}.
+\end{equation}
+For \(1\le d\le m\), the expression in \eqref{eq:Rsel} at \(s=m\)
+also equals
+\(\binom{m(t-1)-1+d}{t-j}/\binom{mt-1}{t-j}\).
+It is a nonnegative increasing convex sequence by Pascal's rule,
+as is its square. At \(d=1\) its value is
+\(b_0'=D(m,t)\) or \(b_1'=F(m,t)\), respectively. At \(d=m\)
+it is one. Hence, for \(h=1,2\), Jensen and the chord from 1 to \(m\)
+give
+\begin{equation}\label{eq:Rchord}
+ \E R_j^h\le
+ \frac{((b_j')^h-x)p_j+(1-(b_j')^h)t_j}{1-x}.
+\end{equation}
+We also have \(\E R_j^h\le m\max((b_j')^h,x)t_j\) from the line
+through zero dominating both endpoints. Define
+\[
+ v_0=\frac{m(1-\beta)}{T_0},\quad v_1=\frac{m\beta}{T_1},\quad
+ C_h=\max_{j=0,1} v_j\max((b_j')^h,x),\qquad
+ M=\max\{1,(1-E)/(1-\beta)\}.
+\]
+The factor \(m\) appears because \(t_j=\E d_j/m\).
+Equation~\eqref{eq:singleton} gives \(\E R^h\le C_h w\), and
+\(u_1\le u_0\) gives \(w\le M\pi\).
+
+To exclude \(0<\pi\le q\), put \(z=\bar R/\pi\) in
+\eqref{eq:select}. To exclude \(0<w\le q\), put \(z=\bar R/w\).
+Both tests have the same form
+\begin{equation}\label{eq:smalltest}
+ \beta\le \lambda u z+o'\sqrt{J-u z^2},\qquad
+ 0<u\le q,\quad 0\le z\le C.
+\end{equation}
+For \(u=\pi\) use \((C,J,o')=(MC_1,MC_2,o)\).
+For \(u=w\) use \((C,J,o')=(C_1,C_2,o\sqrt M)\).
+A lower bound \(\beta_0\) for \(\beta\) and upper bounds on
+\(C,J,o'\) suffice if, with \(p=J-qC^2\),
+\begin{equation}\label{eq:signs}
+ \beta_0-\lambda q C>0,\quad
+ (\beta_0-\lambda qC)^2>(o')^2p,\quad
+ \lambda^2 p>(o')^2 C^2 .
+\end{equation}
+The last sign makes the right side of \eqref{eq:smalltest}
+increasing in both variables by differentiation. The other two give
+a contradiction at the upper corner.
+
+The rational test in \code{selector/gap.py} checks
+\(q=1/(2k)\) for \(\pi\) when \(4\le m\le15\).
+The test \code{small} in \code{selector/entropy.py} checks
+\(q=1/25\) for \(w\), raised to \(1/20\) for \(r\ge5\),
+when \(4\le m\le14\). In each case use \(2\le t\le6\)
+individually. For \(t\ge7\), use
+\[
+ D(m,7)\le\beta\le a_m,\qquad b'_0\le a_m,\quad
+ b'_1\le F(m,7),\qquad a_{m+1}\le E\le F(m+1,8)
+\]
+and \(0\le1/t\le1/7\) in the displayed formulas. The next section
+supplies the bound on \(w\) for all remaining \(m\). Since
+\(\pi\ge3w/4\) by \(E\ge1/3,\ \beta\le1/2\), this also gives
+\(\pi>1/(2k)\) for \(m\ge16\).

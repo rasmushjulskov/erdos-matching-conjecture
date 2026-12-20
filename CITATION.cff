@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use these proofs, certificates, or manuscript, please cite this work and the upstream dependencies listed in THIRD-PARTY-NOTICES.md."
+type: software
+version: "1.0.0"
+doi: "10.5281/zenodo.25459030"
+title: "A finite two-layer approach to the Erdős Matching Conjecture (Erdős Problem #1020)"
+authors:
+  - family-names: Hjulskov
+    given-names: Rasmus
+repository-code: "https://github.com/rasmushjulskov/erdos-matching-conjecture"
+date-released: "2026-12-20"
+license: MIT
+keywords:
+  - erdos-matching-conjecture
+  - erdos-1020
+  - extremal-set-theory
+  - hypergraphs
+  - lean4
+  - formal-verification
+  - computer-assisted-proof
+abstract: >-
+  Preprint (licensed under CC BY 4.0; code and Lean proofs licensed under MIT),
+  pure-kernel Lean 4.34.1 formalization of the combinatorial/spectral
+  reduction, equality transfer, certificate soundness, and 6,383-domain
+  coverage, two independent certificate verifiers (python-flint/Arb rigorous
+  ball arithmetic and zero-dependency Python 3.12 standard-library exact
+  integer arithmetic), and standalone Palomar-compatible Lean 4.37.1
+  multi-kernel verification harness (special cases only; not submitted to or
+  endorsed by the Palomar Registry) for a finite two-layer approach to the
+  Erdős Matching Conjecture (Erdős Problem #1020). AI coding and reasoning
+  assistants (Claude, GPT, and Gemini families) were used extensively under
+  the author's direction across proof exploration, witness search, Lean
+  formalization, verification tooling, and manuscript drafting. External
+  mathematical peer review is pending.

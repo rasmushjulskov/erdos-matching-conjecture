@@ -1,0 +1,7 @@
+{
+  "challenge_module": "FullChallenge",
+  "solution_module": "FullSolution",
+  "theorem_names": ["Erdos1020.erdos_1020"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

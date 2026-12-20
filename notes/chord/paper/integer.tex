@@ -1,0 +1,147 @@
+\section{A second arithmetic route}\label{sec:integer}
+
+This appendix describes how to check the computational claims
+using only Python with its standard library. The programs are in
+\code{notes/chord/exact}. They require assertions to be enabled.
+The basic run checks the three-row certificate and the elementary
+comparisons. The full run also reads the raw factors of
+Section~\ref{sec:verification}. Its input includes no trusted sign,
+division into cases or rounded margin from the numerical search.
+It shares the definitions of the moment matrices with that section.
+This leaves the derivation of those matrices as a separate
+mathematical obligation.
+
+\subsection{The three-row calculation}
+
+The file \code{weights3.json} gives the 41 rational functions of
+Appendix~\ref{sec:three}. Each is a pair of integer coefficient
+lists, numerator first and in increasing degree. Any functions
+passing the tests may be used. To check the constant and low-degree
+matrices, multiply every weight by \(r^{18}q(1/r)\), where \(q\)
+is the supplied denominator of \(F_{gg}\). The program checks
+positivity of the denominators and verifies each polynomial division
+by multiplication. The resulting weights are polynomials in \(r-3\).
+The eleven inequality weights have positive constant coefficients
+and no negative coefficients.
+
+For each type, enumerate the twelve placements. Use the rays of the
+excess cone directly, multiplying by the positive excess of the
+distinguished type and clearing positive denominators. Check the
+signs and zeros of all 120 entries of the constant matrix.
+For degrees one and two, evaluate the form on basis vectors and
+their pairwise sums. Clear a common positive denominator, using a
+product of positive affine factors and a positive integer. Check the
+two kernel identities and compute the thirteen required principal
+minors by polynomial determinant expansion. Again all strict signs
+use nonnegative coefficients and a positive constant term.
+
+For the other degrees the reader constructs \eqref{eq:exschur}
+on dyadic intervals with denominator \(2^{56}\), rounding outwards.
+To enclose a weight \(p(x)/q(x)\) for \(0\le x\le1/d_0\), substitute
+\(x=1/(d_0+u)\) in its derivative and multiply numerator and
+denominator by a common power of \(d_0+u\). A constant sign of
+the numerator on \(u\ge0\) gives endpoint bounds. Otherwise, when
+the denominator coefficients are positive, the largest absolute ratio
+of corresponding coefficients bounds the derivative in magnitude.
+Use this bound with the midpoint value. At \(x=0\) use continuity.
+
+For \(3\le d\le11\), enclose the factors
+\((1-ix)/(2-(i+1)x)\) of \(\abs{\rho}\) on subintervals of
+\([0,1/d]\). The first increases, the second is constant and the
+rest decrease. For \(d\ge12\) use the same domain in \(y,z,\rho\)
+as in Appendix~\ref{sec:three}. Apply the diagonal error bound of
+that appendix and test positivity by integer Schur elimination.
+For a leading pivot \(p>0\), off-diagonal column \(w\) and remaining
+block \(C\), replace the matrix by \(pC-ww^T\). The checks take
+1,170 intervals for degrees 3 through 11 and 3,256 rectangles
+for the remaining degrees.
+
+\subsection{Uniform polynomial enclosures}
+
+Here we give an alternative to the Taylor derivative bounds in
+Section~\ref{sec:verification}. On the normalized interval or
+square, represent a scalar function \(a\) by an integer polynomial
+\(P\) and a nonnegative integer \(e\), with \(D_0=2^{192}\), so
+that at every required point
+\[
+ |D_0 a-P|\le e .
+\]
+Write \(\norm P_1\) for the sum of absolute coefficients. Addition
+is immediate. For a product of inputs \((P,e),(Q,f)\), use the
+full integer convolution and initially bound the error at scale
+\(D_0^2\) by
+\[
+ e(\norm Q_1+f)+f\norm P_1 .
+\]
+Discard any terms above the desired degree, charging their absolute
+coefficients to this error. Round retained coefficients down to
+multiples of \(D_0\), adding each rounding loss to the error.
+Divide by \(D_0\), rounding the error up.
+
+For inversion require
+\(L=2|P(0)|-\norm P_1-e>0\).
+Choose an integer polynomial \(V\) approximating \(D_0/a\).
+Only the following residual check matters. If \((R,h)\) represents
+\(1-aV/D_0\), the error for \(V\) as a representation of \(1/a\)
+is at most
+\[
+ \left\lceil D_0(\norm R_1+h)/L\right\rceil .
+\]
+Indeed \(|a|\ge L/D_0\). For \(\exp(a)\) require
+\(\norm P_1+e\le2D_0\), sum through degree 60 in \(a\) by Horner's
+rule and add the absolute error \(2^{61}/(61!(1-2/62))\) with
+outward rounding at scale \(D_0\).
+
+For points, compute the rational binomial inputs. For lines, evaluate
+the products in \eqref{eq:lineD} after mapping the \emph{verified}
+interval to the unit interval. In the fixed-rank case use
+\[
+ \frac{D(m,r)}{D(k,r)}
+ =\prod_{i=0}^{r-1}\left(1+
+    \frac{i x^2}{(r+ix-1)(r+ix-rx)}\right).
+\]
+To represent this ratio as \(1+x^2 q\), start at \(q=0\) and for
+each factor \(1+x^2 c\) replace \(q\) by \(q+(1+x^2q)c\).
+For rectangles truncate both series in \eqref{eq:series} at
+\(j=36\) and charge the corresponding geometric tails from \(j=37\).
+In \((\exp z-1)/z\) retain the terms through \(z^{23}/24!\) and
+charge \(200^{-24}/(1-1/200)\). The pointwise bounds suffice here,
+including at every reciprocal integer arbitrarily close to zero.
+Use the same arithmetic to enclose all scalar coefficients of the
+moment matrices and check each improved bound used on a moment.
+
+\subsection{Integer products and coverage}
+
+The factors in the witness files can be treated as arbitrary
+dyadic numbers. Decode the bits directly, rescale the line powers
+to the verified interval, and round each factor coefficient to a
+multiple of \(2^{-56}\). The equality multipliers use \(2^{-112}\).
+To form a polynomial Gram matrix with factor degree \(p\), encode
+\(z^i w^j\) by the power \(B^{i+(2p+1)j}\) of an integer base.
+If the factor has \(n\) columns, at most \(s\) monomials per
+entry and integer coefficients bounded by \(M\), choose a power
+of two \(B>2nsM^2\). Each coefficient in a row dot product is
+a sum of at most \(ns\) products. The exponents in the result are
+distinct for distinct monomials and all coefficients lie strictly
+between \(-B/2\) and \(B/2\). Thus successive balanced remainders
+recover the exact products. Double the off-diagonal entries.
+
+Collect the polynomial part of \eqref{eq:sos} by direct convolution
+of these Gram coefficients with the scalar enclosure polynomials.
+Charge errors to their original monomial bounds as in
+Section~\ref{sec:verification}. All final operations use integer
+sums and a common positive denominator. Accept only a strictly
+negative upper bound. Changing the degree of the scalar enclosures
+and trying again is harmless, as each accepted sign applies to the
+entire stated domain.
+
+The reader checks the finite grid by set equality. On each line
+visit the certified intervals \([a,b]\) in decreasing order of \(b\),
+starting with first uncovered denominator \(n=24\). Require
+\(b(n-1)<1\le bn\) and \(an\le1\). If \(a>0\) the next uncovered
+denominator is \(1+\lfloor1/a\rfloor\), and \(a=0\) terminates the
+line. For the corner check containment, pairwise disjoint interiors
+and total rational area \(1/24^2\). The complement of a finite union
+of closed rectangles is relatively open in the square, so any
+uncovered point would force positive uncovered area.
+

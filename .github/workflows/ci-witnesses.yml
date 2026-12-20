@@ -1,0 +1,290 @@
+name: Verify all 6,383 external witnesses (8-shard parallel matrix)
+
+# Downloads the 3 split witness archives (witnesses-four.tar.gz, witnesses-bulk.tar.gz,
+# witnesses-star.tar.gz) from GitHub Releases or a mirrored HTTPS URL, verifies archive
+# SHA-256 digests, byte sizes, tar member paths, and per-file SHA-256 hashes against
+# Git's pinned cover.txt and meta/witnesses.sha256, runs a clean + tamper negative control
+# in every shard, checks strict signs + exact parameter coverage under BOTH checkers
+# (python-flint/Arb ball arithmetic AND pure-stdlib exact integer arithmetic), and
+# validates exact per-shard and global coverage of all 6,383 witnesses in assembly.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: GitHub Release tag hosting witnesses-{four,bulk,star}.tar.gz (blank defaults to meta/witness-assets.json when base_url is blank)
+        type: string
+        default: ''
+      base_url:
+        description: Optional direct HTTPS base URL (e.g. Zenodo record files URL) if not using GitHub Releases
+        type: string
+        default: ''
+      mode:
+        description: Witness checker mode
+        type: choice
+        default: both
+        options:
+          - both
+          - stdlib
+          - flint
+
+permissions:
+  contents: read
+
+concurrency:
+  group: witnesses-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Validate 8-shard witness partition against cover.txt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      mode: ${{ steps.resolve.outputs.mode }}
+      release_tag: ${{ steps.resolve.outputs.release_tag }}
+      base_url: ${{ steps.resolve.outputs.base_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: resolve
+        env:
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          INPUT_BASE_URL: ${{ inputs.base_url }}
+        run: |
+          python3 -B - <<'PY'
+          import json, os, re
+
+          mode = (os.environ.get("INPUT_MODE") or "both").strip()
+          if mode not in {"both", "stdlib", "flint"}:
+              raise SystemExit(f"Invalid mode: {mode!r}")
+
+          raw_tag = os.environ.get("INPUT_TAG") or os.environ.get("EVENT_TAG") or ""
+          raw_url = os.environ.get("INPUT_BASE_URL") or ""
+
+          for label, val in (("release_tag", raw_tag), ("base_url", raw_url)):
+              if any(ch in val for ch in ("\n", "\r", "\x00")):
+                  raise SystemExit(f"Multiline or control characters rejected in {label}")
+
+          tag = raw_tag.strip()
+          base_url = raw_url.strip()
+
+          if not base_url and not tag:
+              assets = json.load(open("meta/witness-assets.json", encoding="utf-8"))
+              tag = str(assets.get("release_tag") or "").strip()
+
+          if base_url:
+              if not base_url.startswith("https://") or any(ch.isspace() for ch in base_url):
+                  raise SystemExit(f"base_url must be a single HTTPS URL without whitespace: {base_url!r}")
+          elif tag:
+              if not re.fullmatch(r"[A-Za-z0-9._-]+", tag):
+                  raise SystemExit(f"Invalid release_tag: {tag!r}")
+          else:
+              raise SystemExit("Supply either release_tag or https:// base_url (or set release_tag in meta/witness-assets.json)")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"mode={mode}\n")
+              out.write(f"release_tag={tag}\n")
+              out.write(f"base_url={base_url}\n")
+          print(f"Resolved mode={mode} release_tag={tag!r} base_url={base_url!r}")
+          PY
+
+      - id: plan
+        run: |
+          python3 -B scripts/witness_shards.py plan
+          MATRIX="$(python3 -B scripts/witness_shards.py plan --json)"
+          printf 'matrix=%s\n' "$MATRIX" >> "$GITHUB_OUTPUT"
+
+  verify-shard:
+    name: Shard ${{ matrix.id }} (${{ matrix.expected_files }} witnesses)
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install python-flint (when flint checker enabled)
+        if: needs.plan.outputs.mode != 'stdlib'
+        run: |
+          python3 -m venv "${{ runner.temp }}/venv"
+          "${{ runner.temp }}/venv/bin/pip" install --no-cache-dir "python-flint==0.9.0"
+
+      - name: Download, authenticate & safely extract split witness archive (${{ matrix.asset }})
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ASSET: ${{ matrix.asset }}
+          GROUP: ${{ matrix.group }}
+          TAG: ${{ needs.plan.outputs.release_tag }}
+          BASE_URL: ${{ needs.plan.outputs.base_url }}
+          WDIR: ${{ runner.temp }}/witnesses-dl
+        run: |
+          set -euo pipefail
+          mkdir -p "$WDIR"
+          if [[ -n "$BASE_URL" ]]; then
+            if [[ "$BASE_URL" != https://* ]]; then
+              echo "ERROR: base_url must use https://" >&2
+              exit 1
+            fi
+            curl -fsSL --proto '=https' --tlsv1.2 --retry 4 "${BASE_URL%/}/$ASSET" -o "$WDIR/$ASSET"
+          elif [[ -n "$TAG" ]]; then
+            gh release download "$TAG" --repo "$REPO" --pattern "$ASSET" --dir "$WDIR"
+          else
+            echo "ERROR: Supply either release_tag or https:// base_url." >&2
+            exit 1
+          fi
+
+          python3 -B - "$WDIR/$ASSET" "$GROUP" "$ASSET" "$WDIR" <<'PY'
+          import hashlib, json, os, posixpath, sys, tarfile
+          from pathlib import Path
+
+          archive_path = Path(sys.argv[1])
+          group = sys.argv[2]
+          asset_name = sys.argv[3]
+          dest_dir = Path(sys.argv[4]).resolve()
+
+          manifest_path = Path("meta/witness-assets.json")
+          if not manifest_path.is_file():
+              raise SystemExit("ERROR: meta/witness-assets.json is required for archive authentication")
+          doc = json.loads(manifest_path.read_text(encoding="utf-8"))
+          meta = doc.get("assets", {}).get(group)
+          if not isinstance(meta, dict):
+              raise SystemExit(f"ERROR: missing asset entry for group {group!r}")
+
+          expected_file = meta.get("filename")
+          expected_bytes = meta.get("bytes")
+          expected_sha = meta.get("sha256")
+          if expected_file != asset_name:
+              raise SystemExit(f"ERROR: filename mismatch {asset_name!r} != {expected_file!r}")
+          if not isinstance(expected_bytes, int) or expected_bytes <= 0:
+              raise SystemExit(f"ERROR: missing valid byte count for {group!r}")
+          if not isinstance(expected_sha, str) or len(expected_sha) != 64:
+              raise SystemExit(f"ERROR: missing valid sha256 digest for {group!r}")
+
+          actual_bytes = archive_path.stat().st_size
+          if actual_bytes != expected_bytes:
+              raise SystemExit(f"ERROR: byte size mismatch for {asset_name}: {actual_bytes} != {expected_bytes}")
+
+          h = hashlib.sha256()
+          with archive_path.open("rb") as f:
+              while chunk := f.read(1 << 20):
+                  h.update(chunk)
+          actual_sha = h.hexdigest()
+          if actual_sha != expected_sha:
+              raise SystemExit(f"ERROR: sha256 mismatch for {asset_name}: {actual_sha} != {expected_sha}")
+          print(f"PASS archive authenticated: {asset_name} ({actual_bytes} bytes, sha256={actual_sha})")
+
+          allowed_prefix = f"witnesses/{group}/"
+          with tarfile.open(archive_path, "r:gz") as tf:
+              members = tf.getmembers()
+              if not members:
+                  raise SystemExit(f"ERROR: empty archive {asset_name}")
+              file_count = 0
+              for m in members:
+                  name = m.name
+                  if name.startswith("/") or name.startswith("\\") or "\x00" in name:
+                      raise SystemExit(f"ERROR: unsafe tar member path {name!r}")
+                  norm = posixpath.normpath(name)
+                  parts = norm.split("/")
+                  if ".." in parts or parts[0] != "witnesses":
+                      raise SystemExit(f"ERROR: tar member escapes witnesses/: {name!r}")
+                  if m.issym() or m.islnk() or m.isdev() or m.isfifo():
+                      raise SystemExit(f"ERROR: forbidden special tar member {name!r}")
+                  if m.isdir():
+                      if norm not in ("witnesses", f"witnesses/{group}") and not norm.startswith(allowed_prefix):
+                          raise SystemExit(f"ERROR: unexpected tar directory {name!r}")
+                  elif m.isreg():
+                      if not norm.startswith(allowed_prefix) or not norm.endswith(".wtn") or len(parts) != 4:
+                          raise SystemExit(f"ERROR: unexpected tar file {name!r}")
+                      file_count += 1
+                  else:
+                      raise SystemExit(f"ERROR: unsupported tar member type {name!r}")
+                  target = (dest_dir / norm).resolve()
+                  if not target.is_relative_to(dest_dir):
+                      raise SystemExit(f"ERROR: tar path traversal detected for {name!r}")
+              expected_files = meta.get("files")
+              if isinstance(expected_files, int) and file_count != expected_files:
+                  raise SystemExit(f"ERROR: archive file count {file_count} != {expected_files}")
+              tf.extractall(path=dest_dir, filter="data")
+              print(f"PASS validated and safely extracted {file_count} .wtn files from {asset_name}")
+          PY
+          rm -f "$WDIR/$ASSET"
+
+      - name: Verify witness SHA-256s, tamper control, strict signs & coverage
+        env:
+          MODE: ${{ needs.plan.outputs.mode }}
+          SHARD_ID: ${{ matrix.id }}
+        run: |
+          PY="python3"
+          if [[ "$MODE" != "stdlib" ]]; then
+            PY="${{ runner.temp }}/venv/bin/python"
+          fi
+          "$PY" -u -B scripts/witness_shards.py verify-shard \
+            --shard "$SHARD_ID" \
+            --witnesses "${{ runner.temp }}/witnesses-dl" \
+            --mode "$MODE" \
+            --out "${{ runner.temp }}/receipt-${SHARD_ID}.json"
+
+      - name: Upload shard verification receipt
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: witness-receipt-${{ matrix.id }}
+          path: ${{ runner.temp }}/receipt-${{ matrix.id }}.json
+          if-no-files-found: error
+          retention-days: 90
+
+  assemble-receipts:
+    name: Assemble and verify 100% coverage of all 6,383 witnesses
+    needs: [plan, verify-shard]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download all 8 shard receipts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: witness-receipt-*
+          path: ${{ runner.temp }}/receipts
+          merge-multiple: true
+
+      - name: Verify complete 6,383-witness receipt union against cover.txt
+        env:
+          MODE: ${{ needs.plan.outputs.mode }}
+        run: |
+          python3 -B scripts/witness_shards.py assemble \
+            --receipts-dir "${{ runner.temp }}/receipts" \
+            --mode "$MODE" \
+            --out "${{ runner.temp }}/witness-verification-summary.json"
+          {
+            echo "## External Witness Verification Summary"
+            echo ""
+            echo "- Checker mode: \`$MODE\`"
+            echo "- All 8 shards passed hash verification, tamper negative controls, strict signs, and domain coverage."
+            echo ""
+            echo '```json'
+            cat "${{ runner.temp }}/witness-verification-summary.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload assembled witness verification summary
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: witness-verification-summary
+          path: ${{ runner.temp }}/witness-verification-summary.json
+          if-no-files-found: error
+          retention-days: 90

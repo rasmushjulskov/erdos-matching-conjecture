@@ -1,0 +1,72 @@
+#!/bin/bash
+# Disposable, headless arm64 Linux for a local Apple Silicon machine.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+if [[ $(uname -s) != Darwin || $(uname -m) != arm64 ]]; then
+  echo "This VM recipe requires Apple Silicon. On Linux use ./verify cases." >&2
+  exit 2
+fi
+if [[ $# -gt 1 || ( $# -eq 1 && ${1:-} != --from-source ) ]]; then
+  echo "Usage: linux/run-vm [--from-source]" >&2
+  exit 2
+fi
+
+mkdir -p build
+out=$(mktemp -d "$PWD/build/linux.XXXXXXXX")
+temp=$(mktemp -d /private/tmp/emc.XXXXXXXX)
+export LIMA_HOME="$temp/state" LIMA_CACHE_HOME="$temp/cache" GOMAXPROCS=1
+echo "Local evidence directory $out"
+lima_command() { nice -n 15 "$temp/bin/limactl" --tty=false "$@"; }
+guest_command() { lima_command shell --workdir /home/verifier check "$@"; }
+cleanup_vm() {
+  if [[ -d "$LIMA_HOME/check" ]]; then
+    lima_command stop check || lima_command stop --force check || {
+      echo "Unable to stop local VM in $LIMA_HOME" >&2
+      return 1
+    }
+  fi
+  rm -rf -- "$temp"
+}
+trap cleanup_vm EXIT
+trap 'exit 130' INT TERM
+
+curl -fsSL --retry 3 https://github.com/lima-vm/lima/releases/download/v2.3.1/lima-2.3.1-Darwin-arm64.tar.gz -o "$temp/lima.tgz"
+echo "79d2b6c357cfd1c4a93ead440d7f545c5b5e159d1c2090c4a2b418cfa4198bc1  $temp/lima.tgz" | shasum -a 256 -c -
+nice -n 15 tar -xzf "$temp/lima.tgz" -C "$temp"
+lima_command start --name=check linux/debian.yaml
+
+# Only public dependency downloads. Never mount a host directory or forward an SSH agent.
+guest_command nice -n 15 bash -se <<'GUEST'
+set -eu
+sudo -n apt-get -q -o Acquire::Retries=3 update
+sudo -n env DEBIAN_FRONTEND=noninteractive apt-get -qy --no-install-recommends install \
+  ca-certificates curl git bubblewrap zstd python3 xz-utils
+archive=lean-4.37.1-linux_aarch64.tar.zst
+curl -fsSL --retry 4 "https://github.com/leanprover/lean4/releases/download/v4.37.1/$archive" -o "$archive"
+echo "58a922df91f3ffb084639f0cacc2cf370716c520a41d26c2a4da7e22fc31078f  $archive" | sha256sum -c -
+mkdir toolchain check
+tar -xf "$archive" -C toolchain --strip-components=1
+rm "$archive"
+uname -a
+bwrap --version
+GUEST
+
+# This allowlist is the entire host-to-guest transfer.
+COPYFILE_DISABLE=1 tar --no-xattrs -cf - lean-toolchain lakefile.toml lake-manifest.json \
+  MatchingSpec.lean Solution.lean comparator.json statement.lean.in full/comparator.json \
+  full/statement.lean.in licenses/Apache-2.0.txt pins.json verify kernels.py audit.py judge.py |
+  guest_command tar -xf - -C check
+# The guest shell expands its own environment and positional parameters.
+# shellcheck disable=SC2016
+guest_command bash -ec 'cd check; export PATH="$HOME/toolchain/bin:$PATH"; exec ./verify cases "$@"' -- "$@" |
+  tee "$out/run.log"
+
+# Read only the reports, never a guest-generated archive or guest executable.
+guest_command bash -ec 'cat check/build/cases-*/result.json' > "$out/result.json"
+for report in positive.json weaker.json hypothesis.json axiom.json case-as-full.json definition.json \
+  axioms.log modules.log solution.leanchecker.log solution.con-ron.log solution.nanoda.log; do
+  # shellcheck disable=SC2016
+  guest_command bash -ec 'cat check/build/cases-*/evidence/"$1"' -- "$report" > "$out/$report"
+done
+echo "Sandboxed local special cases passed. Saved $out/result.json"

@@ -1,0 +1,56 @@
+{
+  "upload_type": "software",
+  "version": "1.0.0",
+  "title": "A finite two-layer approach to the Erdős Matching Conjecture (Erdős Problem #1020)",
+  "creators": [
+    {
+      "name": "Hjulskov, Rasmus"
+    }
+  ],
+  "description": "<p>Preprint and reproducible verification package for a finite two-layer approach to the Erdős Matching Conjecture (Erdős Problem #1020) across all uniformities r ≥ 1, matching numbers k ≥ 2 (plus k = 1), and ground-set sizes n ≥ 0, with equality classification for k ≥ 3. External mathematical peer review is pending.</p><p><strong>Use of AI tools:</strong> AI coding and reasoning assistants (including models from the Claude, GPT, and Gemini families) were used extensively under the author's direction to explore proof strategies, search for and generate certificate witnesses, draft the Lean 4 formalization, build verification tooling, and draft the manuscript text.</p><p><strong>Verification scope:</strong></p><ul><li><strong>Pure-kernel Lean 4.34.1 core (110 modules):</strong> Combinatorial/spectral reduction, selector averaging, equality transfer, general sum-of-squares certificate soundness, 7-region moment partition, and exact domain coverage of all 6,383 saved parameter pieces checked with only <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code> (zero <code>sorry</code>, zero <code>native_decide</code>, conditional on explicit analytic/piece inputs in <code>CertRegions.by_pieces</code>).</li><li><strong>Palomar multi-kernel harness (Lean 4.37.1):</strong> Standalone verification against pinned <code>google-deepmind/formal-conjectures</code> definitions using sandboxed <code>lake comparator</code>, <code>leanchecker</code>, <code>con-ron</code>, and <code>nanoda_bin</code> with adversarial negative controls (special cases verified; full unconditional target remains open; not submitted to or endorsed by the Palomar Registry).</li><li><strong>External certificate witnesses:</strong> All 6,383 raw witnesses (distributed as three split GitHub Release archives pinned by SHA-256 in <code>meta/witness-assets.json</code> and <code>cover.txt</code>) verified by two independent checkers (<code>python-flint</code>/Arb rigorous ball arithmetic and zero-dependency Python 3.12 standard-library exact integer arithmetic, sharing the moment-formula model with each other).</li></ul>",
+  "license": "mit",
+  "keywords": [
+    "Erdős Matching Conjecture",
+    "Erdős Problem 1020",
+    "extremal set theory",
+    "hypergraphs",
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "computer-assisted proof"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://www.erdosproblems.com/1020",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/rasmushjulskov/erdos-matching-conjecture",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/wispiANt/lean-proofs/tree/028de0c3269198abdcb8d6b70db9da5092fbee82/erdos-matching-three",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/google-deepmind/formal-conjectures/tree/eba4bb653e77d345ced35adab1a25d20ca460701",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2612.23446",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2612.27190",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ],
+  "language": "eng",
+  "notes": "Original software, Lean 4 proofs, verification scripts, and CI workflows are licensed under MIT (LICENSE). Original manuscripts, documentation, and certificate records are licensed under CC BY 4.0 (LICENSE-DATA). Third-party notices are preserved in THIRD-PARTY-NOTICES.md. MSC 2020: 05D05 (primary); 05C65, 68V20 (secondary)."
+}

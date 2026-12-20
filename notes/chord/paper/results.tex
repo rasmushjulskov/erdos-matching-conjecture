@@ -1,0 +1,38 @@
+\paragraph{First complete coverage.}
+Table~\ref{tab:counts} records the first verified covering.
+Each entry counts the pieces used over all regions in that row.
+Point checks used to fill isolated gaps on a line are included
+in the one-parameter column. The numbers are descriptive.
+A different collection of strictly signed pieces with the same
+verified coverage proves the same statement.
+\begin{table}[htbp]\centering
+\caption{Pieces in the first covering}\label{tab:counts}
+\begin{tabular}{lrrrr}
+\toprule
+Domain & Grid & Varying \(x\) & Varying \(y\) & Rectangles\\
+\midrule
+Four rows & 147 & 0 & 266 & 0\\
+Unmarked, \(k\ge5\) & 1680 & 906 & 407 & 311\\
+Marked, \(k\ge5\) & 1260 & 633 & 151 & 655\\
+\bottomrule
+\end{tabular}
+\end{table}
+All 6,416 pieces have strict signs.
+This completes the computational check of Claim~\ref{cert:full}.
+
+\paragraph{Saved witness set.}
+We made a second covering so that the arithmetic could be replayed
+without the numerical search. It has 6,383 pieces. The only change
+to the counts in Table~\ref{tab:counts} is that the unmarked
+varying-\(x\) column now has 873 pieces. All signs and all domains
+were checked anew from the saved factors. The record in
+\code{exact/cover.txt} gives a digest and an exact header for every
+file, including each rational interval and rectangle.
+
+The integer checker in Appendix~\ref{sec:integer} verified the same
+6,383 signs and the entire parameter covering. In its normalization
+the smallest certified margin rounded down to a multiple of
+\(10^{-15}\) was \(1{,}033{,}133\cdot10^{-15}\). The margin
+measures the strict sign in the certificate computation. Both
+arithmetic checks use the same moment equations. A separate
+comparison with literal sets tests that common input.

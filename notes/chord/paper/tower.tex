@@ -1,0 +1,135 @@
+\section{Elementary bases and reduction to two layers}\label{sec:tower}
+
+For \(k=2\), the complement of any member of \(\HH\) is missing
+from \(\GG\). Both layers have the same size, and \(b=1/2\),
+giving the assertion.
+
+\begin{lemma}\label{lem:graph}
+The two-layer theorem holds for \(r=2\).
+\end{lemma}
+\begin{proof}
+Temporarily use the labels \(0,\ldots,N-1\), where \(N=2k-1\).
+We need \(2(\binom N2-|\GG|)\ge k|\HH|\). If \(\HH\) is empty
+there is nothing to prove, with equality only at the clique.
+Otherwise choose \(\{w\}\in\HH\). At least one of the pairs
+\(\{i,N-i\}\), \(1\le i\le k-1\), is missing. Indeed they would
+give a matching off 0, and changing \(w\) to 0 in its pair if
+\(w\ne0\) gives a matching off \(w\) by shifting.
+
+Fix a missing pair of this form. All pairs in \([i,N)\) meeting
+\([N-i,N)\) are missing by shifting. Every vertex of \([i,N)\)
+occurs in such a pair, so \(|\HH|\le i\) by insertion. Twice the
+number of these pairs is
+\[
+ 2\left(\binom{N-i}{2}-\binom{N-2i}{2}\right)
+ =i(4k-3-3i)\ge ki\ge k|\HH|.
+\]
+Equality requires \(i=k-1=|\HH|\) and no other missing pairs.
+These are exactly the two layers of the star.
+\end{proof}
+
+We recall a shadow argument. Write \(\partial\mathcal A\) for the
+family of all sets obtained by one deletion from \(\mathcal A\).
+Binomial coefficients with a real upper argument are defined by
+falling factorials.
+
+\begin{lemma}[Shadow bound]\label{lem:shadow}
+For a nonempty family of \(j\)-sets of size \(\binom uj\) with
+\(u\ge j\), one has \(|\partial\mathcal A|\ge\binom u{j-1}\).
+\end{lemma}
+\begin{proof}
+Induct on \(j\), with \(j=1\) immediate. At a point \(i\) of positive
+degree write \(\mathcal A_i\) for the link and
+\(d_i=|\mathcal A_i|=\binom{u_i}{j-1}\), \(u_i\ge j-1\).
+The shadow contains all \(d_i\) sets of the link avoiding \(i\) and
+all sets obtained by adjoining \(i\) to \(\partial\mathcal A_i\).
+If \(u_i\ge u-1\) for some \(i\), induction and Pascal's identity
+give the result. Otherwise
+\[
+ |\partial\mathcal A_i|
+ \ge\binom{u_i}{j-2}=\frac{j-1}{u_i-j+2}d_i
+ \ge \frac{j-1}{u-j+1}d_i.
+\]
+Sum over \(i\), using \(\sum_i|\partial\mathcal A_i|=(j-1)|\partial
+\mathcal A|\) and \(\sum_i d_i=j|\mathcal A|\).
+\end{proof}
+
+\begin{lemma}\label{lem:prop}
+Suppose \(\mathcal A,\mathcal B\) on \([l]\) have ranks \(j,j-1\),
+and every one-point extension of every member of \(\mathcal B\)
+belongs to \(\mathcal A\). If \(l-m\ge j\ge1,\ 0\le p\le1\), then
+\[
+ |\mathcal A|\le p S(l,j)\quad\Longrightarrow\quad
+ |\mathcal B|\le p S(l,j-1).
+\]
+\end{lemma}
+\begin{proof}
+For \(j=1\), a nonempty \(\mathcal B\) would force
+\(|\mathcal A|=l>m\). For \(j\ge2\) the complement of \(\mathcal A\)
+has size at least \((1-p)\binom lj+p\binom{l-m}j\), and its shadow
+avoids \(\mathcal B\). The function sending \(\binom uj\) to
+\(b_0(u)=\binom u{j-1}\) is increasing and concave for \(u\ge j\).
+Its slope is \(j/(u-j+1+b_0(u)/b'_0(u))\), decreasing because
+\(b'_0(u)/b_0(u)=\sum_{d=0}^{j-2}(u-d)^{-1}\) decreases. Applying
+Lemma~\ref{lem:shadow} and using the chord between \(u=l-m,l\)
+gives the assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:linkmass}
+For an admissible pair, \(g\le1-D\) implies \(h\le1-E\).
+In particular a pair on the equality line has \(g\ge1-D\), even
+before proving \(\LS(k,r)\). If \(\LS(k,r)\) holds, every admissible
+pair has \(h\le1-E\).
+These statements hold also with a fractional lower layer whose
+support satisfies the two admissibility conditions.
+\end{corollary}
+\begin{proof}
+In the first case apply Lemma~\ref{lem:prop} with \(p=1\) to
+\(\GG\) and the support of \(H\), using \(N-m=k(r-1)\ge r\).
+If \(g<1-D\) the resulting score is strictly below the line.
+If \(g>1-D\) and \(\LS(k,r)\) is available, the line itself gives
+the desired bound on \(h\), by applying it to the support of \(H\).
+\end{proof}
+
+\begin{proposition}\label{prop:tower}
+For fixed \(k,r\ge2\), \(\LS(k,r)\) implies the matching bound for
+every \(n\ge kr\).
+\end{proposition}
+\begin{proof}
+First shift the family. An elementary shift moves a set only if the
+target set is absent. If the shifted family contained a matching with
+a moved edge, transpose the two shifted points in that matching.
+Any other matching edge still containing the larger point had its
+shifted copy present already. This produces a matching before the
+shift. Effective shifts decrease the total sum of labels, so the
+procedure terminates.
+
+For \(N\le l<n\), write \(G_l\) for the restriction of the shifted
+family to \([l]\), and \(H_l\) for the link of \(l+1\) on \([l]\).
+We use the same coefficient \(0\le p\le1\) in all the bounds
+\begin{equation}\label{eq:tower}
+ |G_l|\le (1-p)\binom Nr+p S(l,r),\qquad |H_l|\le p S(l,t).
+\end{equation}
+At \(l=N\) the two sections are admissible. If
+\(|G_N|\le S(N,r)\), take \(p=1\) and apply Lemma~\ref{lem:prop}.
+Otherwise take \(p=|H_N|/S(N,t)\). The counting form of
+\(\LS(k,r)\) gives \(p\le1\) and the desired first bound.
+
+Adding the two estimates gives the first one at \(l+1\) by Pascal's
+identity. For the next link \(H_{l+1}\), its part avoiding \(l+1\)
+is contained in \(H_l\) by shifting \(l+2\) to \(l+1\). Its link
+at \(l+1\) has insertion into this part. Lemma~\ref{lem:prop} now
+bounds the link by \(p S(l,t-1)\), giving the second estimate at
+\(l+1\). At \(n\) we obtain \(|\FF|\le(1-p)\binom Nr+p S(n,r)\),
+as required.
+\end{proof}
+
+If only the upper family is shifted, one can enlarge the lower layer
+to all sets satisfying insertion with no complementary matching.
+This maximal lower family is shifted. For a replacement \(j\to i\)
+in a lower set, insertion at the new set follows from shifting at
+the old extensions, using the extension by \(i\) when the new point
+is \(j\). A matching in its complement moves back by replacing \(j\)
+by \(i\) in the unique matching edge containing \(j\). This explains
+why the formulation also applies to the maximal lower layer in the
+formal reduction.

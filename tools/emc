@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Command-line entry point for the LS(k,r) oracles."""
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import unittest
+from collections import Counter
+from fractions import Fraction
+from math import comb, isfinite
+from pathlib import Path
+
+from emc_exact import b1, evaluate, family_from_json, preset, preset_sizes, residuals, spectrum
+
+ROOT = Path(__file__).resolve().parent
+ENGINE = ROOT / "bin/ls_search"
+
+
+def build():
+    if not ENGINE.exists() or any(
+        (ROOT / path).stat().st_mtime_ns > ENGINE.stat().st_mtime_ns
+        for path in ("src/ls_search.cpp", "build.sh")
+    ):
+        subprocess.run([ROOT / "build.sh"], check=True)
+
+
+def search(args):
+    k, r = args.k, args.r
+    if args.mode == "ilp":
+        from emc_ilp import search as ilp
+
+        if not isfinite(args.time_limit) or args.time_limit <= 0:
+            raise ValueError("time limit must be positive and finite")
+        return ilp(k, r, args.time_limit)
+    build()
+    command = [
+        ENGINE,
+        "--mode",
+        args.mode,
+        "--k",
+        str(k),
+        "--r",
+        str(r),
+        "--steps",
+        str(args.steps),
+        "--seed",
+        str(args.seed),
+    ]
+    report = json.loads(subprocess.check_output(command))
+    if args.mode == "hill":
+        report.update(seed=args.seed, steps=args.steps)
+    candidates = [report["best"], report["best_non_endpoint"]]
+    for candidate in candidates + report["tight"] + report.get("top", []):
+        if candidate is None:
+            continue
+        g = family_from_json(k, r, candidate)
+        h = b1(k, r, g)
+        exact = evaluate(k, r, len(g), len(h))
+        if len(h) != candidate["h_size"] or exact["value"] != Fraction(candidate["value"]):
+            raise ValueError("C++ candidate disagrees with exact Python oracle")
+        candidate.update(
+            value=exact["value"], slack=exact["slack"], g_size=len(g), violation=exact["violation"]
+        )
+    if bool(report["violations"]) != report["best"]["violation"]:
+        raise ValueError("inconsistent C++ violation count")
+    return report
+
+
+def histogram(values):
+    counts = Counter(values)
+    return {str(x): counts[x] for x in sorted(counts)}
+
+
+def check(args):
+    k, r = args.k, args.r
+    name = args.preset or "clique"
+    q = k * r - 1
+    if args.command == "check-ls" and not args.family and not args.residual:
+        return evaluate(k, r, *preset_sizes(k, r, name))
+    if comb(q, r) > 100000:
+        raise ValueError("explicit layer exceeds 100000 sets. Use check-ls with a preset alone.")
+    if args.family:
+        g = family_from_json(k, r, json.loads(args.family.read_text()))
+    else:
+        g = preset(k, r, name)
+    h = b1(k, r, g)
+    result = evaluate(k, r, len(g), len(h))
+    if args.command == "check-ls":
+        if not args.residual:
+            return result
+        values = residuals(k, r, g, h)
+        result["residual"] = dict(
+            min=min(values.values(), default=None),
+            max=max(values.values(), default=None),
+            histogram=histogram(values.values()),
+            rows=[(x, values[x]) for x in sorted(g)],
+        )
+        return result
+
+    lines = [
+        f"LS({k},{r})  q={q}  rho={Fraction(1, k - 1)}  kappa={Fraction(1, r)}",
+        "  ".join(
+            f"{key}={result[key]}"
+            for key in ("g_size", "h_size", "mu_g", "mu_h", "lambda_kr", "value", "slack")
+        ),
+    ]
+    table = [["j", "Krr", "Kr,r-1", "E(G)", "E(H)", "cross", "R contribution"]]
+    total = 0
+    for row in spectrum(k, r, g, h):
+        total += row[-1] or 0
+        table.append(["n/a" if x is None else str(x) for x in row])
+    widths = [max(map(len, col)) for col in zip(*table)]
+    lines.extend("  ".join(x.rjust(w) for x, w in zip(row, widths)) for row in table)
+    if k >= 3:
+        values = residuals(k, r, g, h)
+        if sum(values.values()) != total * comb(q, r):
+            raise ValueError("harmonic and direct residual sums disagree")
+        lines.append(f"<G,R>={total}  R on G (value -> count)")
+        for value, count in histogram(values.values()).items():
+            lines.append(f"  {value} -> {count}")
+    else:
+        lines.append("Krr and R undefined for k=2. Degree r is absent.")
+    text = "\n".join(lines)
+    return text if len(text) <= 28000 else text[:27900] + "\n[residual histogram truncated]"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("test", help="run exact small-instance regression checks")
+    for command in ("check-ls", "spectrum", "search"):
+        p = commands.add_parser(command)
+        p.add_argument("--k", type=int, required=True)
+        p.add_argument("--r", type=int, required=True)
+        p.add_argument("--out", type=Path)
+        if command == "search":
+            p.add_argument("--mode", choices=["exhaust", "hill", "ilp"], required=True)
+            p.add_argument("--steps", type=int, default=10000)
+            p.add_argument("--seed", type=int, default=0)
+            p.add_argument("--time-limit", type=float, default=60, help="HiGHS seconds")
+        else:
+            group = p.add_mutually_exclusive_group()
+            group.add_argument("--preset", help="clique (default), star, frankl:I, hm, chm")
+            group.add_argument("--family", type=Path, help="zero-based JSON family")
+            if command == "check-ls":
+                p.add_argument("--residual", action="store_true")
+    args = parser.parse_args()
+    try:
+        if args.command == "test":
+            build()
+            suite = unittest.defaultTestLoader.discover(str(ROOT), pattern="test_emc.py")
+            res = unittest.TextTestRunner(verbosity=2).run(suite)
+            if res.testsRun == 0:
+                raise ValueError("no tests discovered in tools/test_emc.py")
+            return int(not res.wasSuccessful())
+        if min(args.k, args.r) < 2:
+            raise ValueError("k and r must be at least 2")
+        result = search(args) if args.command == "search" else check(args)
+        text = result if isinstance(result, str) else json.dumps(result, default=str)
+        if args.out:
+            args.out.write_text(text + "\n")
+        else:
+            print(text)
+    except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+        parser.error(str(exc))
+    return 0
+
+
+if __name__ == "__main__":
+    os.nice(15)
+    sys.exit(main())

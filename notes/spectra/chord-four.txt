@@ -1,0 +1,12 @@
+Moment argument at k=4 with weaker selector bound
+Columns on each four row: region, fixed cases, pieces, interval attempts, minimum margin, elapsed seconds
+PASS four-row scalar bounds, selector margin 0.01579859693877551
+four low 21 82 110 1.25888278e-06 61.35
+four high 21 20 21 0.00373604397 78.75
+four middle 21 71 74 6.01577873e-05 111.03
+four far 21 74 75 9.56630626e-05 183.23
+four small 21 6 6 2.26209381e-07 269.15
+four medium 21 7 7 6.30023162e-05 305.21
+four large 21 6 6 4.72707136e-05 336.44
+grid 147 minimum 2.26209381e-07
+lines y 4 4 7 pieces 266 minimum 1.25888278e-06
