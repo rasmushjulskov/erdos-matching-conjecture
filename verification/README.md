@@ -88,7 +88,7 @@ Linux pins the runner and its children to one CPU.
 | `./verify stage full` | Generates the exact full Challenge. Its default build requires the missing `FullSolution`. |
 | `./verify full` | Exits 2 while the full proof is absent. A future candidate must pass its own Comparator run. |
 | `./verify status` | Lists the unresolved full-proof obligations and exits 2. Never derives a verdict from earlier results. |
-| [Draft check](RELEASE.md#inspect-the-draft-locally) | Uses selected pinned Palomar validators locally. Exits 2 because this standalone subdirectory has no separate licence file at its own root (the MIT `LICENSE` lives at the parent repository root). |
+| [Metadata check](RELEASE.md#inspect-the-harness-metadata-locally) | Uses selected pinned Palomar validators locally. Exits 2 because this standalone subdirectory has no separate licence file at its own root (the MIT `LICENSE` lives at the parent repository root). |
 
 For a quick Lean-only iteration, run `LEAN_NUM_THREADS=1 LEAN_MEM_MB=4000 nice -n 15 lake build`.
 This builds only the two proved cases. Python drives the reproducible comparison.
@@ -131,6 +131,6 @@ To refresh these records after an intentional change, first review the source
 and dependency pins. Run both platform checks and compare their input and
 export hashes. Preserve the fresh `result.json` files as `evidence/linux.json`
 and `evidence/macos.json`, along with the six unmodified Linux Comparator
-JSON reports in `evidence/comparator/`. The compatibility and draft commands
+JSON reports in `evidence/comparator/`. The compatibility and metadata commands
 write their JSON reports to stdout. Confirm their exit codes before replacing
 `evidence/upstream.json` or `evidence/draft.json`. Rerun the offline tests.

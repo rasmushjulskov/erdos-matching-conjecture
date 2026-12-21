@@ -96,7 +96,7 @@ One may replace $C$ by $(1-xy)A^2(1-P)/(1-x)$ in (4).
 ## Scalar bounds
 
 Write $U_m=(1-1/m)^{m-1}$, $u=1/\exp(1)$. By [the elementary
-product estimates](GAP.md#4-scalar-bounds), $B\ge1/3$, and if
+product estimates](GAP.md#4-scalar-bounds-used-above), $B\ge1/3$, and if
 $D=\binom{m(r-1)}r/\binom{mr-1}r$ then
 $$
  D^{-1}=U_m^{-1}\prod_{j=1}^{m-1}

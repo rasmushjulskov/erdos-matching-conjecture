@@ -1,4 +1,4 @@
-# Erdős matching conjecture · Problem 1020
+# Erdős matching conjecture · Problem 1020 · v2.0.0
 
 **This computer-assisted proof has not been independently reviewed.** The Lean kernel checks the implication from a Boolean verifier result to the conjecture. Two executions of the verifier returned `true` on all 6,061 entries. A complete kernel proof of that result for the witness data is still in progress.
 
@@ -34,7 +34,7 @@ The old four-hypothesis theorem [`Slice.by_pieces`](src/Erdos1020General/CertReg
 
 ## Reproduce the result
 
-Use the [fresh-clone instructions](VERIFYING.md). The shortest full route needs one separate file, `finite-matching-compact.zip` (340,634,155 bytes). The larger original archives are an alternative. The [input manifest](meta/verification-assets.json) gives exact lengths and SHA-256 digests. Source alone is enough for the mathematical implication, the statement comparison and the quick checks.
+Use the [fresh-clone instructions](VERIFYING.md). The [v2.0.0 release](https://github.com/rasmushjulskov/erdos-matching-conjecture/releases/tag/v2.0.0) includes a single review ZIP with a Git bundle, a reading copy and the compact input. With a Git clone, the only separate file required is `finite-matching-compact.zip` (340,634,155 bytes). The larger original archives are an alternative. The [input manifest](meta/verification-assets.json) gives exact lengths and SHA-256 digests. Source alone is enough for the mathematical implication, the statement comparison and the quick checks.
 
 Run these in a clean checkout for a first inspection. They require Python 3.10 or later and perform no numerical replay.
 
@@ -45,7 +45,7 @@ python3 -B -S scripts/check_release.py
 python3 -B -S tests/test_theorems.py
 ```
 
-The [core workflow](.github/workflows/ci-verify.yml) specifies a from-source audit and separate tests. The [witness workflow](.github/workflows/ci-witnesses.yml) checks the original 6,383 entries for $k\ge4$. For the full Boolean premise use the direct runner in [VERIFYING.md](VERIFYING.md).
+The [core workflow](.github/workflows/ci-verify.yml) specifies a from-source audit and separate tests. The [witness workflow](.github/workflows/ci-witnesses.yml) uses the [v1.0.0 archive manifest](meta/witness-assets.json) to check the original 6,383 entries for $k\ge4$. For the full Boolean premise use the direct runner in [VERIFYING.md](VERIFYING.md).
 
 ## Related work
 
@@ -58,6 +58,6 @@ Here $s=k-1$ is the largest allowed matching size. The following references desc
 
 ## Authorship and materials
 
-The [manuscript](notes/chord/paper/main.tex) credits Rasmus Hjulskov. AI coding and reasoning assistants from the Claude, GPT and Gemini families were used under the author's direction for proof search, certificate generation, formalization, verification tools and manuscript preparation.
+The [manuscript](notes/chord/paper/main.tex) credits Rasmus Hjulskov. AI coding and reasoning assistants (including models from the Claude, GPT, and Gemini families) were used extensively under the author's direction to explore proof strategies, search for and generate certificate witnesses, draft the Lean 4 formalization, build verification tooling, and draft the manuscript text.
 
-The existing [MIT license](LICENSE) covers original code and Lean proofs. [CC BY 4.0](LICENSE-DATA) covers original text, documentation and certificate records where applicable. See the [third-party notices](THIRD-PARTY-NOTICES.md) for retained licenses and provenance. The existing citation metadata identifies the previous public version. For review, record the exact Git revision and the archive digest.
+The existing [MIT license](LICENSE) covers original code and Lean proofs. [CC BY 4.0](LICENSE-DATA) covers original text, documentation and certificate records where applicable. See the [third-party notices](THIRD-PARTY-NOTICES.md) for retained licenses and provenance. Use [CITATION.cff](CITATION.cff) for the author, title and version. The [v2.0.0 publication record](https://github.com/rasmushjulskov/erdos-matching-conjecture/releases/tag/v2.0.0) is the reference for the release date and version DOI. The DOI in the legacy witness manifest belongs only to v1.0.0. When reporting a check, include the Git revision and the archive digest.

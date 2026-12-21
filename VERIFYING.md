@@ -1,4 +1,4 @@
-# Reproducing the computer-assisted proof
+# Reproducing the computer-assisted proof · v2.0.0
 
 Start with the [review guide](REVIEW.md). The target is a **kernel-checked implication** and **a separate execution** establishing its premise on concrete inputs. There is no complete kernel-only proof of the numerical result in this distribution. The computer-assisted proof has not been independently reviewed.
 
@@ -6,36 +6,39 @@ Start with the [review guide](REVIEW.md). The target is a **kernel-checked impli
 
 Use Bash on a 64-bit Linux or macOS system with Git, curl, a C toolchain, Python 3.10 or later, and internet access for the pinned Lean and Mathlib dependencies. Python 3.12 is a convenient choice. The direct run uses the Python standard library. It does not need a numerical optimizer or a Python package installation. Keep assertions enabled.
 
-**Resources.** Allow 4–8 hours on a recent machine with one worker after dependency installation. This is a planning estimate. An earlier original-input direct run with checked imports took 10,247 seconds. An original-input grouped run with a fresh project build took 13,614 seconds. Neither time measures a fresh compact run on this checkout. The default budget is 12,000 MB per Lean process. Allow at least 16 GiB RAM, preferably 24 GiB, and 25–35 GB of free disk including downloads, the checkout, temporary files and caches. Keep several GB available on the temporary volume. The compact ZIP expands to about 385 MB before factor reconstruction. The numerical runner loads roughly 2 GB of reconstructed data.
+**Resources.** Allow 4–8 hours on a recent machine with one worker after dependency installation. This is a planning estimate. An earlier original-input direct run with checked imports took 10,247 seconds. An original-input grouped run with a fresh project build took 13,614 seconds. Neither time measures a fresh compact run on this checkout. The default budget is 12,000 MB per Lean process. The Linux example uses a single worker and a 6,000 MB limit per Lean process to fit a smaller host. Plan for 16–24 GiB RAM and 25–35 GB of free disk including downloads, the checkout, temporary files and caches. Actual memory and time depend on the machine. The compact ZIP expands to about 385 MB before factor reconstruction. The numerical runner loads roughly 2 GB of reconstructed data.
 
-**Files.** Obtain the Git checkout and `finite-matching-compact.zip` together from the review materials. Keep the ZIP outside the clone. The [archive manifest](meta/verification-assets.json) pins it to 340,634,155 bytes and SHA-256
+**Files.** Extract `finite-matching-review.zip` from the [v2.0.0 release](https://github.com/rasmushjulskov/erdos-matching-conjecture/releases/tag/v2.0.0) and enter `matching-review-kit/`. Alternatively, download just `erdos-matching-conjecture.bundle` and `finite-matching-compact.zip` into one directory. Keep the ZIP outside the clone. The [archive manifest](meta/verification-assets.json) pins it to 340,634,155 bytes and SHA-256
 
 ```text
 57271e1469cb249217e788bb526aa62dcb19bca3a518f24a9297bd32a97d7682
 ```
 
-The following example uses the portable Git bundle. Start in the directory containing the bundle and ZIP. A clone of the same revision from a Git remote also works. A source-only ZIP lacks the Git identity required for the strict transcript comparison.
+### Linux source rebuild and full compact check
+
+Run the following in Bash from the writable directory containing the bundle and compact ZIP. Keep the compact ZIP intact. The bundle carries its own branch and does not require the corresponding branch on GitHub. Compare the printed revision with the release notes or the kit’s `START-HERE.md`. A source-only ZIP lacks the Git identity required for the strict transcript comparison. On macOS or a larger host, set `LEAN_MEM_MB=12000` in the export line.
 
 ```bash
 set -euo pipefail
-export PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 LEAN_JOBS=1 LEAN_MEM_MB=12000
+export PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 LEAN_JOBS=1 LEAN_MEM_MB=6000
 export PATH="$HOME/.elan/bin:$PATH"
 assets="$PWD"
 archive="$assets/finite-matching-compact.zip"
-git clone --no-tags --branch review/verification-update \
+nice -n 15 git clone --no-tags --branch review/verification-update \
   "$assets/erdos-matching-conjecture.bundle" matching-review
 cd matching-review
 git rev-parse HEAD
-python3 -B -S scripts/check_release.py "$archive"
-deps=$(mktemp -d)
+nice -n 15 python3 -B -S scripts/check_release.py "$archive"
+deps=$(mktemp -d "$assets/matching-deps.XXXXXXXX")
 mathlib="$deps/mathlib4"
-bash ci/install-lean.sh "$mathlib"
-./scripts/review.sh "$archive" "$mathlib"
+export TMPDIR="$deps"
+nice -n 15 bash ci/install-lean.sh "$mathlib"
+nice -n 15 ./scripts/review.sh "$archive" "$mathlib"
 ```
 
-The installer uses a dedicated Mathlib checkout and installs elan if absent. It checks the Lean version and commit, Mathlib commit and the required module files. It downloads prebuilt Mathlib dependencies from the official cache. It never needs a prebuilt project object. The installation can be retained for later checks. Use a new directory for the first install.
+This is a source rebuild of the project. The run sets `CHORD_FRESH=1` in the review script and builds all 553 verifier imports without using cached project objects. The installer uses a dedicated Mathlib checkout and installs elan if absent. It checks the Lean version and commit, Mathlib commit and the required module files. It downloads prebuilt Mathlib dependencies from the official cache. It never needs a prebuilt project object. The installation can be retained for later checks. Use a new directory for the first install.
 
-The [review script](scripts/review.sh) checks the source inventory, Lean scan, domain keys, archive, theorem links and dependency pins. It prints a temporary directory for `revision.txt`, `build.log` and `direct.txt`. Save these before the system cleans temporary storage. The direct command keeps its output until completion. Progress during the build goes into `build.log`. To stop after the input checks, run `./scripts/review.sh --preflight "$archive" "$mathlib"` instead. A preflight performs no sign computation.
+The [review script](scripts/review.sh) checks the source inventory, Lean scan, domain keys, archive, theorem links and dependency pins. It prints a temporary directory for `revision.txt`, `build.log` and `direct.txt`. With the commands above, this directory is under `$deps`, outside the clone. Retain the three files. The direct command keeps its output until completion. Progress during the build goes into `build.log`. To stop after the input checks, run `./scripts/review.sh --preflight "$archive" "$mathlib"` instead. A preflight performs no sign computation.
 
 **Success requires exit status zero.** Expect the build log to end with a report of 553 modules built and replayed, zero reused. The direct transcript consists of a `SOURCE` record, a `KERNEL` record, these two lines and a final `RECHECK` digest.
 

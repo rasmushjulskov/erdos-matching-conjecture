@@ -48,7 +48,7 @@ and applicable notices for any reused code. The included
 [Apache-2.0 text](licenses/Apache-2.0.txt) documents those third-party sources.
 The repository-level MIT licence (`../LICENSE`) covers the new code in this
 repository. See also `../THIRD-PARTY-NOTICES.md` and
-[Apache-2.0 §4](https://www.apache.org/licenses/LICENSE-2.0#redistribution).
+[Apache-2.0 §4](https://www.apache.org/licenses/LICENSE-2.0.html#redistribution).
 
 [formalization.yaml](formalization.yaml) is a
 [Palomar v0.4 metadata file](https://github.com/mathlib-initiative/formalization.yaml/blob/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json)
@@ -56,11 +56,11 @@ scoped **strictly to the two elementary cases in this directory** (author and
 responsible maintainer: Rasmus Hjulskov; licence: MIT). An AI coding assistant
 (GPT family) prepared the special-case proof terms, adapted the
 definitions, wrote and ran the checks, and drafted the documentation for this
-harness. AI disclosure for the main proof candidate, Lean proof core, and
-preprint is documented in the repository `../README.md` and preprint. There has
+harness. The [repository README](../README.md) and [paper](../notes/chord/FiniteMatching.pdf)
+describe the use of AI for the computer-assisted proof. There has
 been no independent human mathematical review or Palomar Registry review.
 
-## Inspect the draft locally
+## Inspect the harness metadata locally
 
 From this directory, the optional check needs Python 3.11+ and PyYAML
 (tested with 6.0.2). The download is a public source archive. The script
