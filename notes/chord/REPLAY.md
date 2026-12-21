@@ -1,75 +1,51 @@
-# Reproducing the finite checks
+# Supplementary arithmetic checks
 
-All commands below start in the repository root. Optional raw factors
-and logs belong in an ignored `build/` directory.
+The [main reproduction path](../../VERIFYING.md) runs the Lean verifier directly. These checks cover separate parts of the [paper](FiniteMatching.pdf). They are useful for inspecting the arithmetic and comparing it with the moment formulas. Run the commands from the repository root with Python assertions enabled.
 
-## Check using only the Python standard library
+## Source-only checks
 
-The [alternate reader](exact/verify.py) needs Python 3.12 and no
-installed packages. The driver passes `-S` to Python. It reads the
-untrusted factors, reconstructs the region and its inequalities, and
-checks the signs and parameter coverage. Use the root of the three
-directories of raw factors for `all`, or the appropriate subdirectory
-for one part. The short check `basic` uses only the source archive.
-
-```sh
+```bash
+export PYTHONDONTWRITEBYTECODE=1
 ./notes/chord/exact/run.sh basic
-./notes/chord/exact/run.sh all witnesses
-./notes/chord/exact/run.sh four witnesses/four
-./notes/chord/exact/run.sh bulk witnesses/bulk
-./notes/chord/exact/run.sh star witnesses/star
+python3 -B -S notes/chord/direct/run.py 4 3 0 medium
+python3 -B -S notes/selector/entropy.py
+./tools/build.sh
+./tools/emc test
 ```
 
-In a source regeneration with `OUT="$PWD/build/replay"`, use
-`build/replay` in place of `witnesses`. To inspect a single candidate
-pass its full path to `python3 -S notes/chord/exact/check.py`.
+The basic mode includes the paper tables, domain lists for both ranges of $k$, the independent three-row calculation of Appendix A and scalar comparisons. The entropy computation tests an earlier estimate. The last two commands require a C++17 compiler.
 
-The basic mode rebuilds the three-row certificate from rational
-weights and verifies the scalar comparisons. The full mode uses a
-separate implementation of parameter enclosure by integer polynomial
-arithmetic, integer Gram products, convolution, absolute monomial
-bounds and coverage. Appendix C of the [paper](FiniteMatching.pdf)
-explains each operation. The reader shares the moment formulas and
-their sparse representation with the generators. Checking that a
-family obeys those formulas is a separate mathematical step.
+With `python-flint==0.9.0` installed, `python3 -B notes/chord/identities/run.py` compares all 35 systems using formal parameters. This covers the 30 systems in the direct test and the five systems for the high region. The [comparison](identities/run.py) has ten corruption tests. Run `python3 -B notes/chord/identities/contract.py` for the separate nine-block identity in Appendix E and 80 tamper tests for each of the five evaluation rules. It checks a different set of properties from the [kernel proof for the moment rows](../../src/Erdos1020General/MomentSetup.lean).
 
-## Check the archived domains
+## Original seven-region inventory and three-row calculation
 
-The [replay transcript](../spectra/chord-replayed.txt) records both
-solver-free arithmetic checks at the pre-guard baseline (prior to commit
-`936c2d0` adding the defensive $k\ge5$ guard in `bounds.py` and
-`exact/limits.py`); post-guard re-verification on the exact release checkers
-runs in `.github/workflows/ci-witnesses.yml`. The integer reader verified the
-413, 3,271 and 2,699 pieces of the three parts separately. The python-flint
-reader verified the extracted archive in one run. The two sets of
-witness files agree byte for byte with the pinned record.
+Use the two [original ZIPs](../../meta/verification-assets.json) for these checks. Set `assets` to the absolute directory holding both archives. These commands unpack them into a new temporary directory after verifying sizes and digests. Allow roughly 2 GB for the extracted data.
 
-The [saved record](exact/cover.txt) contains 6,383 file digests and
-their exact headers. Its archive uses 873 pieces for the unmarked
-varying-row lines. The first run used 906. This is the only change
-to the counts. To check a copy of the witness set against the record,
-use the first command below. The second command rederives every
-literal in seven Lean modules from the record alone.
-
-```sh
-python3 -S notes/chord/exact/record.py witnesses
-python3 -S notes/chord/exact/domains.py
+```bash
+set -euo pipefail
+main="$assets/finite-matching-witnesses.zip"
+three="$assets/finite-matching-three.zip"
+python3 -B -S scripts/check_release.py --original "$main" "$three"
+raw=$(mktemp -d)
+python3 -B -S -m zipfile -e "$main" "$raw"
+python3 -B -S -m zipfile -e "$three" "$raw"
+root="$raw/finite-matching"
+python3 -B -S notes/chord/exact/record.py "$root/witnesses"
+python3 -B -S notes/chord/exact/tri_step.py integer "$root/triples"
+./notes/chord/exact/run.sh all "$root/witnesses"
 ```
 
-[CertAtlas](../../src/Erdos1020General/CertAtlas.lean) checks the finite
-and unbounded parameter ranges of this particular witness set.
-It uses cross-multiplication on one-dimensional strips, including the
-infinite tail starting at each last denominator. On the corner each
-rectangle is obtained by splitting a parent rectangle, starting with
-the whole square. The reconstruction finds the cuts from the headers
-alone. The kernel checks that sufficiency on all pieces implies
-sufficiency at every integer parameter pair.
-[CertRegions](../../src/Erdos1020General/CertRegions.lean) includes
-the seven scalar regions and the improved corner lower bound on the
-first projection. The signs of the individual files still require
-one of the arithmetic verifiers. Regenerated witnesses can have
-different subdivisions, so their signs and coverage should be checked
-by the full verifier directly.
+The last command checks the 6,383 entries for $k\ge4$. For a single group use `./notes/chord/exact/run.sh four "$root/witnesses/four"`, or replace both occurrences of `four` with `bulk` or `star`. The 488 three-row entries are checked separately in the preceding command. For a second arithmetic method with `python-flint` installed, use
+
+```bash
+python3 -B notes/chord/exact/tri_step.py flint "$root/triples"
+python3 -B notes/chord/inventory.py all "$root/witnesses/four" \
+  "$root/witnesses/bulk" "$root/witnesses/star"
+```
+
+The [earlier replay transcript](../spectra/chord-replayed.txt) predates the defensive $k\ge5$ check in `bounds.py` and `exact/limits.py`. The [three-row record](../spectra/chord-tri.txt) lists the separate checks for $k=3$. The [original split tarballs](../../meta/witness-assets.json) also provide the 6,383 entries at $k\ge4$. The [eight-shard workflow](../../.github/workflows/ci-witnesses.yml) uses their pinned tag by default. These checks share the model used to generate the inequalities.
+
+The first search used 906 unmarked varying-row lines. The saved cover uses 873, reducing the original 6,416 count to 6,383. For the direct six-region check subtract 781 high entries from the latter and add 459 three-row entries. See the [actual keys](../spectra/chord-roster.txt).
 
 ## Compare the matrix entries with actual sets
 
@@ -106,9 +82,9 @@ matrices from intersection sizes using the formula for a single
 harmonic, in 25,585 rational comparisons for $3\le d\le r\le36$.
 It runs as part of the standard-library basic check.
 
-## Starting from source
+## Optional search from source
 
-The development environment has Python 3.12.8 with python-flint 0.9.0,
+The search uses Python 3.12 with python-flint 0.9.0,
 NumPy 2.5.5, SciPy 1.18.1 and Clarabel 0.11.1. The small literal
 boundary audit also uses a C++17 compiler. A fresh local environment
 can be prepared with
@@ -193,65 +169,18 @@ any of the proposed factors differently is permitted because an
 arbitrary Gram product is positive semidefinite.
 
 This second calculation shares the moment formulas and Taylor
-enclosure code with the first. Its independence from the optimizer
+enclosure code with the search. Its independence from the optimizer
 does not check the derivation of those formulas. For checks against
 literal sets see [the rational comparison](audit_exact.py) and
 [the three-row audit](../slice-exchange/audit3.py).
 
-## Lean scope
+## Rebuild the reading materials
 
-With the repository's Lean dependencies in place, run
+The paper needs Tectonic or a LaTeX installation with the packages listed in [main.tex](paper/main.tex). The guide uses Pandoc, Tectonic and `pdfinfo`. The scripts put the PDFs in `build/manuscript/`. PDF timestamps may differ.
 
-```sh
-./notes/chord/replay.sh lean
+```bash
+./notes/chord/paper/build.sh
+python3 -B notes/chord/paper/build_guide.py
 ```
 
-The graph base, combinatorial selector, trimming and endpoint exclusions
-are unconditional. [SelectorAverage](../../src/Erdos1020General/SelectorAverage.lean)
-checks the exact miss probabilities and bounds their weighted sum under
-the smaller two-layer inequality. [ChordStep](../../src/Erdos1020General/ChordStep.lean)
-reduces the matching theorem to two exclusions, for three rows and in
-the induction from four rows. [GraphRigidity](../../src/Erdos1020General/GraphRigidity.lean)
-also proves the equality classification for graphs. Its theorem
-`all_ranks` reduces the classification at larger ranks to the two
-exclusions and the classification of the first upper layer on the
-equality line. [ThreeRigidity](../../src/Erdos1020General/ThreeRigidity.lean)
-reduces the three-row classification to four allowed score patterns.
-The spectral modules from [ChordBand](../../src/Erdos1020General/ChordBand.lean)
-to [ChordJoint](../../src/Erdos1020General/ChordJoint.lean) establish the
-four matrix tests and mixed-layer norm bounds. These reuse the finite
-filtration and projection lemmas of [wispiANt](https://github.com/wispiANt/lean-proofs/tree/028de0c3269198abdcb8d6b70db9da5092fbee82/erdos-matching-three).
-The twelve required upstream files are unchanged and are packaged
-with their [license](../../src/EMC/LICENSE) and
-[source manifest](../../src/EMC/origin.json). Building requires the
-Mathlib tactic bundle, Chebyshev and Kruskal–Katona. The modules
-[ChordUpper](../../src/Erdos1020General/ChordUpper.lean) and
-[ChordExtend](../../src/Erdos1020General/ChordExtend.lean) prove the
-pointwise and conditional inequalities off an accepted row, assuming
-the smaller chord. This includes the sign of the boundary matrices.
-[ChordFirstIdentity](../../src/Erdos1020General/ChordFirstIdentity.lean)
-checks the boundary projection identity.
-[ChordConclusion](../../src/Erdos1020General/ChordConclusion.lean) unifies
-the matching and equality hypotheses.
-[CertConclusion](../../src/Erdos1020General/CertConclusion.lean)
-verifies the general sum-of-squares test with exact column collection,
-coefficient error bounds and the optional replacement of a variable
-by its lower bound. The specific higher-rank moment calculation and
-the three-row certificate remain outside Lean.
-
-## Assemble local review copies
-
-Run the following to generate the compact review copy, or to package
-an existing checked witness directory separately. The second command
-requires all three successful solver-free inventory logs produced by
-`replay.sh` with `SAVE=1`.
-
-```sh
-nice -n 15 python3 -S notes/chord/bundle.py
-nice -n 15 python3 -S notes/chord/bundle.py --witnesses build/replay
-```
-
-The archives in `build/packet` include separate SHA-256 manifests.
-The [review instructions](PACKET.md) go at the top of the source
-archive. The archives contain no optimizer installation or Lean build
-cache.
+To build the optional source-only archive in a clean clone use `python3 -B -S notes/chord/bundle.py --out "$raw"`. It includes the files listed in the [source manifest](../../meta/sources.sha256) and the manifest itself. To archive a freshly generated set of witnesses use `--witnesses build/replay` and a separate output directory. New factors or subdivisions require their own checks and digests.

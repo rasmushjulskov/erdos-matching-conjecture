@@ -11,6 +11,13 @@ certificate in every region of Table~\ref{tab:regions}, using the
 three indicated subdivisions of its last row.
 \end{checkstatement}
 
+This is a computational claim about the original seven-region
+calculation. The executable proof below uses a different, sufficient
+test. It treats the high region by Proposition~\ref{prop:pencil},
+includes the three-row construction of Appendix~\ref{sec:tri}, and
+tests six regions by integer arithmetic. The two inventories are
+compared at the end of this section.
+
 \subsection{The sign test}
 
 Write \(M_j(z)\) for the symmetric matrices, including scalar
@@ -51,12 +58,35 @@ For \(d=2,4,6,8\) put \(w_0=5V_0/4\). Bound \(\E\abs L^d\)
 by the sum of \(w_0^j C_0^{d-2j}\) over all partitions of a
 \(d\)-set into \(j\) blocks without singleton blocks, summed over
 \(j\). Likewise bound \(\E P_2^{d/2}\) by this summand over all
-partitions of a \((d/2)\)-set. The comparison with independent
-draws in Lemma~\ref{lem:first} applies in both cases. In the
-independent expansion, partition factors by equality of the draw
-positions. There are at most \(r^j\) ways to choose the positions,
+partitions of a \((d/2)\)-set. To justify comparison with independent draws,
+take \(s\) independent uniform draws, where \(s=r\) or \(s=r-1\).
+Complete the distinct labels uniformly to an \(s\)-set. By symmetry
+this set is uniform. Conditional on it, each of its \(s\) labels has expected multiplicity
+one among the draws. Thus the sum of any label weights on the set
+is the conditional expectation of their sum on the draws. Apply
+Jensen's inequality to \(z\mapsto z^d\) for the weights \(c_i\), and
+to \(z\mapsto z^{d/2}\) on \(z\ge0\) for \(c_i^2\).
+In the independent expansion, partition factors by equality of the
+draw positions. There are at most \(r^j\) ways to choose the positions,
 and \(r\E_i c_i^2=fv\le w_0\). These arguments work for both
 layers. Use the larger of the two bounds rounded up, denoted \(M_d\).
+
+Here is an equivalent finite check. A uniform \((s-1)\)-set plus
+one independent draw either gives a uniform \(s\)-set, or repeats
+a label. In the latter case one may sample a uniform \(s\)-set
+and choose two different labels from it in order, discarding the
+first and repeating the second. The two orders give opposite
+increments to the original sum, so averaging a convex power over
+them can only increase its value. Applying this comparison
+recursively with the fixed draws added to the argument of the
+power proves the same replacement bound.
+For the independent moments, distinguish the block containing
+the first factor. With \(A_0=B_0=1\) the upper bounds obey
+\[
+ A_d=\sum_{i=2}^{d}\binom{d-1}{i-1}w_0 C_0^{i-2}A_{d-i},\qquad
+ B_d=\sum_{i=1}^{d}\binom{d-1}{i-1}w_0 C_0^{2i-2}B_{d-i}.
+\]
+Thus \(M_{2j}=\lceil\max(A_{2j},B_j)\rceil\).
 
 For any product of local powers of total degree \(d\), use
 \(\abs{P_j}\le P_2^{j/2}\) for \(j\ge2\), then H\"older's inequality
@@ -73,8 +103,7 @@ For the conditional moments, a factor 4 suffices for conditioning
 on zero or one mark. Indeed \(D\ge(1-y)^r\ge8/27,\ E\ge1/3\)
 and \(T_1=E(1-y)/(1-y+xy)\ge8/27\) for \(k\ge5\).
 For the mark power \(h\) include \(C_0^h\).
-For the mark power sums \(M_j\) of Section~\ref{sec:marked} (distinct
-from the moment ceilings \(M_d\) above), \(|M_j|\le C_0^j\) since \(s_0\le1\).
+Also \(|M_j|\le C_0^j\) for the mark sums since \(s_0\le1\).
 The count covariance is at most one by Cauchy--Schwarz. All
 probability variables are bounded by one. Products of unknowns
 use products of their bounds, rounded up. Some of these bounds
@@ -222,14 +251,46 @@ moment formulas and Taylor enclosure routines with the first
 verification. A separate audit compares the formulas with literal
 set averages over the rationals, including fractional lower rows.
 
+\subsection{Checking the moment formulas}
+
+Since both arithmetic methods use the same moment generator, we
+also reconstruct the equations independently. In \code{identities/run.py}
+we use the rational function field in six indeterminates
+\(m,r,b,B,b(k,t),b(m,t)\). The moment labels are formal variables
+over this field. Substitute \(x=1/m,\ y=1/r\) and
+\((B-b)/\rho=(B-b)(N-r)/r\) into the generated coefficient list.
+
+For the other side of the comparison multiply out products of local
+features before taking their expectations. To compute a sample moment,
+first allocate each factor to a draw position, using the falling factorial
+probabilities of Section~\ref{sec:moment}. To sum the resulting powers
+over distinct labels, take the first label freely and subtract one
+term for each possible coincidence with an already distinct label.
+This recursion avoids the partition inversion in the generator.
+For a boundary entry sum a monomial in the second point first,
+replacing its \(j\)-th power by \(P_j(X)\), including \(P_0(X)=r\).
+Apply \eqref{eq:contraction} to the remaining deleted point.
+For conditional rows, use the actual ranks and numbers of ordinary
+points in the sampling formulas of Section~\ref{sec:marked}.
+
+After clearing denominators the corresponding coefficients are
+identical integer polynomials. We compare all lower triangles, the
+linear equalities, scalar inequalities and endpoints in each of
+the seven regions with each of the five parameter rules (four rows,
+grid, two strips and corner). This gives 122,525 moment rows.
+For the 3,640 additional absolute bounds we compute the column
+bounds again by grouping set partitions by block sizes.
+This comparison checks the translation into sparse matrices.
+The justification that the reconstructed forms are necessary
+inequalities uses the preceding sections.
+
 \subsection{Coverage and reproducibility}
 
-Run \code{./notes/chord/replay.sh all} from the root of the supplied
-source tree with assertions enabled. Use \code{SAVE=1} to retain
-the raw factors and run the separate verifier. Detailed dependency
-versions and commands appear in \code{notes/chord/REPLAY.md}.
-Appendix~\ref{sec:integer} gives a second arithmetic method that
-uses only the Python standard library and the raw factors.
+The main replay uses the compact archive and \code{compact.sh}
+with the \code{--direct} option. The instructions in
+\code{VERIFYING.md} specify the toolchain, input digests and commands.
+The search programs and the standard-library arithmetic of
+Appendix~\ref{sec:integer} provide separate checks.
 For the one-parameter domains the coverage check sorts the certified
 integer intervals, checks adjacency with no gaps, and requires a
 final interval unbounded above. For rectangles, use rational
@@ -239,8 +300,22 @@ partitioned in height by the rectangles spanning that slab.
 
 \input{results}
 
-The three-row certificate is a different calculation, given in
-Appendix~\ref{sec:three}. The Lean files \code{GraphChord} and
+\subsection{From a family to the coefficients}
+
+The file \code{THEOREMS.md} lists the precise scope of each formal
+comparison and identifies arguments given only in prose.
+In particular, the real-parameter shadow bound of
+Lemma~\ref{lem:shadow} is a paper argument. Lean proves the integer
+chord directly. For Lemmas~\ref{lem:spectra} and~\ref{lem:weights}
+the formal proof uses finite norm and weight estimates. It does not
+require the whole multiplier formula or the asymptotic statements.
+In Lemma~\ref{lem:clique} only the rational bounds are needed.
+In Lemma~\ref{lem:selectop} the formal proof uses nonnegativity
+of the deletion term where the paper proves that it vanishes.
+
+The induction used by the verifier at three rows is
+Appendix~\ref{sec:tri}. The six-coordinate proof in
+Appendix~\ref{sec:three} is separate. The Lean files \code{GraphChord} and
 \code{Selector} check the graph inequality and the combinatorial
 reassignment. The files \code{LastShift}, \code{SelectorBound},
 \code{SelectorCount} and \code{SelectorAverage} check the preservation
@@ -278,7 +353,7 @@ establish \eqref{eq:variance}, \eqref{eq:lowerM}, \eqref{eq:clique}
 and \eqref{eq:ve} including \(k=4\). They use the smaller two-layer
 inequality at \((k-1,r)\).
 Finally \code{ChordConclusion} combines the local reductions.
-Its remaining hypothesis \code{AnalyticInput} excludes a pair on
+Its hypothesis \code{AnalyticInput} excludes a pair on
 \eqref{eq:score} which has both a missing upper row and a selected
 exterior upper row. It permits exactly the assumptions
 \eqref{eq:inputs} at \(k\ge4\), and no smaller estimates at \(k=3\).
@@ -296,5 +371,298 @@ used in this split to scalar estimates, the lower bound on
 \(v\) and the exterior mass gap. The files \code{WeightProduct}
 through \code{CliqueGap} prove the required scalar estimates,
 including \(h>33/125\) and \(e<151/250\), using finite sums.
-The other moment bounds, the remaining analytic
-derivations and the individual sign computations are outside Lean.
+The modules \code{FirstCoarse} through \code{TailClose} prove
+the estimates in Lemmas~\ref{lem:first} and~\ref{lem:tail} for a
+trimmed obstruction with an exterior upper row, using
+\(\LS(k-1,r)\). These include the bounds on
+individual labels in \eqref{eq:caps}.
+The files \code{ExteriorFourth} through \code{ExteriorSqueeze}
+check both comparisons in Section~\ref{sec:exterior} given the
+stated bounds on \(W,Z\) and their links. The files \code{TraceLaw}
+through \code{TraceLoss} verify the sampling order and the lift of
+a loss from a fixed layer. The files \code{TraceFrame} through
+\code{TraceModel} derive \eqref{eq:localstar} and \eqref{eq:loss}
+and apply the two comparisons for \(k\ge16\), assuming the point
+link bound and the smaller chord at \((k-1,r)\).
+The files \code{TraceSingleton} through \code{TraceClose} establish
+the point link bound from \eqref{eq:Rsel} and the smaller chord at
+\((k,r-1)\). This proves Lemma~\ref{lem:gap} in Lean for \(k\ge16\).
+The files \code{LayerFirst} through \code{LayerBound} verify the
+centred operator estimate in Lemma~\ref{lem:selectop}, including
+the four-row variation. The files \code{LayerCov} through
+\code{TraceSwing} prove a squared version of \eqref{eq:select}
+using the positive support of the lower layer for the refusal
+function. The test on the exterior layer retains its fractional weights.
+The files \code{MarkSecant} through \code{MarkMono} establish
+\eqref{eq:monotone}, \eqref{eq:selPSD} and both versions of
+\eqref{eq:linksharp}, including the substitutions for omission of
+one exterior point. They allow fractional weights on the lower layer.
+The modules \code{MarkBudget} through \code{MarkGrams} check
+\eqref{eq:budget}--\eqref{eq:markbudget}, \eqref{eq:exbudget}
+and \eqref{eq:sharp}. The matrices use arbitrary lists of test
+functions. The files \code{MarkTriple} through \code{MarkOrdered}
+prove the link covariance bounds by averaging over three labels.
+The files \code{MarkRange} through \code{MarkSquare} verify the
+interval endpoints, the power moment tests, and \eqref{eq:cubic}.
+The files \code{AnchorCount} through \code{AnchorBand} prove the
+projection and disjoint formulas for the two count indicators and
+the spectral inequalities with the increased variance.
+The files \code{BinDelete} through \code{BinLower} verify
+the insertion and deletion formulas, count conditioning and
+the state matrices, both with and without the extra weights.
+In particular \eqref{eq:lowres} uses only lower-row features.
+The files \code{BitLaw} through \code{BitJoint} treat the shared
+threshold and \eqref{eq:joint}, including both sublists used
+in the spectral tests. The files \code{BaseForms} and
+\code{BaseFields} check reconstruction of the two-feature forms.
+The files \code{SampleDistinct} through \code{SampleFields} verify
+the second population recursion and the removal of the constant
+from the disjoint covariance.
+The files \code{DrawSwap} through \code{DrawTable} prove the
+replacement comparison, both moment recurrences and the bounds
+on products through total degree eight. The files \code{DrawRational}
+and \code{DrawValues} verify the nine tables for \(M_d\) in the
+kernel. The files \code{SizeCost} through \code{SizeRoots} prove the
+bounds on the two fields, the probability of the conditioning events
+and each kind of moment. They use the three explicit scalar tests
+above when a sharper table is requested. The files \code{MomentKeys}
+through \code{MomentOrder} verify the bounds in the stored column
+order, including the two special positions for \(1,v\).
+The four orders give eleven lists of integer bounds in all.
+The module \code{MomentSetup} constructs such an assignment from
+a putative counterexample in any region, using the smaller chords.
+The files \code{TraceMoments} through \code{TraceComplete} prove both
+exterior bounds for \(4\le k\le15\) by \eqref{eq:signs}, checking
+the 84 rational cases in the kernel. Thus all six hypotheses of the
+region split follow in Lean from \eqref{eq:inputs}.
+Appendix~\ref{sec:tri} supplies the corresponding estimates at
+\(k=3\). The file \code{TriReduction} combines both ranges, leaving
+the exclusion of each region on the covered pieces as hypotheses.
+The files \code{CertOrder} and \code{CertScores} verify the reading
+of the six equalities and consecutive lower triangles in
+\eqref{eq:sos}. The module \code{MomentSign} deduces the matching
+and equality theorems from two inputs on those pieces. For the
+coefficient array in question, the true moment vector must satisfy
+the indicated six equations and matrix inequalities, and the factors
+and error bounds must pass the arithmetic tests, including any
+sharper scalar bounds. The files \code{RuleSplit} through
+\code{RuleBorder} give explicit formulas and kernel proofs for
+the six insertion equations and the boundary tests.
+The files \code{RuleZones} through \code{RuleMargins} prove
+all 2,062 common entries in order, the extra 130 sign tests when
+used, and the 2,100 entries selected by the number of marks.
+The files \code{RuleMarks} through \code{RuleAll} finish the
+remaining marked tests and combine all the blocks in certificate
+order. The files \code{ReduceOrder} through \code{ReduceAll}
+verify substitutions that express the entries using only the
+primitive moments. These include the two branches for restoring
+a deleted point when \(X\) has one mark. The resulting theorem
+requires an algebraic identity in arbitrary real coordinates and
+a sign test for the same array of coefficients on each piece.
+Neither input refers to a set family.
+
+The files \code{ParamProduct} through \code{ParamInputs} verify
+the values of the seven input parameters on all four types of domain.
+In the corner they prove the two series in \eqref{eq:series}
+by first taking finite sums, including the subtraction and division
+by \(x^2\), and then passing to the limit. The resulting bounds
+supply all six error constants at a given lattice point, for either
+truncation order. The proof also covers the exponential series used
+by the integer checker in Appendix~\ref{sec:integer}.
+
+The files \code{WireSource} through \code{WireKeys} reduce all
+35 named scalar quantities to the six real parameters
+\(m,r,b,B,b(k,t),b(m,t)\). The falling factorial corresponding
+to a probability is valid also when the sample is too small.
+For the three populations \(N,N-r,N-m\) the largest numbers of
+specified points used are respectively \(8,4,4\), while the minimum
+population sizes are \(8,5,6\).
+
+The symbolic check in \code{identities/run.py} covers 126,165 row
+positions across 35 variants, including the absolute bounds in their
+respective orders. It checks divisors before cancellation.
+Substitute \(m=2+u\), \(r=3+v\), where \(u,v\ge0\), and write each
+weight as \(z/(1+z)\) using its own \(z>0\). After clearing these
+positive denominators, the numerator of each divisor has coefficients
+of one sign, with a nonzero term independent of \(u,v\).
+The three comparisons for the sharper column bounds are also
+verified in Lean. Across the seven regions they use eleven distinct
+inequalities. The file \code{CapsTable} checks these on 420 finite
+points, 41 whole strips and one square, using the arithmetic of
+Appendix~\ref{sec:pencil}. The file \code{CapsClose} supplies the
+result for each table used in the proof.
+
+\paragraph{From the rows to one coefficient array.}
+The next part of the proof fixes this array inside Lean.
+The code in \code{CodeTerm} represents addition, subtraction,
+multiplication, division, negation, natural powers, scalar arguments
+and moment lookups. Each of the 1,362 lookups in the union of the
+two lists above carries a proof of the corresponding substitution
+for every table of real numbers. These proofs use definitional
+equality. Thus the original order of summation and all repeated
+summands can be retained, even for the expansion with 4,140 terms.
+The theorem \code{program\_eq} in \code{CodeProgram} identifies the
+list of expressions with all the reduced rows, including the
+optional signed bounds and the order of the packed triangles.
+
+Expand the expressions into lists of terms \((w,c)\), where \(w\)
+is a list of primitive coordinates and \(c\) is real. Multiply by
+concatenating lists and multiplying coefficients. At a division
+evaluate the denominator at the zero vector. This is justified
+because every word in that denominator is empty. The proof checks
+this assertion recursively, including inside the substitutions.
+It also proves that every output word is a permutation of a word in
+the relevant column list. To make the support check short, give
+the 1,891 words a common numbering with the 602 basic ones first.
+A set of indices is represented by the ones in the binary expansion
+of an integer. A sum uses a union. At a product one checks the
+permutation for every pair of indices and takes unions over the
+pairs. The four orderings together require 4,986 position checks.
+
+Finally, put each coefficient at the first matching position and
+sum there. The theorem \code{exact\_rows} in \code{CodeArray}
+proves the resulting matrix identity for every assignment of the
+primitive coordinates, including assignments that do not come
+from a family. The hypotheses of \code{Prices.sizes} and
+\code{Prices.equality} now concern signs for this fixed matrix.
+Appendix~\ref{sec:pencil} has a complete kernel proof for the
+high-variance region. The remaining six regions have 6,061
+pieces. We next describe the calculation of the signs on this list
+and the Lean proof of its sufficiency.
+
+\paragraph{Verified sparse arithmetic.}
+A second Lean construction evaluates the rows through a list of
+shared expressions. Substitution recovers the original terms in
+their original order. Each rational coefficient has an integer
+polynomial numerator and a list of denominator factors. Each
+inversion requires membership of the numerator in a table of
+60 strictly positive polynomials. For example, the last entry
+is \(mr(r-1)(m+1)(mr-1)\). Long division can propose a
+cancellation, which must pass an exact multiplication test.
+At \(x=1/m,y=1/r\), multiply each denominator factor by enough
+powers of \(x,y\) to reverse it to a polynomial. Apply the same
+total powers to the numerator. If the numerator requires further
+powers, introduce them, expand \(B=b+xg\) with \(g=(B-b)m\),
+and check exact divisibility by the further powers.
+The theorem \code{active\_ok} in \code{SymbolWeights} proves
+that successful evaluation and regrouping preserve the entire
+weighted sum for arbitrary real weights. The implementation below uses these expressions in the sign test.
+
+\paragraph{Signed integer implementation.}
+The Lean evaluator uses a radix of \(2^{448}\) to multiply
+polynomials by integer multiplication. In two variables, the
+coefficient of \(X^iY^j\) occupies position \(15i+j\). A product
+of two Gram factors of degree four and a coefficient of degree
+six has total degree at most fourteen, so the two exponents
+remain distinct. At every conversion back to a polynomial the
+sum of the absolute coefficient bounds must be strictly below
+half the radix. This bound also permits splitting the expansion
+at any position by rounded division. The scale of the arithmetic
+is \(2^{192}\). Rounding and discarded degrees are both charged.
+A Newton approximation to a reciprocal is certified by a positive
+lower bound on the magnitude of the divisor and a bound on the
+defect of the product. The theorem \code{coefficient\_ok} in
+\code{DyadValues} proves the resulting enclosure of each rational
+coefficient given enclosures of the inputs.
+
+\subsection{The conditional theorem and its numerical premise}
+
+Let \(w\) supply a finite string of bytes for every region and parameter
+piece, with any default value at unused arguments. The Lean kernel
+checks the following implication in \code{DyadStatement}:
+\[
+  \code{Erdos1020.Dyad.verify}\ w=\code{true}
+       \quad\Longrightarrow\quad \code{Erdos1020.Problem}.
+\]
+The name of this theorem is \code{Erdos1020.Dyad.problem}.
+In \code{DyadExclude}, \code{verify\_passed} gives the individual
+group conditions. In \code{DyadTheorem}, \code{Passed.complete}
+deduces \code{AnalyticInput}, and \code{ChordConclusion} carries out
+the induction. The equivalence \code{Dyad.passed\_iff} in \code{DyadJoin}
+also permits a different witness on each tested piece.
+
+Here is the argument. Each integer pair lies in a piece of the
+enumerated list in each of the six regions left after
+Appendix~\ref{sec:pencil}. The normalization of that piece gives a
+point of the unit box. The computed parameters enclose the true
+ones at this point, including the divided difference at the corner.
+Every output of the factor decoder gives real matrices at the same
+point. Their Gram matrices yield the nonnegative expression
+in~\eqref{eq:sos}. The integer test bounds a positive multiple
+of this expression from above by a strictly negative number,
+a contradiction. The reduction from acceptance is checked by the
+kernel. Executing the individual tests requires a separate
+computation.
+
+The comparison in \code{upstream/Statement.lean} copies three
+definitions and the full proposition from revision \code{9097e2f9}
+of Google's Formal Conjectures repository. It uses a reduced umbrella
+import under Lean 4.34.1. The kernel checks all four definitional
+equalities by reflexivity. It does not import the upstream proof
+placeholder into the argument. The proposition covers \(k>0\),
+\(r\ge3\), \(n\ge rk-1\).
+The theorem \code{Dyad.sizes} treats \(k\ge2,\ r\ge1\) and every \(n\),
+and \code{single\_size} treats \(k=1\) without a numerical assumption.
+
+\paragraph{Equality.}
+Under the same Boolean premise, \code{Rigidity.classified} in
+\code{PairAll} is an equivalence for every uniform family when
+\(k\ge2\) and \(r\ge1\). Below \(kr\) the full layer is the unique
+maximizer. At \(k=2,n=2r\) there is one choice from each complementary
+pair. At \(k=2,n>2r\) only stars occur. For \(k\ge3,n\ge kr\)
+the sizes decide which of the clique and star occur, with both
+allowed at equality. The corollaries in \code{PaperStatements}
+give the bound for a single family and classify both layers in
+Theorem~\ref{thm:ls}.
+
+\paragraph{Execution on the complete list.}
+The original archives contain 6,383 pieces for \(k\ge4\) and 488
+for \(k=3\). Proposition~\ref{prop:pencil} accounts for 781 and 29
+high pieces respectively. Thus the original inputs to the Boolean
+test number
+\[
+  (6383-781)+(488-29)=6061 .
+\]
+They form thirty groups, one for each combination of six regions and
+five evaluation rules. The record in \code{chord-roster.txt} lists the
+keys. A grouped run after a fresh build of all 553 imported modules
+reported a strict sign for each key. The smallest certified margin,
+the negated upper bound divided by the common scale, exceeded
+\(1{,}033{,}133\cdot10^{-15}\). It occurred in the medium exterior
+region on the rectangle
+\[
+  \frac5{288}\le x\le\frac7{384},\qquad
+  \frac7{192}\le y\le\frac{11}{288}.
+\]
+The group minima appear in \code{chord-groups.txt}.
+In a separate run, \code{CheckSigns.direct} loaded all 6,061 keys,
+formed \(w\) and called \code{verify} once. The result was true.
+
+\paragraph{Compact witnesses.}
+A second choice of factors reduces the required archive to
+340,634,155 bytes. In 6,026 cases store the lower triangle of a
+constant factor \(F_0\). For each nonconstant coefficient, multiply
+a stored vector by the row matrix evaluated at a supplied centre.
+For a symmetric block \(S\) of this product, use
+\(\tfrac12\operatorname{diag}(d) S F_0\) as the new factor
+coefficient, where \(d\) is stored once for the block. Use the
+product directly on the free rows. The remaining 35 cases use
+the original factors. These operations only suggest factors.
+The sign test starts afresh from their bytes, so it requires no
+error bound on this reconstruction.
+The reconstruction uses floating-point arithmetic to propose bytes.
+A separate direct execution on this compact archive returned
+true on all 6,061 entries. Both direct runs used previously checked
+Lean imports. The input archives differ, but the checker and the
+553 imported source files have identical digests in the two runs.
+The file \code{meta/observed-runs.json} records excerpts and digests.
+It identifies earlier computations. A fresh replay of this distribution
+produces a new transcript with its own driver digest.
+
+\paragraph{Scope of the computation.}
+Both direct results rely on executable Lean code, including compiled
+integer operations, and on the runtime and hardware. Integrity checks
+on the archives and transcripts help reproduce those results. They do
+not supply a proof term for the Boolean premise. The separate effort to
+prove every needed numerical sign in the kernel is incomplete. This
+computer-assisted proof has not been independently reviewed.

@@ -1,0 +1,204 @@
+\section{A uniform exterior gap}\label{sec:exterior}
+
+\begin{lemma}\label{lem:gap}
+Unless the pair is the star, \(w>1/25\) and \(\pi>1/(2k)\).
+For \(r\ge5\) we also have \(w>1/20\).
+\end{lemma}
+
+We need only treat \(m\ge15\) by Section~\ref{sec:selector}.
+The key is a bound on every link, which keeps the linear disjoint
+correlation small. We will also use this link bound at smaller \(m\).
+
+\subsection{Deleting the marks and one exterior point}
+
+For \(i\in\Omega\) let \(u_{ji}\) denote the acceptance density in
+exterior layer \(j\) conditional on containing \(i\). Use
+\(d=D(k,t),\ \phi=F(k,t)\), and let \(t_{j,-i},p_{j,-i}\) denote
+the means in the preceding section conditional on the singleton
+tail omitting \(i\). We claim
+\begin{equation}\label{eq:linkbound}
+ (1-\phi)u_{0i}+\phi u_{1i}\le
+ (1-\phi)\left(\frac{1-d}{d}\,t_{0,-i}+t_{1,-i}\right)\le L_0 w,
+\end{equation}
+where
+\[
+ L_0=(1+x)(1-\phi)
+ \max\left(\frac{(1-d)(1-y)}{d(1-E)},\frac1E\right).
+\]
+Delete all \(m\) marks and \(i\) as roles, and apply \(\LS(k,t)\)
+by \eqref{eq:Rsel}. Accepting \(i\) implies accepting every mark
+by shifting. If \(i\) would fail and \(h'\) marks fail, the
+exclusion probability is
+\begin{equation}\label{eq:linksel}
+ R_j^*(h')=\frac{\binom{kt-1-t+j}{m-h'}}{\binom{kt-1}{m-h'}} .
+\end{equation}
+This is convex on \(0\le h'\le m\) by the same binomial argument.
+The costs at zero are \(d,\phi\), and their weighted average is
+\(b(k,t)\). The savings from rows accepting \(i\) are thus at most
+the increases on the others. For fractional weights apply the
+selector to the positive support. The savings there dominate the
+savings weighted by the success at \(i\). The increases are at most
+those computed with the failure count at any higher threshold, by
+monotonicity of \eqref{eq:linksel}. Average over the threshold.
+Bounding the increases by the chord to \(h'=m\) and dividing by
+\(b(k,t)\) gives the first inequality.
+For the second, omitting \(i\) costs factors at most \(1+x\) and
+\((1+x)(1-y)/(1-y+xy)\) in the two layers. Use \eqref{eq:singleton}.
+
+\subsection{Two functions on a single exterior layer}
+
+For the rest of the section \(m\ge15\). We compare the gains and
+losses relative to the star on the same \(r\)-sets of \(\Omega\).
+Write \(K_0\) for disjoint averaging there. Put
+\[
+ W=(1-E)G_0+E\widehat H_0,\qquad
+ \xi=1+\frac{y(1-F)}{1-y},\qquad \omega=1-y(1+x).
+\]
+Here \(\widehat H_0\) averages over a deletion. Thus \(0\le W\le G_0\)
+and \(\E W=w\). We can suppose \(w>0\). Throughout this argument
+\(1/3\le E\le F\le F(15,3)<.46\) by Lemma~\ref{lem:weights}.
+
+Off a selected exterior upper row, the probabilities of avoiding
+all \(m\) marks in the smaller problem are
+\(D'=(1-y-x)F,\ E'=(1-x)F\). Indeed, avoiding the first \(m-1\)
+marks leaves \(m(r-1)\) points, one of which is the final mark.
+Put
+\[
+ S=AD'+BE'=B(1-x\xi),\quad
+ c=\frac{AD'}{B(1-E)}=\frac{(1-F)(1-x/(1-y))}{1-E},
+ \qquad j=\frac{1-E'}{1-E}.
+\]
+Then \(0\le c\le1,\ E'\ge cE,\ j\le1+x\) and
+\begin{equation}\label{eq:exteriordiff}
+ j-c=\frac{x\xi}{1-E}.
+\end{equation}
+
+There is a function \(Z\) on exterior upper rows with
+\begin{equation}\label{eq:localstar}
+ 0\le Z\le2.1,\qquad \E Z\le jw,\qquad
+ x\xi+cK_0W\le K_0Z\quad\text{on }G_0=1 .
+\end{equation}
+To construct it, index by \(l\) the choices of a layer and a
+positive number of marks. Let \(\pi_l\) be the probability of this
+choice off an exterior upper row, including the smaller layer
+weights \(A,B\). For each choice let \(V_l\) be the failure
+function averaged over the marks, on exterior sets of size \(j_l\).
+Lift it to the exterior \(r\)-sets by averaging over their
+\(j_l\)-subsets. Define \(Z\) as the sum of these lifts with
+weights \(\pi_l/B\). Their sum of weights is
+\((1-S)/B=1/B-1+x\xi\le2.1\).
+
+Sampling a disjoint exterior \(r\)-set and then a uniform subset
+of it gives the uniform disjoint subset of the required size.
+Hence \(BK_0Z\) is exactly the score lost on marked rows off the
+initial exterior row. By \(\LS(m,r)\), on \(G_0=1\) this loss
+covers \(B-S=Bx\xi\) plus the gain
+\(K_0(AD'G_0+BE'\widehat H_0)\ge BcK_0W\).
+
+To check the mean of \(Z\), in each layer the ratio of new to old
+sampling probabilities increases with the number of marks, since
+\(\binom{P-r}{j_l}/\binom P{j_l}\) decreases with exterior rank.
+Failure densities decrease with the number of marks by shifting.
+Indeed one can replace a random exterior point by a uniform unused
+mark. Opposite ordering, conditioned on a positive number of marks,
+and the total weighted loss \(bw\) therefore give
+\begin{equation}\label{eq:loss}
+ B\E Z\le bw\max\left(\frac{A(1-D')}{a(1-D)},
+                  \frac{B(1-E')}{b(1-E)}\right)=Bjw.
+\end{equation}
+For the equality, \(bA/(aB)=E(1-F)/(F(1-E))\).
+The difference \(F(1-E')(1-D)-E(1-F)(1-D')\) equals
+\((F-E)(1-E')+xyEF^2\ge0\).
+
+\subsection{A bound on the linear response}
+
+Write \(L\) for the centred linear projection of \(W\) in this
+section and \(v_0=\E L^2=\E WL\). For an exterior point \(i\),
+deletion gives
+\[
+ \E[W\mid i\in X]=(1-E)u_{0i}+E\omega u_{1i}+E(1-\omega)u_1 .
+\]
+Since \(\phi\ge E\), applying \eqref{eq:linkbound} shows that
+this is at most
+\[
+ (1+x)w\left(\max\{(1-d)(1-y)/d,(1-E)/E\}+yE\right)
+ \le (7/3)w.
+\]
+Indeed \(1/d\le3+1/(t-1)\) by the binomial bound in the proof
+of Lemma~\ref{lem:weights}, giving \((1-d)(1-y)/d\le2\).
+Consequently the point coefficients of \(L\) have absolute value
+at most \(3w/2\), since \(p'=r/(P-r)=x/\omega\le3/29\).
+
+The fourth moment expansion in Lemma~\ref{lem:tail} now gives
+\begin{equation}\label{eq:exteriorfour}
+ \Var(L^2)\le2v_0^2+\tfrac94 w^2v_0 .
+\end{equation}
+Here take \(p_i=(r)_i/(P)_i\), \(s'=p_1-p_2\). We have
+\(p_1-7p_2+12p_3-6p_4\le s'\) since \(2p_3\le p_2\), and
+\[
+ \frac{p_2-2p_3+p_4}{(s')^2}=
+ \left(1-\frac1r\right)\left(1-\frac1{P-r}\right)
+ \frac{P(P-1)}{(P-2)(P-3)}\le1
+\]
+since \(P\ge5r\). Thus the coefficient of \(v_0^2\) in the fourth
+moment bound is three before subtracting its squared mean.
+
+Put \(\alpha=v_0/w,\ \zeta=\E[Z(-L)_+]/w\). The first-degree
+response \(\ip{L}{cW-Z}/w\) is at most \(\alpha+\zeta\).
+The negative and positive tails use disjoint parts of the fourth
+moment. Specifically, set
+\[
+ a_2=5/2,\qquad U_2=a_2 W\ind_{L>0}+Z\ind_{L\le0}.
+\]
+Then \(\E U_2\le(a_2+1.07)w\) and
+\(\E U_2^2\le(a_2^2+2.1\cdot1.07)w\).
+Cauchy--Schwarz on the two tails, then on the covariance of
+\(U_2,L^2\), gives
+\begin{align*}
+ a_2\alpha^2+\zeta^2/1.07
+ &\le \E[U_2L^2]/w\\
+ &\le (a_2+1.07)w\alpha+
+       \sqrt{(a_2^2+2.1\cdot1.07)w(2\alpha^2+\tfrac94 w\alpha)}.
+\end{align*}
+For the first line use \(\E WL_+\ge v_0\) and \(\E Z\le1.07w\).
+If \(w\le q\), choose \(T_2\ge\sqrt{2q(a_2^2+2.1\cdot1.07)}\)
+and \(D_2\ge(a_2+1.07)q+T_2\). The last expression is at most
+\(D_2\alpha+9T_2 q/16\). Completing the square gives
+\begin{equation}\label{eq:exteriorupper}
+ \alpha+\zeta\le \frac{D_2}{2a_2}+
+ \sqrt{(1/a_2+1.07)\left(\frac{D_2^2}{4a_2}
+                           +\frac{9T_2q}{16}\right)} .
+\end{equation}
+
+\begin{proof}[Proof of Lemma~\ref{lem:gap}]
+Average \eqref{eq:localstar} against \(W/w\). On higher degrees the
+norm of \(K_0\) is at most \(p'/14\), since
+\((r-1)/(P-r-1)=1/(m-2/t)\le1/14\). The negative eigenvalues
+in these degrees have magnitude at most \(p'/14^2\).
+Use \(\Var W\le w,\ \Var Z\le 2.1\cdot1.07w<(3/2)^2w\).
+Separating the linear degree and using \eqref{eq:exteriordiff}
+yields
+\[
+ x\xi(1-w/(1-E))\le x\xi+cw-\E Z
+ \le p'\left(\alpha+\zeta+\frac{3}{28}+\frac1{196}\right).
+\]
+Since \(\omega\xi=(1-x/t)(1-yF)\), for \(r\ge r_0,\ w\le q\)
+this implies
+\begin{equation}\label{eq:exteriorlower}
+ \alpha+\zeta\ge
+ \left(1-\frac1{15(r_0-1)}\right)\left(1-\frac{.46}{r_0}\right)
+ (1-q/.54)-11/98 .
+\end{equation}
+The two comparisons are as follows. The last two columns give
+strict bounds from \eqref{eq:exteriorupper} and \eqref{eq:exteriorlower}.
+\[
+\begin{array}{cccccc}
+ r_0&q&T_2&D_2&\text{upper}&\text{lower}\\ \hline
+ 3&1/25&.825&.968&.61&.63\\
+ 5&1/20&.922&1.101&.69&.697
+\end{array}
+\]
+They can be checked by squaring, as in \code{selector/exterior.py}.
+This contradicts \(0<w\le q\) in each range. The claim on \(\pi\)
+follows as in Section~\ref{sec:selector}.
+\end{proof}

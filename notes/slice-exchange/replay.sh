@@ -11,10 +11,12 @@ if not __debug__:
     raise RuntimeError("Run without -O or PYTHONOPTIMIZE")
 from cert3 import low
 from fixed3 import fixed
+from six3 import check as six
 from boxes3 import boxes
 from audit3 import run
 from placements3 import main as placements
 w=low()
+assert six()==w
 for d in range(3,12):
     checks=fixed(d,w)
     assert len(checks)==6

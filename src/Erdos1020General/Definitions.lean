@@ -45,7 +45,7 @@ def EMCStatement (r k : ℕ) : Prop :=
   ∀ n : ℕ, r * k - 1 ≤ n → f n r k = emcBound n r k
 
 /--
-Clean, `sorry`-free interface for the companion `k = 4` results.
+Clean, `sorry`-free interface for our proved `k = 4` results (see `MAP.md`).
 Develop `k ≥ 5` and general-`k` reductions parameterized by `K4Base` without
 recompiling the 3,763-module `k = 4` proof; instantiate from the finalized
 `FourMatching` package when assembling an unconditional theorem.

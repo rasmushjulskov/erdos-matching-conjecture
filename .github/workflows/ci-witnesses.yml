@@ -1,4 +1,4 @@
-name: Verify all 6,383 external witnesses (8-shard parallel matrix)
+name: Recheck the original 6,383 external witnesses (8 shards)
 
 # Downloads the 3 split witness archives (witnesses-four.tar.gz, witnesses-bulk.tar.gz,
 # witnesses-star.tar.gz) from GitHub Releases or a mirrored HTTPS URL, verifies archive
@@ -56,7 +56,6 @@ jobs:
         env:
           INPUT_MODE: ${{ inputs.mode }}
           INPUT_TAG: ${{ inputs.release_tag }}
-          EVENT_TAG: ${{ github.event.release.tag_name }}
           INPUT_BASE_URL: ${{ inputs.base_url }}
         run: |
           python3 -B - <<'PY'
@@ -66,7 +65,9 @@ jobs:
           if mode not in {"both", "stdlib", "flint"}:
               raise SystemExit(f"Invalid mode: {mode!r}")
 
-          raw_tag = os.environ.get("INPUT_TAG") or os.environ.get("EVENT_TAG") or ""
+          # Later distributions may use a compact ZIP. Keep this check tied to
+          # the three original tarballs and the tag in meta/witness-assets.json.
+          raw_tag = os.environ.get("INPUT_TAG") or ""
           raw_url = os.environ.get("INPUT_BASE_URL") or ""
 
           for label, val in (("release_tag", raw_tag), ("base_url", raw_url)):

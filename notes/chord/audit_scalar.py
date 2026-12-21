@@ -58,9 +58,11 @@ def load(path):
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Assertions required')
+    load('selector/combined.py').check()
     load('selector/gap.py').run()
     load('selector/clique.py').run()
     load('selector/entropy.py').main()
+    load('selector/exterior.py').checks()
     load('boundary/small.py').replay()
     load('boundary/tail.py').check()
     load('chord/four_scalar.py').scalar_checks()

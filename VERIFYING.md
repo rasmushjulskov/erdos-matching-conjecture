@@ -1,144 +1,159 @@
-# Independent Verification & Red-Team Guide
+# Reproducing the computer-assisted proof
 
-This guide is for an external mathematician or formal-methods auditor trying to **debunk, audit, or independently reproduce** this proof candidate for the Erdős Matching Conjecture (Erdős Problem #1020).
+Start with the [review guide](REVIEW.md). The target is a **kernel-checked implication** and **a separate execution** establishing its premise on concrete inputs. There is no complete kernel-only proof of the numerical result in this distribution. The computer-assisted proof has not been independently reviewed.
 
-Every layer below shrinks the trusted computing base, starting with fast offline checks and progressing to full from-source Lean replay, multi-kernel verification, and complete 6,383-witness replay.
+## Fresh clone to the result
 
----
+Use Bash on a 64-bit Linux or macOS system with Git, curl, a C toolchain, Python 3.10 or later, and internet access for the pinned Lean and Mathlib dependencies. Python 3.12 is a convenient choice. The direct run uses the Python standard library. It does not need a numerical optimizer or a Python package installation. Keep assertions enabled.
 
-## 1. Fast Integrity & Anti-Cheat Audit (~2 minutes, no Lean required)
+**Resources.** Allow 4–8 hours on a recent machine with one worker after dependency installation. This is a planning estimate. An earlier original-input direct run with checked imports took 10,247 seconds. An original-input grouped run with a fresh project build took 13,614 seconds. Neither time measures a fresh compact run on this checkout. The default budget is 12,000 MB per Lean process. Allow at least 16 GiB RAM, preferably 24 GiB, and 25–35 GB of free disk including downloads, the checkout, temporary files and caches. Keep several GB available on the temporary volume. The compact ZIP expands to about 385 MB before factor reconstruction. The numerical runner loads roughly 2 GB of reconstructed data.
 
-Requires Python 3.12+ and a C++17 compiler (`c++`):
+**Files.** Obtain the Git checkout and `finite-matching-compact.zip` together from the review materials. Keep the ZIP outside the clone. The [archive manifest](meta/verification-assets.json) pins it to 340,634,155 bytes and SHA-256
 
-```sh
-# 1. Strict lexical Lean scanner + 90+ bypass PoC regression tests
-#    (0 sorry, 0 axiom, 0 native_decide, 0 include_str, 0 opaque, 0 custom macros/elabs)
-python3 -B tests/test_lean_scan.py
-python3 -B scripts/lean_scan.py
+```text
+57271e1469cb249217e788bb526aa62dcb19bca3a518f24a9297bd32a97d7682
+```
 
-# 2. Privacy, secret, oversized-binary & SHA-256 source manifest verification
+The following example uses the portable Git bundle. Start in the directory containing the bundle and ZIP. A clone of the same revision from a Git remote also works. A source-only ZIP lacks the Git identity required for the strict transcript comparison.
+
+```bash
+set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 LEAN_JOBS=1 LEAN_MEM_MB=12000
+export PATH="$HOME/.elan/bin:$PATH"
+assets="$PWD"
+archive="$assets/finite-matching-compact.zip"
+git clone --no-tags --branch review/verification-update \
+  "$assets/erdos-matching-conjecture.bundle" matching-review
+cd matching-review
+git rev-parse HEAD
+python3 -B -S scripts/check_release.py "$archive"
+deps=$(mktemp -d)
+mathlib="$deps/mathlib4"
+bash ci/install-lean.sh "$mathlib"
+./scripts/review.sh "$archive" "$mathlib"
+```
+
+The installer uses a dedicated Mathlib checkout and installs elan if absent. It checks the Lean version and commit, Mathlib commit and the required module files. It downloads prebuilt Mathlib dependencies from the official cache. It never needs a prebuilt project object. The installation can be retained for later checks. Use a new directory for the first install.
+
+The [review script](scripts/review.sh) checks the source inventory, Lean scan, domain keys, archive, theorem links and dependency pins. It prints a temporary directory for `revision.txt`, `build.log` and `direct.txt`. Save these before the system cleans temporary storage. The direct command keeps its output until completion. Progress during the build goes into `build.log`. To stop after the input checks, run `./scripts/review.sh --preflight "$archive" "$mathlib"` instead. A preflight performs no sign computation.
+
+**Success requires exit status zero.** Expect the build log to end with a report of 553 modules built and replayed, zero reused. The direct transcript consists of a `SOURCE` record, a `KERNEL` record, these two lines and a final `RECHECK` digest.
+
+```text
+BEGIN verify 6061 keys
+PASS verify w = true
+```
+
+The final comparison checks the header against the clean Git revision, live driver digest, archive, fresh mode, Lean commit, 553-file manifest and individual pins for 16 selected modules. It checks the exact two-line result and transcript checksum. A checksum detects accidental changes. It cannot authenticate a report against fabrication or establish mathematical truth. Run the program yourself. If a command fails or a report is incomplete, keep both logs and do not infer a numerical result.
+
+## What the direct command does
+
+The operative part of the script is equivalent to the following, from the clean clone and with the variables above. **This reruns the full computation.**
+
+```bash
+export CHORD_FRESH=1
+ulimit -S -s 65520 2>/dev/null || true
+out=$(mktemp -d)
+python3 -B -S ci/with-lean.py "$mathlib" \
+  ./notes/chord/compact.sh "$archive" --direct \
+  >"$out/direct.txt" 2>"$out/build.log"
+python3 -B -S scripts/check_release.py "$archive" --log "$out/direct.txt"
+```
+
+1. [`compact.py`](notes/chord/exact/compact.py) reconstructs candidate free weights and factors. It can use floating point because the integer verifier checks the resulting bytes anew. The same mathematical implication holds for **any** input bytes.
+2. [`native.sh`](notes/chord/readback/native.sh) invokes the isolated incremental builder with `--fresh`. This skips project cache reads and writes. The builder checks dependencies, elaborates the 553 project modules ending in `Erdos1020General.DyadStatement` and replays declarations in the kernel. The Mathlib and toolchain dependencies remain trusted. [`compiled.sh`](notes/chord/readback/compiled.sh) builds the arithmetic library from the same source snapshot.
+3. [`CheckSigns.direct`](notes/chord/readback/CheckSigns.lean#L74) reads one value for each distinct key in the Lean lists. It rejects duplicates and requires 6,061 keys. It supplies empty bytes elsewhere to obtain a total function $w$ and calls [`Dyad.verify`](src/Erdos1020General/DyadRoster.lean#L86) once. The result depends on the compiler, Lean runtime and arithmetic primitives, operating system and hardware.
+4. In the proof, [`Dyad.verify_passed`](src/Erdos1020General/DyadExclude.lean#L24) and [`Dyad.Passed.complete`](src/Erdos1020General/DyadTheorem.lean#L11) give [`Slice.AnalyticInput`](src/Erdos1020General/ChordConclusion.lean#L15). [`Dyad.problem`](src/Erdos1020General/DyadStatement.lean#L56) derives the [public proposition](src/Erdos1020General/DyadStatement.lean#L36). [`Rigidity.classified`](src/Erdos1020General/PairAll.lean#L105) handles maximizers. The bound and both equality statements in the [paper corollaries](src/Erdos1020General/PaperStatements.lean) have the same numerical premise. Their supporting modules are part of the larger audit below.
+
+### Which numbers count?
+
+The original checks have [6,383 entries](notes/chord/exact/cover.txt) for $k\ge4$ and [488](notes/chord/exact/triples.txt) for $k=3$. The theorem [`Slice.Traces.Pencil.below_high`](src/Erdos1020General/PencilComplete.lean#L32) eliminates the high region, accounting for 781 and 29 entries respectively. The remaining 6,061 keys form 30 groups. The [saved list](notes/spectra/chord-roster.txt) is checked against the original domain headers. The direct run enumerates the proved Lean lists. No further analytic shortcut changes this count.
+
+[Earlier run records](meta/observed-runs.json) contain excerpts, input and source digests, and SHA-256 values for the original transcripts. Both direct runs reused checked imports. The [group minima](notes/spectra/chord-groups.txt) are from a different, fresh run on the original factors. These records describe earlier builds of the same 553 project sources and `CheckSigns.lean`. This distribution uses portable toolchain paths and a separate default cache location. It retains the original public $k\ge5$ guards on sharper variance estimates in the optional Python readers, and ships fewer support files. These guards are outside the compact expansion and Lean sign test. The distribution's own driver digest and Git revision must be recorded in a new run. Neither excerpts nor group minima can pass the strict direct comparison.
+
+### Optional checks on the compact input
+
+The [expansion index](meta/compact-payload.sha256) gives the observed SHA-256 of every file, including its initial scale byte, on one macOS arm64 system. The following diagnostic needs about 2 GB of extra disk space.
+
+```bash
+raw=$(mktemp -d)
+python3 -B -S notes/chord/exact/compact.py expand "$archive" "$raw/data"
+python3 -B -S scripts/check_release.py --payload "$raw/data"
+```
+
+The reference expansion has 6,061 files and 1,851,186,365 bytes. Differences in floating-point reconstruction can change this comparison. The executable checks the actual bytes it receives. Matching hashes alone give no sign result.
+
+For a small cross-check run `python3 -B -S notes/chord/exact/compact.py verify "$archive" --sample`. It evaluates 43 keys across all 30 groups using Python integers. The [Lean](src/Erdos1020General/DyadOps.lean) and [Python](notes/chord/exact/dyadic.py) readers compute their own enclosures. For example, Lean uses Newton iteration to choose a polynomial reciprocal and Python uses a coefficient recurrence. Both check residuals. Compare the keys and strict signs. The reported rational margins can differ even on identical input bytes. A sample omits 6,018 keys and never establishes the direct premise.
+
+### Optional alternative with original factors
+
+Use both original ZIPs listed in [the manifest](meta/verification-assets.json). This avoids compact reconstruction. With the same environment as above, the following commands perform a separate full run.
+
+```bash
+main="$assets/finite-matching-witnesses.zip"
+three="$assets/finite-matching-three.zip"
+python3 -B -S scripts/check_release.py --original "$main" "$three"
+export CHORD_FRESH=1
+ulimit -S -s 65520 2>/dev/null || true
+out=$(mktemp -d)
+python3 -B -S ci/with-lean.py "$mathlib" \
+  ./notes/chord/signs.sh "$main" "$three" --direct \
+  >"$out/direct.txt" 2>"$out/build.log"
+python3 -B -S scripts/check_release.py --original "$main" "$three" --log "$out/direct.txt"
+```
+
+For diagnostics, omitting `--direct` runs separate groups and prints the smallest margin in each. Validate the resulting transcript with `python3 -B -S notes/chord/readback/logcheck.py "$out/direct.txt"` if the output was saved under that name. `--sample` only tests a subset and `--list` only enumerates keys. None of these modes produces a direct result.
+
+## Audit the entire mathematical source
+
+The separate [core audit](ci/verify-lean-core.py) covers **637 modules**, including the reader-facing corollaries, the equivalence for per-piece witnesses, the small example and full equality classification. It takes additional hours. It can run without any witness ZIP.
+
+```bash
+out=$(mktemp -d)
+ulimit -S -s 65520 2>/dev/null || true
+python3 -u -B ci/verify-lean-core.py --mathlib-root "$mathlib" \
+    --memory-mb 12000 --receipt "$out/core.json"
+```
+
+This builds outside the checkout, checks compiler diagnostics, replays each module, runs `leanchecker --fresh` on the three roots, prints dependencies for 84 named declarations and audits every project declaration with `Lean.collectAxioms`. Inspect the roots, module counts, hashes, axiom sets and timings in the receipt. The [saved axiom report](notes/spectra/chord-axioms.txt) used previously checked imports and includes 23,506 declarations. Its allowed set is `propext`, `Classical.choice` and `Quot.sound`. A premise in the type of a theorem will not appear as an extra axiom. Always inspect the statement as well.
+
+The [lexical scanner](scripts/lean_scan.py) covers `src/` and `verification/`. It pins five exact files and token positions separately from the module manifest. Two use `impossible` as a theorem name. [`code_refl`](src/Erdos1020General/CodeReflexive.lean) and [`scan_rows`](src/Erdos1020General/CodeScanProof.lean) construct proof terms. [`affine_cost`](src/Erdos1020General/SectionAffine.lean) expands to tactics. Review these implementations directly. Changed hashes or token matches fail the scan. The I/O runners and statement comparison in `notes/` are separate programs outside this proof-source scan.
+
+## Compare the conjecture statement
+
+The [pinned Formal Conjectures file](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1020.lean) quantifies over $r\ge3$, $k>0$, $n\ge rk-1$. The [comparison driver](notes/chord/upstream/compare.py) checks six upstream file digests and one Mathlib source digest. It replaces the umbrella import `FormalConjecturesUtil` with `Hypergraph.Finite` and `Attributes.Basic` under Lean 4.34.1. This comparison is specific to those inputs. It does not build the entire upstream repository.
+
+```bash
+up=$(mktemp -d)
+git init -q "$up"
+git -C "$up" fetch --depth 1 https://github.com/google-deepmind/formal-conjectures.git \
+  9097e2f90e66d2f6244209cb1c07f7120d17ec53
+git -C "$up" checkout --detach FETCH_HEAD
+python3 -B -S ci/with-lean.py "$mathlib" \
+  ./notes/chord/upstream.sh "$up" --mathlib "$mathlib"
+```
+
+This command uses a separately cacheable project build. An upstream `sorry` warning is expected when reading the conjecture. [`Statement.lean`](notes/chord/upstream/Statement.lean) copies only the theorem's **type** and three definition bodies into a separate namespace, checks the shared constants and proves four equalities by reflexivity. It then derives `FC9097.confirm` with the Boolean premise. Compare with the [expected transcript](notes/spectra/chord-upstream.txt), including the check of 44 shared constants and `replaying Statement`. No proof of the upstream conjecture is imported.
+
+The [separate harness](verification/README.md) uses Lean 4.37.1 and another pin. Its tests cover $k=1$ and $n=rk-1$. `./verification/verify status` exits with status 2 while the unconditional full target is absent.
+
+## Further checks
+
+Run the privacy and manifest scanner before creating build directories or virtual environments inside the checkout. The following commands need no witness data.
+
+```bash
 python3 -B tests/test_leak_scan.py
-python3 -B scripts/leak_scan.py
-sha256sum -c --quiet meta/sources.sha256    # on older macOS: shasum -a 256 -c meta/sources.sha256
-
-# 3. Verify 8-shard partition covers 100% of notes/chord/exact/cover.txt (6,383 pieces)
-python3 -B scripts/witness_shards.py plan
-
-# 4. Zero-dependency stdlib exact checks:
-#    - paper table audit (notes/chord/paper/audit_paper.py)
-#    - scalar inequality checks (notes/chord/audit_scalar.py)
-#    - 6,383-domain cover reconstruction & exact equality against Cert*.lean literals
-#    - 25,585 rational one-slot Gram checks (3 <= d <= r <= 36)
-#    - complete 3-row exact certificate (1,170 intervals + 3,256 dyadic rectangles)
-#    - selector entropy bounds across all 305 rectangles
+python3 -B tests/test_lean_scan.py
+python3 -B -S tests/test_check_release.py
+python3 -B -S tests/test_theorems.py
+python3 -B -S tests/test_reader_guards.py
+python3 -B -S scripts/leak_scan.py
+python3 -B -S scripts/lean_scan.py
+python3 -B -S scripts/check_release.py
+python3 -B -S notes/chord/readback/logcheck.py notes/spectra/chord-roster.txt --list
+python3 -B -S notes/chord/readback/logcheck.py notes/spectra/chord-groups.txt
+python3 -B -S notes/selector/clique.py
 ./notes/chord/exact/run.sh basic
-python3 -S notes/selector/entropy.py
-
-# 5. Build and self-test C++17 oracle (15 unittest checks) + spot-check direct set-family identities
-./tools/build.sh && ./tools/emc test
-python3 -S notes/chord/direct/run.py 4 3 0 medium
 ```
 
----
-
-## 2. Inspecting the Exact Hypotheses Assumed by Lean (Lean 4.34.1 Proof Core)
-
-Start at [src/Erdos1020General/ChordConclusion.lean](src/Erdos1020General/ChordConclusion.lean), [src/Erdos1020General/CertRegions.lean](src/Erdos1020General/CertRegions.lean), and [src/Erdos1020General/CliqueGap.lean](src/Erdos1020General/CliqueGap.lean):
-
-- `ChordConclusion.AnalyticInput` states the single local obstruction hypothesis on $kr - 1$ labels from which Lean proves `AnalyticInput.matching`, `AnalyticInput.sizes`, and `AnalyticInput.equality`.
-- `CertRegions.by_pieces` splits `AnalyticInput` into four explicit inputs:
-  1. `ThreeExclusion` ($k = 3$ base inequality),
-  2. `ThreePatterns.AtThree` ($k = 3$ rigidity),
-  3. `BoundsInput` (the 6 `Window` bounds for $k \ge 4, r \ge 3$, which `CliqueGap.gap_windows` already reduces to `EnergyInput` + `ExteriorInput`),
-  4. `PieceInputs` (the 6,383 domain-level contradictions — discharging this requires (a) the set-family-to-moment derivation in the manuscript, (b) the 6,383 strict sign checks run by the external arithmetic verifiers, and (c) the unformalized link from the Python checkers' enclosures to `CertConclusion.Certificate.accepted`).
-- `CertAtlas.plan_valid` and `CertAtlas.size` prove inside Lean's kernel that the 6,383 literal domain definitions cover every $(k, r)$ with $k \ge 4, r \ge 3$ across all 7 moment regions.
-- `CertConclusion.exclude` proves inside Lean's kernel that any strictly negative certificate rules out a Gram/SOS decomposition.
-
-To rebuild all 110 Lean 4.34.1 modules from scratch, check compiler diagnostics for `sorry`, replay every module individually, run empty-environment `leanchecker --fresh` on all 6 roots (verified to transitively cover all 110 modules), and audit **every** declaration across all 110 modules plus all 17 headline theorems against `[propext, Classical.choice, Quot.sound]`:
-
-```sh
-bash ci/install-lean.sh ~/.cache/erdos1020-mathlib/mathlib4
-python3 -u -B ci/verify-lean-core.py \
-  --mathlib-root ~/.cache/erdos1020-mathlib/mathlib4 \
-  --receipt /tmp/emc-lean-receipt.json
-```
-
----
-
-## 3. Palomar Multi-Kernel & Adversarial Negative Controls (`verification/`, Lean 4.37.1)
-
-**Note:** This harness is not submitted to or endorsed by the Palomar Registry; it verifies the two elementary special cases (`k = 1` and `n = r*k - 1`) and keeps the full unconditional target `Erdos1020.erdos_1020` truthfully open.
-
-On Linux with `bubblewrap` and Lean `4.37.1` installed (or macOS with `--macos-local`):
-
-```sh
-python3 -B verification/test_verification.py
-./verification/verify upstream
-./verification/verify cases        # add --macos-local on macOS
-./verification/verify status       # MUST exit 2 while FullSolution.lean is absent
-```
-
-What this verifies:
-- Exact match of the **three definition bodies** (`Finset.HasHypergraphMatching`, `Hypergraph.extremalNumber`, `Erdos1020.f`) in `MatchingSpec.lean` and the **full theorem header** in `full/statement.lean.in` against pinned `google-deepmind/formal-conjectures` commit `eba4bb653e77d345ced35adab1a25d20ca460701`.
-- Valid and deliberately **ill-typed** proof exports against three independent kernels (`leanchecker`, `con-ron`, `nanoda_bin`) — proving none of the checkers rubber-stamps invalid exports.
-- Sandboxed `lake comparator` acceptance on `k = 1` and `n = r*k - 1`, and **mandatory rejection** at exact expected phases for: weaker conclusion, extra hypothesis, forbidden axiom, redefined `f`, and a special case renamed as `Erdos1020.erdos_1020`.
-
----
-
-## 4. Full Replay of All 6,383 External Witnesses
-
-Download `witnesses-four.tar.gz`, `witnesses-bulk.tar.gz`, and `witnesses-star.tar.gz` from GitHub Release **`v1.0.0`** or Zenodo ([`10.5281/zenodo.25459030`](https://doi.org/10.5281/zenodo.25459030)), verify their byte sizes and SHA-256 digests against [`meta/witness-assets.json`](meta/witness-assets.json), and extract them into `witnesses/`:
-
-```sh
-# 1. Download from GitHub Release v1.0.0
-mkdir -p /tmp/emc-dl
-gh release download v1.0.0 --repo rasmushjulskov/erdos-matching-conjecture \
-  --pattern 'witnesses-*.tar.gz' --dir /tmp/emc-dl
-
-# 2. Authenticate archive sizes & SHA-256 digests against meta/witness-assets.json
-python3 -B -c '
-import hashlib, json
-from pathlib import Path
-assets = json.load(open("meta/witness-assets.json"))["assets"]
-for g, m in assets.items():
-    p = Path("/tmp/emc-dl") / m["filename"]
-    assert p.stat().st_size == m["bytes"], f"size mismatch: {p}"
-    assert hashlib.sha256(p.read_bytes()).hexdigest() == m["sha256"], f"sha256 mismatch: {p}"
-    print("PASS archive:", m["filename"], m["sha256"])
-'
-
-# 3. Inspect layout (each archive unpacks under witnesses/<group>/<region>/*.wtn) and extract
-for f in /tmp/emc-dl/witnesses-*.tar.gz; do
-  tar -tzf "$f" | head -n 3
-  tar -xzf "$f"
-done
-
-# 4. Verify all 6,383 per-file SHA-256 digests and headers against cover.txt
-python3 -S notes/chord/exact/record.py witnesses
-sha256sum -c --quiet meta/witnesses.sha256  # on older macOS: shasum -a 256 -c meta/witnesses.sha256
-
-# 5. Verify one shard (includes automatic unmodified + tamper negative control)
-python3 -u -B scripts/witness_shards.py verify-shard \
-  --shard four \
-  --witnesses witnesses \
-  --mode stdlib \
-  --out /tmp/receipt-four.json
-
-# 6. Or verify all 6,383 witnesses with pure Python stdlib (no third-party packages, ~70-80 min single-core)
-./notes/chord/exact/run.sh all witnesses
-```
-
-You can also trigger [`.github/workflows/ci-witnesses.yml`](.github/workflows/ci-witnesses.yml) on GitHub Actions to run all 8 shards in parallel on clean `ubuntu-24.04` runners under both `python-flint`/Arb (160-bit rigorous ball arithmetic) and pure-stdlib exact integer arithmetic.
-
----
-
-## 5. Highest-Leverage Places for a Skeptical Referee to Attack
-
-If you are trying to break this proof candidate, focus on the exact seam that is **not yet inside Lean**:
-
-1. **Moment-formula correspondence:** Independently derive each inequality in Sections 4–9 of `notes/chord/FiniteMatching.pdf` from admissible shifted set families, and compare every coefficient against `notes/chord/model.py`, `notes/chord/marked.py`, `notes/chord/bounds.py`, and `notes/chord/exact/limits.py` (cross-checked on small concrete families by `notes/chord/direct/run.py` and `notes/chord/audit_exact.py`).
-2. **Three-row base (Appendix A):** Independently check the 15 score types, exchange inequality, and 6×6 Schur reduction in `notes/slice-exchange/THREE.md`, `notes/chord/exact/three_low.py`, and `notes/chord/exact/three_high.py`.
-3. **Full witness regeneration:** Re-run the solver-based generator from scratch (`SAVE=1 ./notes/chord/replay.sh all`) to confirm that fresh witnesses can be produced and re-verified without relying on archived `.wtn` files.
-4. **Prose-to-Lean correspondence:** Compare the theorem statements in `notes/chord/paper/` against `src/Erdos1020General/ChordConclusion.lean` and `verification/full/statement.lean.in`.
-
-If you find any discrepancy, please open an issue with the exact Git commit SHA, file/line reference, and minimal reproducing command or counterexample.
+The [supplementary replay notes](notes/chord/REPLAY.md) cover the original seven regions, alternative arithmetic, small set calculations and manuscript builds. For a potential error, record the first unsupported implication or the failing command, its revision, the archive digests and the logs.

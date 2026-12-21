@@ -103,7 +103,7 @@ def run(k,r,star,names,extra=False):
     s = Sample(k,r,star)
     print('family',k,r,'star' if star else 'fractional','distinct',len(set(s.c)),
           'exterior',s.u0,s.u1,'single-failure',s.t0,s.t1,'R',s.selector_mean,flush=True)
-    areas = ['four'] if k==4 else (['grid','x','y','corner'] if extra else ['grid'])
+    areas = ['four'] if k in (3,4) else (['grid','x','y','corner'] if extra else ['grid'])
     total = sum(compare(s,name,area,extra and area=='grid' and name=='medium')
                 for area in areas for name in names)
     for f in [s.value,s.moment,s.feature,s.powers,s.absence,s.site,s.exterior_accept]:

@@ -1,0 +1,69 @@
+{
+  "scope": "Excerpts of earlier runs. Source revision and package manifest identifiers omitted. Driver digests describe the original runs. A new run creates a separate transcript.",
+  "runs": [
+    {
+      "archives": [
+        "8eaf259b38cd0e23a6146f3208f00cb00666da73d089278700bd4e84502af809",
+        "ecbc2b3398fceaec1bca5ba7fe722b9efbd88275ec8650e2bf0222a52d774e92"
+      ],
+      "checkSigns": "7cd54d5fb2f8bd118bd12b7b27a1b877ab4e556cd2e03f51e154bc4d463d20d5",
+      "driver": "4bcf1c3be693c7c91d248b1be742109054ddffa0f15331e56fd3fd8cfd10b609",
+      "fresh": false,
+      "form": "direct",
+      "transcript_sha256": "d7a8749f6aff6966fe6467857d37b658c1c45f466d46a0c6fdf12a579a372ff2",
+      "result": "PASS verify w = true",
+      "begin": "BEGIN verify 6061 keys",
+      "elapsed_seconds": 10247
+    },
+    {
+      "archives": [
+        "57271e1469cb249217e788bb526aa62dcb19bca3a518f24a9297bd32a97d7682"
+      ],
+      "checkSigns": "7cd54d5fb2f8bd118bd12b7b27a1b877ab4e556cd2e03f51e154bc4d463d20d5",
+      "driver": "d1c1dc2ae69a4ad6c24fc6eb419a0cb259e0687344ade8c85cf55970a9d3a1a6",
+      "fresh": false,
+      "form": "direct",
+      "transcript_sha256": "98d01a8fc32773ed67cbf962e6c7623b84d4f7946396ccefad9e255bda0fea3f",
+      "result": "PASS verify w = true",
+      "begin": "BEGIN verify 6061 keys"
+    },
+    {
+      "archives": [
+        "8eaf259b38cd0e23a6146f3208f00cb00666da73d089278700bd4e84502af809",
+        "ecbc2b3398fceaec1bca5ba7fe722b9efbd88275ec8650e2bf0222a52d774e92"
+      ],
+      "checkSigns": "7cd54d5fb2f8bd118bd12b7b27a1b877ab4e556cd2e03f51e154bc4d463d20d5",
+      "driver": "4bcf1c3be693c7c91d248b1be742109054ddffa0f15331e56fd3fd8cfd10b609",
+      "fresh": true,
+      "form": "grouped",
+      "transcript_sha256": "0543abb861350abf226743057761a38ffb5dad91a0da8c99396490b1995e7e84",
+      "result": "PASS 30 groups 6061 strict signs",
+      "elapsed_seconds": 13614,
+      "body": "notes/spectra/chord-groups.txt",
+      "body_sha256": "e0f81f4f6f9e853a2ba04d4094508c567e69a8ae5a6425e99527771f4bf4b347"
+    }
+  ],
+  "imports": {
+    "count": 553,
+    "modules": {
+      "DyadChain": "1b7c89b32d7b18d2ceda27ab2d1e60306a8d46efc8b2e1001422a21149902350",
+      "DyadCorner": "892ddd792350f13f9d43c0691125eefbffa612ef2a199a38e19ec85aba538ea9",
+      "DyadRoster": "c192ffd74731721efb77898d406720b88e70b2be08474f36d68136ba9f8b984e",
+      "DyadStatement": "abf7646e0bb2b6baf5995d299d14d872f02ceb5e9c7188f1c7c5302c799d7555",
+      "DyadTheorem": "c5e283e770e4abc8b914673647da0b700683f2da74097d8dd2819db1bfb55392",
+      "DyadValues": "a35b2ca8795656d0a726033143e3b3c0cbd5bf91857f81d7830bcba2899b1077",
+      "SymbolBundle": "c823c4985d4137c29677064ec7641d705eabdbe188e4df7fc0e07366285e936c",
+      "SymbolCancel": "e8fa19db9f2d4a18d1e482eb02b6b444b1e891514f088c2574daef3331f17896",
+      "SymbolData": "e90d752327cf8f8cfeff29576bb57fdef740398825d7e46d62750d23c8786651",
+      "SymbolIndex": "99fbcadac4940dd1609413ed14c6750781ea69f6102ada707c0c941e917cacd2",
+      "SymbolList": "f12ae5222cdc445e6c5c43e5cc5231bb645f96bdcc1ba31fcb740ccb06db1c7d",
+      "SymbolOrder": "beb11ca34cc873b3357eba79c7eeffbed73a4fcfafd5b0bc4490427ba4c89ec9",
+      "SymbolRoute": "a8b750a6dc8f98ad5444dbc6d9fc96f51b2019954bcc8abe353a0d79d44a892d",
+      "SymbolSparse": "a59434d3c65602653b14f8a7b5cc8f0fd379ae3b840c8856e6eac0219f096161",
+      "SymbolWeights": "2c43e69d8e5830686fae479bb53b509dead021887cb4eebdf122f813d31fd25b",
+      "SymbolWords": "11800e124931e185d60c3023f31dbe86eb0d34c3a36db8f582220ced1bf553b5"
+    },
+    "sources": "1969593c84fc00224c24fab6a8474579fec51ca1cf3ab3cffbc6cc6e49f1c297",
+    "version": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)"
+  }
+}

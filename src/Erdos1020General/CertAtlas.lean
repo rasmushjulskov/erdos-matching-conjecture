@@ -6,7 +6,7 @@ import Erdos1020General.CertSmall
 import Erdos1020General.CertMedium
 import Erdos1020General.CertLarge
 
-/-! The seven literal covers in the pinned witness packet. Their
+/-! The seven literal covers in the private witness packet. Their
 arithmetic sign assumptions are local to the individual pieces. -/
 
 namespace Erdos1020.Domains

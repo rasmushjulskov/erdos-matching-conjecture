@@ -1,0 +1,59 @@
+\subsection{An example on eight points}\label{sec:eight}
+
+Here is a complete calculation for the far region at \(k=r=3\).
+There are 56 triples and 28 pairs. In the notation of \eqref{eq:score},
+\[
+ b=10/23,\qquad g=(13+10e)/23,\qquad h=13(1-e)/23>0.
+\]
+We will show \(e\le 3/7\). The far region starts at
+\(e_*+3/10=5/28+3/10=67/140>3/7\).
+
+Fix a pair \(Y\) with \(H(Y)>0\). Its complement contains twenty
+triples, arranged into ten complementary pairs. At most one triple
+from each pair can belong to \(G\). If we extend \(Y\) uniformly to
+\(X\) and then draw a uniform triple disjoint from \(X\), we obtain
+each of the twenty triples with probability \(3/(6\cdot10)\).
+Averaging with weight \(H(Y)\) therefore gives
+\[
+ \ip{KG}{\hH}\le h/2,\qquad
+ d:=\ip{G}{\calD\hH}\ge\tfrac53 h(g-\tfrac12),
+\]
+since \(\rho=3/5\).
+
+By Lemma~\ref{lem:spectra} the eigenvalues of \(\calD\) on centred
+functions of a triple are \(1,-1/2,1/6\), and
+\(\Var\hH\le(5/9)h(1-h)\). For each eigenvalue \(z\) use the matrix
+\[
+ F(z)=
+ \begin{pmatrix}13/10&(1-4z)/2\\(1-4z)/2&9/5\end{pmatrix},
+ \qquad
+ \det F(z)=\tfrac9{100}+4(z+\tfrac12)(1-z)>0 .
+\]
+Apply its quadratic form to the projections of \(G,\hH\) on that
+eigenspace and sum. Insertion gives \(G\hH=\hH\), so their covariance
+is \(h(1-g)\). Increasing the variance of \(\hH\) to its upper bound
+and using \(13(1-g)=10h\) gives
+\begin{align*}
+ 0&\le \tfrac{13}{10}g(1-g)+h(1-g)+h(1-h)-4d\\
+  &\le h(2-h)-\tfrac{20}3h(g-\tfrac12)=h(1-\tfrac73e).
+\end{align*}
+Division by \(h\) proves the claim.
+
+To see how this produces a certificate, pair \(L_1\) with \(F(1)\)
+by the trace inner product. Pair \(R/2+W\) and \(R/6-W\) of
+\eqref{eq:bands} with \(\tfrac32 F(1/6)\) and \(\tfrac32 F(-1/2)\),
+respectively. This recovers the first line above by affine
+interpolation. The constant-feature entry for \eqref{eq:lowres} is
+\((d-\tfrac53 h(g-\tfrac12))/(2b)\) by \eqref{eq:UJ}.
+Give it weight \(8b\) to obtain the second line.
+Write \(l=67/140\) and \(u=61/100\). Multiply by 6900 and add
+two nonnegative interval terms to get
+\[
+ 0\le 6900\cdot\tfrac{13}{69}(1-e)(3-7e)
+       +3094(e-l)+9100(e-l)(u-e)=-949/4 .
+\]
+The twelve nonzero coefficients act on rows \(16\) through \(24\),
+\(1853,2026,2038\) in the original numbering. The off-diagonal
+entries count twice. The file \code{chord/exact/eight.py} reconstructs
+these rows, and \code{PocketExample} checks their weighted sum and the
+exclusion in Lean.

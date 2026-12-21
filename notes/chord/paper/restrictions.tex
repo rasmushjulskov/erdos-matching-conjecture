@@ -240,7 +240,8 @@ Then use \(\E[H(Y)\mid Z]=h-\rho J(Z)\) and
 \(\E[PU]\).
 
 \begin{lemma}\label{lem:first}
-One has \(b^2v\ge .0075x+.11 e\) and \(v>.001\).
+One has \(b^2v\ge .0075x+.11 e\). If \(k\le24\) or
+\(r\le23\), then \(v>.001\).
 \end{lemma}
 \begin{proof}
 From \eqref{eq:band}, \eqref{eq:lowerM} and \(\Var T\le1/4\),
@@ -252,48 +253,9 @@ Here \(1-e>.396,\ A\ge37/64\), so the left side is at least
 \(.13e\), and \(-b\mu u\ge.070x(1-e)\) by \eqref{eq:delta}.
 Using \(x\le1/4\) gives the first assertion.
 
-If \(v\le.001\) this implies \(x<.024,\ e<.0017\). For \(x\le x_0\)
-put \(B_0=.368(1+x_0/(2(1-x_0)))\ge B\), as in the clique estimate.
-Keeping the mean in \eqref{eq:ve} gives
-\[
- b^2v\ge
- \left(\frac{(1-B_0)(1-x_0/3)}{6(1+x_0)}-\frac{x_0}{4}\right)x+
- \left((1-B_0)^2\cdot.9983-\frac{x_0}{6}\right)e .
-\]
-First \(x_0=.024\) gives \(x\le2v\). Then \(x_0=.002\) gives
-\(x\le1.5v,\ e\le.4v,\ y\le1.6v\) since \(e\ge yE\).
-Thus \(.367<b<B<.369\) by \(b\ge D\ge(1-y)^r\ge(1-y)/\exp(1)\), and \(h>.630\).
-The upper bound in \eqref{eq:ve}, \(T\ge\hH\), and \(U\ge0\)
-on \(G=1\) give
-\[
- 0\le\ip{\hH}{U}\le\ip{T}{U}<.371v,\qquad
- |u|\le .60v,\qquad \E U^2\le u^2+v+x^2/(4b^2)<1.006v .
-\]
-Here \(bv+x^2/(4b)<.371v\) since \(x\le1.5v,\ v\le.001\).
-For \(|u|\) use \(0\le\ip{T}{U}\le \mu u+.371v\).
-The linear projections of \(G,\hH\) have nonnegative inner product,
-so the squared norm for \(\hH\) is at most \(b^2v/B^2\le v\).
-Thus \(\norm J_2^2\le v+x^2/4<(1.001)^2v\).
-By \eqref{eq:boundary}, Cauchy--Schwarz and \(|A-T|\le2b\),
-\(\E[HUR]>.626v\).
-
-Here \(f<1.002\) and \(|c_i|<1.01\) by \eqref{eq:caps}.
-For a sum over a uniform \(j\)-set the expected value of any
-convex function of the sum is at most that for \(j\) independent
-draws with replacement. To see this, enlarge the distinct sampled
-points to a uniform \(j\)-set by adding random unused points.
-Conditional on that set the expected sum with multiplicities is
-the plain sum by symmetry. Apply Jensen's inequality.
-For \(j=r,t\) the fourth moment of the independent sum is at most
-\(f(1.01)^2v+3f^2v^2<1.03v\), since \(r\E_i c_i^2=fv\).
-As \(R=(1-x)L(X)+xL(Y)\), the same bound holds for \(\E R^4\).
-The weight \(HU\) is nonnegative, so
-\[
- (.626v)^2<\E[HU]\E[HUR^2]
- \le.371v\sqrt{1.006v\cdot1.03v}.
-\]
-This is impossible. The comparisons are checked in
-\code{boundary/small.py}.
+If \(k\le24\), then \(x\ge1/23\). If \(r\le23\), then
+\(e\ge yE\ge1/(4\cdot23)\). Either way,
+\(v/4\ge b^2v\ge .0075/23\), as needed.
 \end{proof}
 
 \begin{lemma}\label{lem:tail}
@@ -313,7 +275,18 @@ and the lower bound on \(\delta\) give
 \]
 Consequently \(x\le2v,\ e\le.4v\le.025,\ h>.607\).
 By \eqref{eq:caps} and \(B/b\le1+x^2\), \(|c_i|\le C_0\).
-The preceding moment comparison gives \(\E R^4\le K_4v\),
+To estimate \(\E R^4\), take a uniform \(j\)-set \(Z\), where
+\(j=r,t\). Put \(p_i=(j)_i/(N)_i\) using falling factorials.
+Since \(\sum c_i=0\), expansion by index multiplicities gives
+\[
+ \E L(Z)^4=
+    3(p_2-2p_3+p_4)\Big(\sum_i c_i^2\Big)^2
+    +(p_1-7p_2+12p_3-6p_4)\sum_i c_i^4 .
+\]
+Here \(p_4\le p_3\le p_2/2\) and \(p_2\le p_1^2\). Thus the
+right side is at most \(3f^2v^2+fC_0^2v\), since
+\((r/N)\sum_i c_i^2=fv\). Apply convexity to
+\(R=(1-x)L(X)+xL(Y)\). This gives \(\E R^4\le K_4v\),
 \(K_4=f_0C_0^2+3f_0^2 V_0<1.343\).
 With the full mean term, \eqref{eq:ve} yields
 \[
@@ -321,8 +294,13 @@ With the full mean term, \eqref{eq:ve} yields
  \gamma=\frac{(1-B_0)\cdot.975(1-d^2)}{6(1+d)B_0}
            -\frac{d}{4b_0}>.227 .
 \]
-Also \(\norm J_2^2\le v+x^2/4<(1.011)^2v\) and
-\eqref{eq:boundary} gives
+The linear projections of \(G,\hH\) have nonnegative inner
+product, since their coefficient vectors are decreasing and centred.
+So the squared norm of the linear projection of \(\hH\) is at most
+\(b^2v/B^2\le v\). The spectral bound \eqref{eq:band} now gives
+\(\norm J_2^2\le v+x^2/4<(1.011)^2v\), using \(x\le2v\).
+Consequently \eqref{eq:boundary}, Cauchy--Schwarz and
+\(|A-T|\le 1-b_0\) give
 \[
  \E[HUR]\ge(1-d^2)\cdot.607v-\gamma_1 x,\qquad
  \gamma_1=(1-b_0)\cdot1.011 V_0/b_0<.117 .
@@ -340,7 +318,6 @@ Keeping only the upper tail and applying Cauchy--Schwarz gives
 \]
 The coefficient of \(x\) in the last term is less than \(.108\),
 whereas \(\gamma-\gamma_1>.110\). Also
-\((1-d^2)\cdot.607-B_0-4K_4/27>.0299\) (over \(.030\) using the exact
-\(K_4\)), a contradiction.
+\((1-d^2)\cdot.607-B_0-4K_4/27>.030\), a contradiction.
 The scalar checks are in \code{boundary/tail.py}.
 \end{proof}

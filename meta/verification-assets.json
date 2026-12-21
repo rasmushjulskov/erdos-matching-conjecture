@@ -1,0 +1,36 @@
+{
+  "required": [
+    "finite-matching-compact.zip"
+  ],
+  "alternative": [
+    "finite-matching-witnesses.zip",
+    "finite-matching-three.zip"
+  ],
+  "archives": {
+    "finite-matching-compact.zip": {
+      "sha256": "57271e1469cb249217e788bb526aa62dcb19bca3a518f24a9297bd32a97d7682",
+      "bytes": 340634155,
+      "members": 6061,
+      "uncompressed_bytes": 384806657
+    },
+    "finite-matching-three.zip": {
+      "sha256": "ecbc2b3398fceaec1bca5ba7fe722b9efbd88275ec8650e2bf0222a52d774e92",
+      "bytes": 57556435,
+      "members": 489,
+      "uncompressed_bytes": 59134185
+    },
+    "finite-matching-witnesses.zip": {
+      "sha256": "8eaf259b38cd0e23a6146f3208f00cb00666da73d089278700bd4e84502af809",
+      "bytes": 1838233713,
+      "members": 6384,
+      "uncompressed_bytes": 1890301072
+    }
+  },
+  "expanded_compact": {
+    "manifest": "meta/compact-payload.sha256",
+    "manifest_sha256": "d2b4ec94408574bb5d02dd59ea98bbacee2cc9afee4337b947e21627d91bcce5",
+    "keys": 6061,
+    "bytes": 1851186365,
+    "scope": "Observed expansion on macOS arm64. Diagnostic only. The verifier checks the bytes generated during each execution."
+  }
+}

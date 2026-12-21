@@ -35,6 +35,10 @@ jobs:
         run: |
           python3 -B tests/test_lean_scan.py
           python3 -B scripts/lean_scan.py
+          python3 -B -S tests/test_check_release.py
+          python3 -B -S tests/test_theorems.py
+          python3 -B -S tests/test_reader_guards.py
+          python3 -B -S scripts/check_release.py
 
       - name: Privacy, secret, workspace-leak & manifest gate
         run: |
@@ -137,7 +141,7 @@ jobs:
     name: Pure-kernel Lean proof core (from-source build, --fresh replay & full-env 3-axiom audit)
     needs: integrity-and-privacy
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -154,14 +158,14 @@ jobs:
       - name: Install and verify pinned Lean & Mathlib revision
         run: bash ci/install-lean.sh "${{ runner.temp }}/mathlib4"
 
-      - name: Compile all 110 modules from scratch, replay per-module + 6-root --fresh, audit every declaration
+      - name: Compile all 637 modules from scratch, replay per-module + 3-root --fresh, audit every declaration
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
           ulimit -s 65536
           python3 -u -B ci/verify-lean-core.py \
             --mathlib-root "${{ runner.temp }}/mathlib4" \
             --receipt "${{ runner.temp }}/lean-core-receipt.json" \
-            --memory-mb 4000
+            --memory-mb 12000
 
       - name: Upload Lean proof core verification receipt
         if: always()

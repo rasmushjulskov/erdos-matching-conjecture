@@ -45,7 +45,7 @@ fi
 if ! elan toolchain list | grep -Fq "$TOOLCHAIN"; then
   elan toolchain install "$TOOLCHAIN"
 fi
-elan default "$TOOLCHAIN"
+export ELAN_TOOLCHAIN="$TOOLCHAIN"
 
 VERSION="$(lean --version)"
 echo "$VERSION"
@@ -55,11 +55,15 @@ if [[ "$VERSION" != *"version ${EXPECTED_LEAN},"* ]] || [[ "$VERSION" != *"$EXPE
 fi
 
 if [[ ! -d "$MATHLIB_DIR/.git" ]]; then
-  git clone --filter=blob:none --no-checkout \
-    https://github.com/leanprover-community/mathlib4.git "$MATHLIB_DIR"
+  if [[ -d "$MATHLIB_DIR" && -n "$(ls -A "$MATHLIB_DIR")" ]]; then
+    echo "Expected a new directory or a dedicated Mathlib checkout" >&2
+    exit 1
+  fi
+  git init -q "$MATHLIB_DIR"
+  git -C "$MATHLIB_DIR" remote add origin https://github.com/leanprover-community/mathlib4.git
 fi
 if [[ "$(git -C "$MATHLIB_DIR" rev-parse HEAD 2>/dev/null || true)" != "$MATHLIB_REV" ]]; then
-  git -C "$MATHLIB_DIR" fetch --depth 1 origin "$MATHLIB_REV" 2>/dev/null || true
+  git -C "$MATHLIB_DIR" fetch --depth 1 origin "$MATHLIB_REV"
   git -C "$MATHLIB_DIR" checkout --detach "$MATHLIB_REV"
 fi
 git -C "$MATHLIB_DIR" diff --exit-code HEAD --
@@ -71,7 +75,7 @@ done < "$ROOT/meta/mathlib-modules.txt"
 
 NEED_CACHE=0
 for mod in "${LIBS[@]}"; do
-  rel="${mod//./\/}.olean"
+  rel="$(printf '%s' "$mod" | tr . /).olean"
   if [[ ! -f "$MATHLIB_DIR/.lake/build/lib/lean/$rel" ]] && [[ ! -f "$MATHLIB_DIR/.lake/build/lib/$rel" ]]; then
     NEED_CACHE=1
     break
@@ -81,13 +85,20 @@ done
 if [[ "$NEED_CACHE" == "1" ]]; then
   (
     cd "$MATHLIB_DIR"
-    MATHLIB_NO_CACHE_ON_UPDATE=1 lake exe cache get "${LIBS[@]}" \
-      || MATHLIB_NO_CACHE_ON_UPDATE=1 lake exe cache get "${LIBS[@]}"
+    MATHLIB_NO_CACHE_ON_UPDATE=1 lake exe cache get "${LIBS[@]}"
   )
 fi
 
+for mod in "${LIBS[@]}"; do
+  rel="$(printf '%s' "$mod" | tr . /).olean"
+  if [[ ! -f "$MATHLIB_DIR/.lake/build/lib/lean/$rel" && ! -f "$MATHLIB_DIR/.lake/build/lib/$rel" ]]; then
+    echo "Missing Mathlib object for $mod" >&2
+    exit 1
+  fi
+done
+
 for ns in EMC Erdos1020General; do
-  if find "$MATHLIB_DIR/.lake" -maxdepth 6 \( -name "$ns" -o -name "${ns}.olean" \) 2>/dev/null | grep -q .; then
+  if [[ -n "$(find "$MATHLIB_DIR/.lake" -maxdepth 6 \( -name "$ns" -o -name "${ns}.olean" \) -print -quit)" ]]; then
     echo "ERROR: Unexpected project namespace $ns found under $MATHLIB_DIR/.lake" >&2
     exit 1
   fi

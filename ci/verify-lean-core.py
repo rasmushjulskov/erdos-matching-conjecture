@@ -27,6 +27,73 @@ SORRY_DIAG_RE = re.compile(r"declaration uses ['`]sorry['`]|\bsorryAx\b")
 PROJECT_NAMESPACES = ("EMC", "Erdos1020General")
 
 HEADLINE_THEOREMS = [
+    ("Erdos1020General.ChordLocal", "Erdos1020.Slice.Pair.total_dom"),
+    ("Erdos1020General.LayerBound", "Erdos1020.Slice.TwoLayer.Size.operator"),
+    ("Erdos1020General.TraceSwing", "Erdos1020.Slice.Traces.Frame.swing"),
+    ("Erdos1020General.TraceSwing", "Erdos1020.Slice.Traces.pull_test"),
+    ("Erdos1020General.MomentSetup", "Erdos1020.Slice.Traces.Moments.realize"),
+    ("Erdos1020General.DyadCorner", "Erdos1020.Dyad.Make.ok_pair"),
+    ("Erdos1020General.DyadValues", "Erdos1020.Dyad.coefficient_ok"),
+    ("Erdos1020General.DyadScore", "Erdos1020.Dyad.reject_bytes"),
+    ("Erdos1020General.DyadCoverage", "Erdos1020.Dyad.cover"),
+    ("Erdos1020General.DyadExclude", "Erdos1020.Dyad.Passed.no_loss"),
+    ("Erdos1020General.DyadExclude", "Erdos1020.Dyad.Passed.impossible"),
+    ("Erdos1020General.DyadExclude", "Erdos1020.Dyad.Passed.base"),
+    ("Erdos1020General.DyadExclude", "Erdos1020.Dyad.Passed.analytic"),
+    ("Erdos1020General.ThreeRigidity", "Erdos1020.ThreePatterns.tight"),
+    ("Erdos1020General.TriReduction", "Erdos1020.Slice.reduction_all"),
+    ("Erdos1020General.TwinEndBridge", "Erdos1020.emc_rank_one"),
+    ("Erdos1020General.DyadRoster", "Erdos1020.Dyad.verify"),
+    ("Erdos1020General.PaperStatements", "Erdos1020.Paper.matching_bound"),
+    ("Erdos1020General.PaperStatements", "Erdos1020.Paper.two_layers"),
+    ("Erdos1020General.PaperStatements", "Erdos1020.Paper.two_layers_equal"),
+    ("Erdos1020General.PaperStatements", "Erdos1020.Paper.propagate"),
+    ("Erdos1020General.PaperStatements", "Erdos1020.Paper.gap"),
+    ("Erdos1020General.PaperStatements", "Erdos1020.Paper.far_short"),
+    ("Erdos1020General.ChordConclusion", "Erdos1020.Slice.AnalyticInput.chord"),
+    ("Erdos1020General.ChordConclusion", "Erdos1020.Slice.AnalyticInput.sharp"),
+    ("Erdos1020General.GraphChord", "Erdos1020.ls_graph"),
+    ("Erdos1020General.GraphRigidity", "Erdos1020.Rigidity.graph_tight"),
+    ("Erdos1020General.TwinEndBridge", "Erdos1020.twinEndBridge"),
+    ("Erdos1020General.TwinChord", "Erdos1020.Twin.shadow_chord"),
+    ("Erdos1020General.TwinChord", "Erdos1020.Twin.link_chord"),
+    ("Erdos1020General.ChordMass", "Erdos1020.ChordCut.to_star"),
+    ("Erdos1020General.ChordMass", "Erdos1020.ChordCut.lower_bound"),
+    ("Erdos1020General.ChordLocal", "Erdos1020.Slice.OnLine.at_star"),
+    ("Erdos1020General.ChordNested", "Erdos1020.Slice.cross_bound"),
+    ("Erdos1020General.ChordNested", "Erdos1020.Slice.nested_bound"),
+    ("Erdos1020General.ChordUpper", "Erdos1020.Slice.Pair.off_upper"),
+    ("Erdos1020General.ChordOutside", "Erdos1020.Slice.Pair.off_lower"),
+    ("Erdos1020General.ChordExtend", "Erdos1020.Slice.Pair.lower_localizes"),
+    ("Erdos1020General.ChordEquations", "Erdos1020.Slice.OnLine.edge"),
+    ("Erdos1020General.WeightGap", "Erdos1020.Slice.Weights.delta"),
+    ("Erdos1020General.WeightSharp", "Erdos1020.Slice.Weights.delta_cap"),
+    ("Erdos1020General.FirstCoarse", "Erdos1020.Slice.Obstruction.coarse"),
+    ("Erdos1020General.FirstStrips", "Erdos1020.Slice.Obstruction.strip"),
+    ("Erdos1020General.TailClose", "Erdos1020.Slice.Obstruction.corner"),
+    ("Erdos1020General.TraceComplete", "Erdos1020.Slice.Traces.exterior_floors"),
+    ("Erdos1020General.TraceSelected", "Erdos1020.Slice.Traces.Frame.selected"),
+    ("Erdos1020General.TraceExclusion", "Erdos1020.Slice.Traces.selector"),
+    ("Erdos1020General.ChordLine", "Erdos1020.Slice.balance_iff"),
+    ("Erdos1020General.TwinSections", "Erdos1020.ls_iff_pairs"),
+    ("Erdos1020General.DyadStatement", "Erdos1020.Dyad.problem"),
+    ("Erdos1020General.DyadStatement", "Erdos1020.Dyad.full"),
+    ("Erdos1020General.DyadStatement", "Erdos1020.one_free"),
+    ("Erdos1020General.DyadStatement", "Erdos1020.single_size"),
+    ("Erdos1020General.DyadStatement", "Erdos1020.Slice.AnalyticInput.all_positive"),
+    ("Erdos1020General.DyadTheorem", "Erdos1020.Dyad.erdos_1020"),
+    ("Erdos1020General.DyadTheorem", "Erdos1020.Dyad.sizes"),
+    ("Erdos1020General.DyadTheorem", "Erdos1020.Dyad.equality"),
+    ("Erdos1020General.DyadTheorem", "Erdos1020.Dyad.Passed.complete"),
+    ("Erdos1020General.DyadJoin", "Erdos1020.Dyad.passed_iff"),
+    ("Erdos1020General.DyadExclude", "Erdos1020.Dyad.verify_passed"),
+    ("Erdos1020General.DyadSpots", "Erdos1020.Dyad.input_law"),
+    ("Erdos1020General.PairAll", "Erdos1020.Rigidity.characterization"),
+    ("Erdos1020General.PairAll", "Erdos1020.Rigidity.classified"),
+    ("Erdos1020General.PencilComplete", "Erdos1020.Slice.Traces.Pencil.below_high"),
+    ("Erdos1020General.PocketExample", "Erdos1020.Pocket.Eight.excluded"),
+    ("Erdos1020General.SectionReviewed", "Erdos1020.Slice.Ordered.Sections.far_reviewed"),
+    ("Erdos1020General.SectionInfinity", "Erdos1020.Slice.Ordered.Sections.far_large"),
     ("Erdos1020General.ChordConclusion", "Erdos1020.Slice.AnalyticInput.matching"),
     ("Erdos1020General.ChordConclusion", "Erdos1020.Slice.AnalyticInput.sizes"),
     ("Erdos1020General.ChordConclusion", "Erdos1020.Slice.AnalyticInput.equality"),
@@ -112,12 +179,18 @@ def verify_source_hashes(meta: dict) -> list[tuple[str, Path]]:
         if actual != meta["module_sha256"][full]:
             raise RuntimeError(f"Hash mismatch vs meta/lean-closure.json for {full}")
         ordered.append((full, path))
+    declared = {name for name, _ in ordered}
+    if len(declared) != len(ordered) or set(meta["module_sha256"]) != declared:
+        raise RuntimeError("Module list and digest keys differ or contain duplicates")
+    present = {p for p in (ROOT / "src").rglob("*.lean")}
+    if present != {p for _, p in ordered}:
+        raise RuntimeError("Unlisted or missing Lean file under src/")
     return ordered
 
 
 def verify_roots_cover_all_modules(
     ordered: list[tuple[str, Path]], roots: list[str]
-) -> None:
+) -> dict[str, set[str]]:
     if not roots:
         raise RuntimeError("meta/lean-closure.json roots list must not be empty")
     all_mods = {mod for mod, _ in ordered}
@@ -130,8 +203,11 @@ def verify_roots_cover_all_modules(
         deps: set[str] = set()
         for line in src.read_text(encoding="utf-8").splitlines():
             m = IMPORT_RE.match(line)
-            if m and m.group(1) in all_mods:
-                deps.add(m.group(1))
+            if m and m.group(1).partition(".")[0] in PROJECT_NAMESPACES:
+                dep = m.group(1)
+                if dep not in imports:
+                    raise RuntimeError(f"Unknown or out-of-order project import {dep} in {mod}")
+                deps.add(dep)
         imports[mod] = deps
 
     seen: set[str] = set()
@@ -149,6 +225,7 @@ def verify_roots_cover_all_modules(
             f"meta/lean-closure.json roots do not transitively cover all {len(all_mods)} "
             f"modules; missing ({len(missing)}): {missing}"
         )
+    return imports
 
 
 def prepare_build_dir(requested: Path | None):
@@ -179,6 +256,8 @@ def build_audit_source(roots: list[str], all_mods: list[str]) -> str:
     lines.extend(
         [
             "",
+            "set_option maxRecDepth 8192",
+            "set_option maxHeartbeats 0",
             "open Lean in",
             "#eval show CoreM Unit from do",
             "  let env ← getEnv",
@@ -216,6 +295,33 @@ def build_audit_source(roots: list[str], all_mods: list[str]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def prepare_environment(meta: dict, mroot: Path):
+    """Use one pinned toolchain for Lean, leanchecker and the native compiler."""
+    env = dict(os.environ)
+    for var in ("LEAN_SYSROOT", "LEAN_PATH", "LEAN_SRC_PATH", "LEAN_BUILD_DIR",
+                "LEAN_BIN", "CHECKER_BIN", "MATHLIB_PATHS", "MATHPATHS_FILE"):
+        env.pop(var, None)
+    env.update(LEAN_NUM_THREADS="1", ELAN_TOOLCHAIN=meta["toolchain"])
+    # PATH may contain elan proxies. Follow --print-prefix to the actual binaries.
+    prefix = Path(run(["lean", "--print-prefix"], cwd=ROOT, env=env).strip()).resolve()
+    lean_bin = prefix / "bin/lean"
+    checker_bin = prefix / "bin/leanchecker"
+    for binary in (lean_bin, checker_bin, prefix / "bin/leanc"):
+        if not binary.is_file():
+            raise RuntimeError(f"Missing toolchain binary {binary}")
+    env["PATH"] = str(lean_bin.parent) + os.pathsep + env["PATH"]
+    version = run([str(lean_bin), "--version"], cwd=ROOT, env=env).strip()
+    if f"version {meta['lean']}," not in version or meta["lean_commit"] not in version:
+        raise RuntimeError(f"Unexpected Lean version: {version}")
+    mhead = run(["git", "rev-parse", "HEAD"], cwd=mroot, env=env).strip()
+    if mhead != meta["mathlib"]:
+        raise RuntimeError(f"Unexpected Mathlib commit: {mhead} != {meta['mathlib']}")
+    run(["git", "diff", "--exit-code", "HEAD", "--"], cwd=mroot, env=env)
+    env.update(LEAN_BIN=str(lean_bin), CHECKER_BIN=str(checker_bin),
+               MATHLIB_PATHS=build_mathlib_paths(mroot, lean_bin))
+    return env, lean_bin, checker_bin, version, mhead
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mathlib-root", type=Path, required=True)
@@ -232,24 +338,8 @@ def main() -> int:
             f"!= hardcoded {sorted(PERMITTED_AXIOMS)}"
         )
 
-    lean_bin = Path(shutil.which("lean") or "")
-    checker_bin = Path(shutil.which("leanchecker") or "")
-    if not lean_bin.is_file() or not checker_bin.is_file():
-        raise RuntimeError("lean and leanchecker must be on PATH")
-
-    env = dict(os.environ)
-    env["LEAN_NUM_THREADS"] = "1"
-    env.pop("LEAN_SRC_PATH", None)
-
-    version = run([str(lean_bin), "--version"], cwd=ROOT, env=env).strip()
-    if f"version {meta['lean']}," not in version or meta["lean_commit"] not in version:
-        raise RuntimeError(f"Unexpected Lean version: {version}")
-
     mroot = args.mathlib_root.resolve()
-    mhead = run(["git", "rev-parse", "HEAD"], cwd=mroot, env=env).strip()
-    if mhead != meta["mathlib"]:
-        raise RuntimeError(f"Unexpected Mathlib commit: {mhead} != {meta['mathlib']}")
-    run(["git", "diff", "--exit-code", "HEAD", "--"], cwd=mroot, env=env)
+    env, lean_bin, checker_bin, version, mhead = prepare_environment(meta, mroot)
 
     ordered = verify_source_hashes(meta)
     verify_roots_cover_all_modules(ordered, meta["roots"])
@@ -264,7 +354,7 @@ def main() -> int:
         lib_dir = build_dir / "lib/lean"
         lib_dir.mkdir(parents=True, exist_ok=True)
 
-        env["LEAN_PATH"] = f"{lib_dir}{os.pathsep}{build_mathlib_paths(mroot, lean_bin)}"
+        env["LEAN_PATH"] = f"{lib_dir}{os.pathsep}{env['MATHLIB_PATHS']}"
 
         t0 = time.perf_counter()
         olean_hashes: dict[str, str] = {}
@@ -323,7 +413,7 @@ def main() -> int:
                 encoding="utf-8",
             )
             out = run(
-                [str(lean_bin), "-j1", f"-M{args.memory_mb}", str(audit_file)],
+                [str(lean_bin), "-j1", "-s131072", f"-M{args.memory_mb}", str(audit_file)],
                 cwd=ROOT,
                 env=env,
             )

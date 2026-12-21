@@ -48,7 +48,7 @@ class MarkedRows:
             self.ge('at least one',a-b)
             self.ge('at most all',b-a/s.m)
         self.ge('weakest failure',r-p)
-        self.ge('positive gap',s.pi-(Q(1,25) if s.k==4 else Q(1,2*s.k)))
+        self.ge('positive gap',s.pi-(Q(1,25) if s.k in (3,4) else Q(1,2*s.k)))
         self.ge('exterior range',(s.pi-lo)*(hi-s.pi))
         self.ge('top range',(q-l)*(c-q))
         # Count each failure explicitly, retaining the number of marks.
@@ -67,7 +67,7 @@ class MarkedRows:
         self.ge('largest loss',upper)
         a,b = self.er
         h,k = self.vr
-        exterior = Q(1,30) if s.k==4 else Q(1,20 if self.area in ('y','corner') else 25)
+        exterior = Q(1,30) if s.k in (3,4) else Q(1,20 if self.area in ('y','corner') else 25)
         signs = mult+[lower,u-w,y-t,s.pi-lo,hi-s.pi,u-lo,hi/(1-s.beta)-u,
                       1-u-p,1-w-r,c-q,last,s.W-exterior]
         for z in signs:
@@ -86,7 +86,7 @@ class MarkedRows:
             return total
         r = s.selector_mean
         h = s.beta-(1+Q(1,2*s.m))*r
-        o = Q(1,3) if s.k==4 else Q(3,4*s.m)
+        o = Q(1,s.m) if s.k in (3,4) else Q(3,4*s.m)
         self.ge('selector',r)
         self.ge('selector',bound(1)-r)
         self.ge('selector',h)

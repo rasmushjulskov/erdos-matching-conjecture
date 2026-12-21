@@ -1,0 +1,22 @@
+SOURCE 5d68c77656475010afd99d157953afeacd23b4a2ad93b861202600a4f63408d0 Mathlib/Combinatorics/Hypergraph/Basic.lean
+SOURCE b1719a6665154f31d14d7999cbe034ebf2942728d3b52b3f7f5b92cc20422e62 FormalConjecturesForMathlib/Combinatorics/Hypergraph/Basic.lean
+SOURCE 318833034fd920b3cef2f0e466621de34660c92ee7f593156011c21b6b342934 FormalConjecturesForMathlib/Combinatorics/SetFamily/PropertyB.lean
+SOURCE 0823fba654c8fd849c821338e6624aefac6935a92836523dde9eb6524874949a FormalConjecturesForMathlib/Combinatorics/Hypergraph/Finite.lean
+SOURCE e5a6b4b0cd42e1ad11e84b75bd89f78a9797a98e5b23d8b956f13190b9078d96 FormalConjecturesUtil/Attributes/AMS.lean
+SOURCE fe9a644de777d613c47ee2016ba381ad96b2a84cab011a79df00eb86682c4c33 FormalConjecturesUtil/Attributes/Basic.lean
+SOURCE 477ea4a01b6644e5927875c802603c8d18bbb6b0571790a03b8e3f3d0ef32957 FormalConjectures/ErdosProblems/1020.lean
+TOOL Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+SUBSTITUTE FormalConjecturesUtil imports Hypergraph.Finite and Attributes.Basic
+FormalConjectures/ErdosProblems/1020.lean:73:8: warning: declaration uses `sorry`
+Shared external constants 44 (each identical, same module, in both environments)
+copying Finset.HasHypergraphMatching (from (some FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite)) as FC9097.Finset.HasHypergraphMatching
+copying Hypergraph.extremalNumber (from (some FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite)) as FC9097.Hypergraph.extremalNumber
+copying Erdos1020.f (from (some FormalConjectures.ErdosProblems.«1020»)) as FC9097.Erdos1020.f
+Read upstream Erdos1020.erdos_1020 type
+'FC9097.Finset.HasHypergraphMatching_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FC9097.Hypergraph.extremalNumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FC9097.Erdos1020.f_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FC9097.problem_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FC9097.confirm' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Statement
+PASS upstream type, three definitions and kernel replay of the conditional theorem

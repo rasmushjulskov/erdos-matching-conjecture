@@ -1,0 +1,213 @@
+\section{Using the same induction at three rows}\label{sec:tri}
+
+This appendix gives a second route through the three-row case.
+It uses only the elementary bases of Section~\ref{sec:tower} and
+\(\LS(3,r-1)\) in the induction. In particular no exchange
+calculation on permutations is needed for this route. We derive
+exactly the system of Section~\ref{sec:four}, now evaluated at
+\(m=2\). The rational comparisons are in \code{chord/tri\_scalar.py}.
+
+\subsection{The clique bound}
+
+Here \(x=1/2\), \(B=\beta=1/2\) and
+\[
+ b=\frac{4-2y}{9-4y},\qquad \delta=\frac1{18-8y},
+ \qquad \rho=\frac1{2-y},\qquad
+ \frac37\le b\le\frac49,\qquad \frac1{18}\le\delta\le\frac3{46}.
+\]
+The conditional estimates in Lemma~\ref{lem:off} still hold,
+with \(B=x\). The second eigenvalue by magnitude of \(K\)
+among nonconstants is \(\rho/2\). Both \(c,d_0\) in
+\eqref{eq:band} are at most \(1/2\). In \eqref{eq:lowerM} use
+\[
+ c_3=\alpha A(1-\rho/2)=(3-2y)/8
+\]
+for the coefficient of \(e(1-e)\). All other steps of that proof
+are unchanged. Thus
+\[
+ c_3e+(1-\ell)a(1-h)/4+(\mu/\rho-\delta e)\delta\le ab .
+\]
+We claim \(e<13/25\). At fixed \(y\) the left side is increasing
+in \(e\), with slope at least \(7/24-3(3/46)^2>0\). At
+\(e=13/25\) the second term is at least
+\[
+ y\cdot\frac5{27}\left(1-\frac47\frac{12}{25}\right)>
+ y\cdot\frac{13}{100},
+\]
+using \(1-\ell\ge4y/3\). This cancels the \(y\) part of the
+first term. The last term is at least
+\(\delta(2-y)/2\ge5/92\), as \((2-y)(1-e)\ge e\) there.
+Subtract \(ab=1/4-\delta^2\). The remaining difference is at least
+\(39/200+5/92-1/4+1/324>0\). This proves the claim and
+\(h>(5/9)(12/25)>.264\).
+
+\subsection{Opposite correlations on complementary rows}
+
+Two functions on a uniform fixed-size subset \(Z\) of an ordered set
+have nonpositive covariance if exchanging a larger point for a
+smaller one can only increase the first function and decrease the
+second. To see this, condition on inclusion of the smallest point
+and induct on the ground-set size. Each conditional covariance is
+nonpositive. For the conditional means, couple a subset omitting
+the smallest point with one containing it by replacing a uniformly
+chosen member by that point. The result is uniform among the latter
+subsets. Thus the conditional means are oppositely ordered.
+The cases of an empty or full subset are immediate.
+
+Partition the \(3r-1\) labels uniformly into upper rows \(X,Z\)
+and a lower row \(Y\). Given \(X\), the functions \(G(Z)\) and
+\(H(Y)\) have this property. If \(G(X)=1\) their product is zero.
+Their conditional means are \(KG(X)\) and \(K\hH(X)\), respectively.
+Since \(A=B=1/2\), the arithmetic-geometric mean inequality gives
+\[
+ \ip{G}{K\hH}\le \E[(1-G)(KT)^2]\le \E[(1-T)(KT)^2].
+\]
+The left side equals \(\ip{T}{KT}-\ip{V}{KV}/4\), where
+\(0\le\ip{V}{KV}\le e\). On the right use
+\((KT)^2\ge2\mu KT-\mu^2\) for the term multiplied by \(T\).
+It follows that
+\begin{equation}\label{eq:opposite}
+ (1+2\mu)\ip{T}{KT}\le\mu^3+\E(KT)^2+e/4 .
+\end{equation}
+
+Write \(L_0=b^2v\). By \eqref{eq:band} and \(\Var T\le1/4\),
+\[
+ \ip{T}{KT}\ge\mu^2-\rho(L_0+1/16),\qquad
+ \E(KT)^2\le\mu^2+\rho^2(L_0+1/16).
+\]
+If \(e\le1/8\) and \(L_0\le.00375+.11e\le7/400\), then
+\(79/144\le\mu\le4/7\) and \eqref{eq:opposite} implies
+\[
+ (79/144)^3
+ \le 1/32+\big((15/7)(3/5)+9/25\big)(7/400+1/16),
+\]
+which is false. For \(1/8\le e\le13/25\) use
+\(\Var T\le(1-e)/4\) by \eqref{eq:variance}. As in \eqref{eq:ve},
+\[
+ L_0\ge(1-e)(c_3 e+\mu\delta/\rho-1/16)
+ \ge(1-e)(7e/24+5/108-1/16)>.00375+.11 e .
+\]
+The last comparison follows by concavity, with margins
+\(77/345600\) and \(733/180000\) at the endpoints. This proves
+both conclusions of Lemma~\ref{lem:first}.
+
+\subsection{A different coefficient for deletion}
+
+The combinatorial part of Lemma~\ref{lem:selectop} applies to two
+roles. On centred functions we claim
+\begin{equation}\label{eq:tworoles}
+ \norm{2K_e+5L_e/16}^2\le(13/16)^2<2/3 .
+\end{equation}
+The centred layer constants give \(25/256\). For degree one use
+the same variables \(H',D',u,v\) as in the lemma. Put
+\(j=5/16,\ \gamma=(13/16)^2,\ a_1=\gamma-j^2/H',\
+b_1=\gamma D'-j^2\) and \(c_1=(4H'-1)/16\).
+Twice the difference of \(\gamma\) times
+the squared input norm and the squared output norm, in the same units,
+is
+\[
+ a_1u^2+b_1v^2-c_1(u+v)^2 .
+\]
+For \(z=t-2\), direct expansion gives
+\begin{align*}
+ 512(t+1)(2t-1)(a_1-c_1)&=3(267+498z+128z^2),\\
+ 262144(t-1)(t+1)(2t-1)\big(a_1b_1-c_1(a_1+b_1)\big)
+ &=9(643+45954z\\
+ &\qquad+34048z^2+6144z^3) .
+\end{align*}
+Thus the form is positive definite.
+
+For degree two put \(A_j=4Q_{t+1-j}^2\), taking absent degrees as
+zero. Then
+\[
+ 4-(A_0+A_1)(A_1+A_2)
+ =\frac{80+188z+136z^2+32z^3}{t(2t-1)^2(2t+1)}>0.
+\]
+The outer product formula gives \(\norm{2K_e}\le1/2\) in degrees
+at least two. Adding \(5/16\) gives \(13/16<\sqrt{2/3}\).
+This proves \eqref{eq:tworoles}.
+
+
+\subsection{The exterior gap}
+
+With \(L_1=37/16\) and \(z_1=\bar R\), the covariance argument gives
+\[
+ 1-L_1 z_1\le
+ \sqrt{\frac{2(1-\pi)}{3\pi}(\E R^2-z_1^2)}\qquad(\pi>0).
+\]
+We have \(z_1\le C\pi,\ \E R^2\le J\pi\), where we can use
+\[
+ (C,J)=(14/9,7/6)\ \text{at }t=2,\qquad
+ (C,J)=(11/8,5/4)\ \text{at }t\ge3 .
+\]
+Indeed in the notation following \eqref{eq:Rchord} we have
+\(b'_0\le1/2,\ b'_1=t/(2t-1)\) with \((b'_1)^2\le1/2\),
+and \(v_1/v_0=(5t+3)/(4t)>1\). Direct substitution gives
+\[
+ MC_2=\max\left(\frac98+\frac1{4t(t+1)},\frac{5t+3}{4(t+1)}\right),
+ \qquad MC_1=\frac{2t}{2t-1}MC_2.
+\]
+At \(t\ge3\) the first alternative in \(MC_1\) is at most
+\((6/5)(55/48)\), while the other is at most \(11/8\) by
+\(2t^2-t-11\ge0\).
+
+Suppose \(0<\pi\le q_0=1/25\). Write \(S=1-L_1 Cq_0\).
+For both choices of \(C,J\), one has \(S>0,\ L_1 S>2C/3\)
+and \(C^2\ge J\). After squaring the covariance inequality we need
+\[
+ (1-L_1z_1)^2-\tfrac23(1-\pi)(J-z_1^2/\pi)\le0 .
+\]
+Its left side decreases for \(0\le z_1\le C\pi\) by the bound
+on \(L_1 S\). At \(z_1=C\pi\) its derivative in \(\pi\) is
+at most \(-2L_1 CS+2(J+C^2)/3<0\). At \(\pi=q_0\) the value is
+\(31237/648000\) or \(20893/2048000\), respectively.
+This contradiction gives \(\pi>1/25\). Since \(E\le15/28\),
+\(w\ge(13/14)\pi>1/30\).
+The same covariance inequality implies \eqref{eq:select} with
+\(\lambda=5/4,\ o=1/2\) by weakening both sides.
+
+\subsection{The moment systems}
+
+All the point and order bounds used in Sections~\ref{sec:moment}
+and~\ref{sec:marked} continue to hold. In particular
+\(B\ge r/N,\ \phi\ge E\ge b\). Here \(\LS(3,t)\) is used for
+the restriction off an exterior label. We have
+\(D\ge D(3,3)=5/14,\ E\ge4/9,\ T_1\ge(4/9)(4/5)>1/4\).
+The lowest population sizes in the sampling denominators are
+\(N=8\) for full moments through order eight, \(N-r=5\) for
+disjoint averages of order at most four, and \(P=6\) for exterior
+moments of order at most four. The absolute bounds of
+Section~\ref{sec:verification} apply without sharpening. Indeed
+\(f\le3/2\) gives \(\abs{c_i}\le(3/2)(4/7)/(3/7)=2\),
+\(fv\le(3/2)/(4(3/7)^2)<45/16\) and
+\(\norm U_2^2\le(1/(2b))^2+(2\delta/b)^2<4\).
+Thus the same seven systems and the same bounds on their columns
+apply as at \(k=4\), with parameters now evaluated at \(k=3\).
+
+
+\subsection{Verification and conclusion}
+
+Use \code{chord/tri\_step.py all} to generate the certificates.
+The sign and coverage tests of Section~\ref{sec:verification} now
+run at \(k=3\), first for \(3\le r\le23\) and then on the line
+\(0<y\le1/24\). The saved covering uses 21 grid points per region.
+In order low, high, middle, far, small, medium and large, the
+numbers of line pieces are \(228,8,42,51,8,2,2\), respectively.
+All 488 pieces have strict signs.
+The separate reader \code{chord/exact/tri\_step.py} uses the same
+two arithmetic methods as the larger verification. Both passed
+all 488 pieces with margins greater than \(1.75\cdot10^{-6}\).
+The Lean kernel checks the domain coverage in \code{TriAtlas}.
+The files \code{OppositeOrder} through \code{OppositeEnergy} prove
+\eqref{eq:opposite} and the density and energy comparisons in Lean.
+The files \code{LayerPair} and \code{LayerCaps} prove the two-role
+norm comparisons. In \code{TriSwing} we apply \eqref{eq:signs}
+with the factor \(1-\pi\) bounded above first by 1, then by
+\(97/100\) once \(\pi>3/100\). This verifies both exterior bounds.
+
+Inducting from \(r=2\) now proves the three-row inequality with
+its equality cases by the same trimming and exterior argument as for
+four or more rows. This gives another derivation of the matching
+bound in which every \(k,r\ge3\) uses the same moment construction.
+Only the coefficient estimates and parameter ranges change.
+Appendix~\ref{sec:three} remains a separate proof for three rows.

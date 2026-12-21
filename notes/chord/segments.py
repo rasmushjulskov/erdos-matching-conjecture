@@ -49,7 +49,7 @@ class Segment:
             b, B, change = at_x(x, self.other)
             bt, Bt, _ = at_x(x, self.other-1)
         elif self.variable == 'y':
-            assert self.center+self.radius <= Q(1, 3) and self.other >= 4
+            assert self.center+self.radius <= Q(1, 3) and self.other >= 3
             k = self.other
             x, y = const(Q(1, k-1)), t
             b, B = at_y(y, k), at_y(y, k-1)

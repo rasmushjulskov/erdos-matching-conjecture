@@ -1,0 +1,229 @@
+\section{A uniform bound on the first projection}\label{sec:pencil}
+
+We give a shorter alternative to the high-variance part of the calculation.
+This result uses the whole equality line and only one of the three
+smaller two-layer inequalities. Its certificate consists of the 60
+integers in Table~\ref{tab:pencil}. The matrices have order at most four.
+
+\begin{proposition}\label{prop:pencil}
+For \(k,r\ge3\), assume \(\LS(k-1,r)\). Every pair on the
+trimmed score line of \eqref{eq:score}, allowing fractional weight
+as in Section~\ref{sec:intro}, satisfies
+\(v<11v_*/10\).
+\end{proposition}
+
+\begin{proof}
+Use the notation of \eqref{eq:T} and \eqref{eq:UJ}, with \(m=k-1\).
+The estimates of Lemma~\ref{lem:off} used below are \(U\ge0\)
+and \(1-F-h+\rho J\ge0\) on \(G=1\). They use only the indicated
+premise. We also know \(e_*\le e\le1\) by
+Corollary~\ref{cor:linkmass}. Put \(z=(e-e_*)/(1-e_*)\).
+
+\paragraph{The four observations.}
+On the upper layer let
+\[
+ W=\hH,\qquad D_0=1-G,\qquad
+ Z=(T/b,V)^\top,\qquad Q=\calD Z .
+\]
+The three nonnegative weights \(W,D_0,V\) sum to one.
+The first coordinate of \(Q\) is \(U-u\) and
+\(J=bQ_1-AQ_2\). The other two observations are \(L\) and 1.
+The boundary inequality we need is
+\begin{equation}\label{eq:smallboundary}
+ 0\le \E\big[L(WU-\rho(A-T)J/b)\big]-hv .
+\end{equation}
+Indeed, writing \(R=L-xc_i\) as in \eqref{eq:boundary},
+the left side of that identity equals
+\((1-xy)\E[WUL]+xy\E[PU]\). Hence the right side of
+\eqref{eq:smallboundary} is \((1-x-xy)\E[PU]/(1-xy)\).
+Here \(x\le1/2\) and \(y\le1/3\).
+Writing \(A-T=AD_0-BW\), the integrand in \eqref{eq:smallboundary}
+becomes \(L(W(u+d_W^\top Q)+D_0 d_D^\top Q)\), for
+\[
+ d_W=(1+\rho B,-\rho AB/b)^\top,\qquad
+ d_D=(-\rho A,\rho A^2/b)^\top,\qquad d_V=0 .
+\]
+
+\paragraph{Two spectral tests.}
+Let \(I\) be the Gram matrix of the first projections of \(Z\), and put
+\(N_1=\E[ZQ^\top]\), \(N_2=\E[QQ^\top]\).
+Thus \(N_1\) is symmetric, \(I_{11}=v\), and
+\(\E[LZ]=\E[LQ]=I(1,0)^\top\). With
+\[
+ C=\begin{pmatrix}A/b&B/b\\1&-1\end{pmatrix}
+ \begin{pmatrix}g(1-g)&h(1-g)\\h(1-g)&\ell h(1-h)\end{pmatrix}
+ \begin{pmatrix}A/b&1\\B/b&-1\end{pmatrix},
+\]
+the lower and square tests from \eqref{eq:band} give
+\begin{align*}
+ & N_1-I+c(C-I)\succeq0,\\
+ & I-N_2+(cd_0-c)(N_1-I)+c^2d_0(C-I)\succeq0 .
+\end{align*}
+These follow equally at \(k=3\) since the multipliers still satisfy
+\eqref{eq:band}. If \(P_0\succeq0\) and
+\(M=(c-cd_0)P_0-Z_0\succeq0\), take traces against \(M,P_0\),
+respectively. This yields
+\begin{equation}\label{eq:pencilband}
+ \tr(P_0N_2+Z_0N_1)\le
+ \tr\big(((1-c^2)P_0+(1+c)Z_0)I+(c^2P_0-cZ_0)C\big).
+\end{equation}
+
+\begin{table}[htbp]\centering
+\caption{Each row specifies \((a_0+2xa_1+3ya_2+ea_3)/2000\).
+A blank coefficient is zero.}\label{tab:pencil}
+\begin{tabular}{crrrr@{\quad\quad}crrrr}
+\toprule
+ & \(a_0\)&\(a_1\)&\(a_2\)&\(a_3\)& &\(a_0\)&\(a_1\)&\(a_2\)&\(a_3\)\\
+\midrule
+\(l\)&735&202&-1105&6284 & \(g_0\)&1349&230&100&330\\
+\(t_1\)&271&173&1078&-6365 & \(g_1\)&25&-741&116&-10\\
+\(t_2\)&-105&-146&323&-338 & \(\beta\)&1779&1114&219&317\\
+\(p_{11}\)&726&-18&-980&6446 & \(\gamma\)&1&2735&0&0\\
+\(p_{12}\)&115&-240&-245&334 & \(c_0\)&3627&194&245&\\
+\(p_{22}\)&133&636&68&-90 & \(c_1\)&4411&821&131&\\
+\(j_0\)&1344&730&-2&-52 & \(f_0\)&37&264&-22&\\
+\(j_1\)&125&-124&-206&119 & \(f_1\)&10&382&1&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Completing the squares.}
+Use Table~\ref{tab:pencil} and write \(P_0=(p_{ij})\) symmetrically,
+\(t=(t_1,t_2)^\top\), \(c_D=c_0+z(c_1-c_0)\),
+\(c_V=f_0+z(f_1-f_0)\). For \(Z_0=(z_{ij})\) symmetric put
+\[
+ z_{11}=-2bg_0,\quad
+ z_{12}=-(1-c)p_{12}-\frac{t_2+j_1-Bj_0}{1+c},\quad
+ z_{22}=-(1-c)p_{22}.
+\]
+Define
+\begin{align*}
+ r_0&=z_{12}+Bg_0+bg_1-(\beta+\rho b\gamma)/2, &
+ r_1&=Bg_1+(\rho A\gamma+z_{22})/2,\\
+ b_D&=(j_0+u/2,g_0,g_1)^\top, &
+ b_V&=(j_1+u/2,r_0,r_1)^\top.
+\end{align*}
+For \(s=W,D,V\) form the matrices
+\[
+ H_s=\begin{pmatrix}l&(t-d_s/2)^\top\\t-d_s/2&P_0\end{pmatrix},
+ \qquad H_s^+=\begin{pmatrix}H_s&b_s\\b_s^\top&c_s\end{pmatrix}
+ \quad(s=D,V).
+\]
+We check below that \(M,H_W,H_D^+,H_V^+\) are positive definite,
+so in particular \(P_0\succ0\). Also \(\beta,\gamma>0\).
+
+Add to \eqref{eq:smallboundary} the three expected quadratic forms
+for \(H_W,H_D^+,H_V^+\) on \((L,Q)\) or \((L,Q,1)\), weighted by
+\(W,D_0,V\), respectively. Add also
+\(\beta\E[VU]+\gamma\E[V(1-F-h+\rho J)]\), which is nonnegative.
+All \(LQ\) terms with nonconstant weights cancel. The terms
+\(uL(W+D_0+V)\) integrate to zero. Since
+\(D_0=1-bZ_1-BZ_2\) and \(V=Z_2\), the result is
+\begin{align*}
+ 0\le{}&(l-h)v+2(t_1-bj_0)I_{11}
+      +2(t_2+j_1-Bj_0)I_{12}+\tr(P_0N_2+Z_0N_1)\\
+ &+(1-g)c_D+e c_V+\beta u e+\gamma(1-F-h)e .
+\end{align*}
+For example the coefficient of \((N_1)_{12}\) is
+\(-2Bg_0-2bg_1+2r_0+\beta+\rho b\gamma=2z_{12}\).
+Using \eqref{eq:pencilband} eliminates \(I_{12},I_{22}\) and gives
+\[
+ \eta v\le \tr((c^2P_0-cZ_0)C)+(1-g)c_D+e c_V+
+                  \beta u e+\gamma(1-F-h)e=:\Psi,
+\]
+where \(\eta=h-l-(1-c^2)p_{11}-(1+c)z_{11}-2(t_1-bj_0)\).
+We finish by checking \(\eta>0\) and \((11/10)v_*\eta-\Psi>0\).
+
+\paragraph{Arithmetic.}
+The matrices and \(\beta,\gamma,\eta\) are affine in \(z\).
+At both endpoints check the three scalars and all leading principal
+minors, giving \(2(3+2+3+4+4)=32\) signs.
+The last difference is cubic or lower in \(z\).
+Take its values at \(0,1/3,2/3,1\), recover the cubic, and require
+positive Bernstein coefficients on both halves of \([0,1]\).
+The shared endpoint leaves seven further signs.
+The formula for the star simplifies to
+\[
+ v_*=\frac{(1+x-2xy)(1-y)(1-Bxy)^2}
+             {(1+x)(1-xy)(1-y+by)^2}.
+\]
+The file \code{exact/pencil.py} checks the resulting 39 signs
+by rational arithmetic at \(3\le k\le24,\ 3\le r\le23\).
+For a varying reciprocal use the unit variable \(24x\) or \(24y\),
+or both together. Use the same input enclosures as in
+Appendix~\ref{sec:integer} at total degree six. Change the polynomial part
+to the Bernstein basis of degree six in each variable and subtract
+the error radius from the smallest coefficient. Indeed the coefficient
+at index \(j\) for the monomial of degree \(i\) is
+\(\binom ji/\binom6i\), with products of these factors in two
+variables. Thus the check takes 462 points, 43 intervals and one
+square. All 19,734 lower bounds exceed \(10^{-6}\).
+\end{proof}
+
+As a separate check, \code{identities/contract.py} expands this
+identity over the rational function field in the original moment
+coordinates. It uses 40 entries from nine blocks on 27 columns.
+The only surviving monomials are \(1,e,e^2,e^3,v,ev\).
+The multiplier of the first insertion equality is \(x/(1-xy)\)
+and the multiplier of the first priced boundary entry is
+\((1-x-xy)/(1-xy)\). The calculation permits multipliers that depend
+on the actual value of \(e\).
+
+The formal reduction in \code{PencilPrice} uses the order
+\(Q_1,Q_2,L,1\), omitting the last coordinate for \(W\). This
+shares the first two leading minors of \(P_0\) among the three
+matrices. For a block
+\(\left(\begin{smallmatrix}P_0&R\\R^\top&S\end{smallmatrix}\right)\)
+the remaining tests use the Schur complement multiplied by
+\(\det P_0\). In order four its determinant equals \(\det P_0\)
+times the full determinant. Thus only \(2(3+2+2+1+2+2)+7=31\)
+scalar signs are needed. The external check
+\code{exact/pencil\_lean.py} repeats the calculation in this order,
+reading the 60 integers from \code{PencilTable}.
+
+The formal arithmetic program \code{PencilProgram} evaluates these
+31 expressions over several choices of arithmetic. The connection to
+the displayed real expressions is proved in \code{PencilConnect}.
+For example, on the finite grid \code{PencilGrid} proves all
+\(462\cdot31=14{,}322\) signs in the kernel. It uses fractions
+\((a-b)/d\) with natural components. An uncertified division produces
+a zero denominator which propagates through the calculation and
+prevents a positive result.
+
+For the 43 strips, \code{PencilStrips} checks 55 intervals. Write
+the varying reciprocal as \((i+t)/j\) with \(|t|\le1\). Use
+\((i,j)=(1,48)\) except at fixed ranks \(r=3\) and \(13\le r\le23\),
+where the two choices are \((1,96),(3,96)\). The arithmetic uses
+three powers of \(t\), with an interval for the last coefficient.
+For \(A=a+tu\) and \(B=b+tv\), the recursions are
+\[
+ AB=ab+t(av+uB),\qquad A/B=a/b+t\bigl(u-(a/b)v\bigr)/B.
+\]
+At the last level, substitute \([-1,1]\) for \(t\). Centers and
+radii are multiples of \(2^{-96}\). Every division checks a strictly
+positive lower denominator bound. The real identities and the
+rounding bounds are proved in the kernel.
+
+For \(m,r\ge24\), \code{PencilCorner} uses the logarithm and
+divided logarithm truncated at summation index eight, the exponential through
+degree eighteen, and the relative exponential through degree four.
+Each of the four errors is at most \(2^{-31}\), independently.
+Indeed the logarithms use the tails from Appendix~\ref{sec:integer}
+starting at index nine, and the exponential errors are bounded by
+\(2\cdot2^{19}/19!\) and \(200^{-5}/(1-1/200)\), respectively.
+Here \(|\log D|\le2\) by \(1/D\le3+1/(r-1)\) and \(D\le1\).
+
+Nest two copies of the arithmetic above, each with a remainder
+at order two. In units of \(1/192\), take the rectangles
+\[
+ [0,1]\times[0,2],\quad [1,2]\times[0,2],\quad
+ [0,2]\times[2,4],\quad [0,2]\times[4,8],\quad
+ [2,4]\times[0,8],
+\]
+and the two halves of \([4,8]\times[0,8]\) cut at \(y=4\)
+in these units. The kernel checks the 31 signs on all seven
+rectangles and the inclusion of the entire square.
+Thus \code{PencilComplete} proves Proposition~\ref{prop:pencil}
+with no numerical assumptions. Combined with Appendix~\ref{sec:tri},
+this removes the 810 high-variance pieces and leaves 6,061 pieces
+in the other six regions.

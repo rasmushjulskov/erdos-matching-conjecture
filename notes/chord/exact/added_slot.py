@@ -83,6 +83,6 @@ if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Assertions required')
     top = 36
-    total = sum(test(r,d,ab) for r in range(3,top+1) for d in range(3,r+1)
+    total = sum(test(r,d,ab) for r in range(3,top+1) for d in range(1,r+1)
                 for ab in ('gg','gh','hh'))
-    print('PASS added-slot Gram entries',total,'for 3 <= d <= r <=',top)
+    print('PASS added-slot Gram entries',total,'for 1 <= d <= r <=',top)

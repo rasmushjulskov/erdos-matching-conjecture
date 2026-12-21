@@ -124,6 +124,21 @@ def main() -> int:
             continue
         raise AssertionError(f"Failed to reject forbidden sample: {sample!r}")
 
+    for name in lex.REVIEWED:
+        raw = (lex.ROOT / name).read_bytes()
+        lex.check_source(name, raw)
+        for path, data in [
+            ("different.lean", raw), (name, raw + b"\n"),
+            (name, raw + b"elab \"new\" : tactic => pure ()\n"),
+            (name, raw + b"theorem bypass : False := by sorry\n"),
+            (name, b"example : True := by trivial\n"),
+        ]:
+            try:
+                lex.check_source(path, data)
+            except ValueError:
+                continue
+            raise AssertionError(f"Failed to enforce pinned review of {name}")
+
     for sample in CLEAN:
         out = lex.check_source("Example.lean", sample.encode("utf-8"))
         if len(out) != len(sample) or out.count("\n") != sample.count("\n"):

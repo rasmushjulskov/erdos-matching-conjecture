@@ -1,0 +1,29 @@
+Generator. Each line gives the name, grid size, rank pieces, trials, margin and elapsed seconds.
+three low 21 228 260 1.75981334e-06 660.97
+three high 21 8 8 0.00179441195 676.44
+three middle 21 42 43 0.000131866001 708.87
+three far 21 51 54 0.000160005516 744.8
+three small 21 8 8 1.85647498e-06 787.3
+three medium 21 2 2 4.20667469e-05 833.59
+three large 21 2 2 1.11805853e-05 910.46
+
+checked flint low 21 228 margin x 10^15 1759813327
+checked flint high 21 8 margin x 10^15 1794411954727
+checked flint middle 21 42 margin x 10^15 131866000959
+checked flint far 21 51 margin x 10^15 160005516158
+checked flint small 21 8 margin x 10^15 1856474882
+checked flint medium 21 2 margin x 10^15 42066746895
+checked flint large 21 2 margin x 10^15 11180585102
+PASS flint low,high,middle,far,small,medium,large 488 three-row signs and coverage in 35.0 seconds
+
+checked integer low 21 228 margin x 10^15 1760206153
+checked integer high 21 8 margin x 10^15 1794411954727
+checked integer middle 21 42 margin x 10^15 131866153885
+checked integer far 21 51 margin x 10^15 160005516158
+checked integer small 21 8 margin x 10^15 1856474882
+checked integer medium 21 2 margin x 10^15 42066746895
+checked integer large 21 2 margin x 10^15 11180606238
+PASS integer low,high,middle,far,small,medium,large 488 three-row signs and coverage in 55.9 seconds
+
+ecbc2b3398fceaec1bca5ba7fe722b9efbd88275ec8650e2bf0222a52d774e92  finite-matching-three.zip
+29873c3f8cb8942e2be530e9b80c991cf7b5bb8a8df7d090b54b6689d15c9195  TRIPLES.sha256

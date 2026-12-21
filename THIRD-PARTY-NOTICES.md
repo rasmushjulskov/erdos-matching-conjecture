@@ -17,16 +17,16 @@ license terms:
 
 ## 1. Spectral filtration and projection Lean modules (`src/EMC/`)
 
-The 12 unchanged Lean 4 modules shipped under `src/EMC/` (`Basic`,
+The 13 unchanged Lean 4 modules shipped under `src/EMC/` (`Basic`,
 `SpectralCore`, `MomentsCount`, `SwapAvg`, `SpectralK`, `CertificateDefs`,
 `SpectralRatio`, `SpectralMixed`, `MomentsProj`, `SpectralResidual`,
-`SpectralProj`, `MomentsCompare`) originate from
+`SpectralProj`, `MomentsCompare`, `Moments`) originate from
 [wispiANt/lean-proofs](https://github.com/wispiANt/lean-proofs/tree/028de0c3269198abdcb8d6b70db9da5092fbee82/erdos-matching-three)
 at commit `028de0c3269198abdcb8d6b70db9da5092fbee82`, licensed under the
 **Apache License 2.0**. Their verbatim license text and upstream per-file
 SHA-256 provenance manifest are preserved in [src/EMC/LICENSE](src/EMC/LICENSE)
 and [src/EMC/origin.json](src/EMC/origin.json) (the manifest records the full
-upstream module table; only the 12 modules listed above and pinned in
+upstream module table; only the 13 modules listed above and pinned in
 `meta/lean-closure.json` are shipped here).
 
 ## 2. Formal Conjectures statement definitions (`verification/MatchingSpec.lean`, `src/Erdos1020General/Definitions.lean`)
@@ -41,7 +41,10 @@ originally at `9097e2f90e66d2f6244209cb1c07f7120d17ec53` in `Definitions.lean`),
 Copyright The Formal Conjectures Authors, licensed under the **Apache License
 2.0**. The verbatim license text is preserved in
 [verification/licenses/Apache-2.0.txt](verification/licenses/Apache-2.0.txt).
-The open conjecture is never imported as an axiom or `sorry`.
+The mathematical proof never imports the conjecture as an axiom. The
+[statement comparison](notes/chord/upstream/Statement.lean) reads the
+upstream proposition in a separate environment and copies only its type
+alongside the three definitions.
 
 ## 3. PalomarTemplate dependency lockfile & harness pattern (`verification/`)
 
@@ -56,14 +59,17 @@ This repository is not submitted to or endorsed by the Palomar Registry.
 
 ## 4. Mathematical prior art (attribution)
 
-No claim of priority is made for prior reductions or settled regimes:
+The [related work](README.md#related-work) and
+[manuscript bibliography](notes/chord/paper/references.tex) give the sources
+and parameter ranges. No claim of priority is made.
 - **Two-layer inequality `LS(k, r)` and its implication for EMC:** Javi López
   ([Javilop/erdos-1020-five-sets](https://github.com/Javilop/erdos-1020-five-sets),
   [Javilop/erdos-1020-six-sets](https://github.com/Javilop/erdos-1020-six-sets))
   and Open Math Agents
-  ([lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents)).
-- **Disjoint averaging, reassignment, and entropy methods:** Iarovikova et al.
-  (`arXiv:2612.23446`) and Ling (`arXiv:2612.27190`).
+  ([Ladder reduction](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos1020.erdos_1020.R1.H2.R1.H2.R3.H3.R1.lean)).
+- Disjoint averaging, reassignment and estimates on exterior families draw on
+  [Iarovikova et al.](https://arxiv.org/abs/2612.23446) and
+  [Ling](https://arxiv.org/abs/2612.27190).
 - **Classical and finite-rank EMC literature:** Erdős–Gallai (1959),
   Erdős–Ko–Rado (1961), Erdős (1965), Kleitman (1968),
   Bollobás–Daykin–Erdős (1976), Frankl (2013, 2017), Frankl–Kupavskii

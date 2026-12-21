@@ -199,6 +199,23 @@ For a sample disjoint from \(X\) replace this by \(S_l/s-P_l(X)\).
 When taking the disjoint covariance, terms with no local factors
 drop out, so division by \(\rho\) cancels without a pole at \(x=0\).
 
+Here is a second way to obtain the coefficients, used in the
+independent reconstruction. Let \(D_p(S)\) sum the products of
+the indicated powers over ordered distinct labels of \(S\).
+With \(p^{(j,a)}\) denoting addition of \(a\) to its \(j\)-th
+exponent, we have
+\[
+ P_a(S)D_p(S)=D_{(a,p)}(S)+\sum_{j=1}^{|p|}D_{p^{(j,a)}}(S).
+\]
+The free label is either new or coincides with exactly one old
+label. Apply this identity successively to turn a product of local
+powers into distinct sums. For each such sum of length \(j\),
+take its population version multiplied by \((l)_j/(M)_j\).
+Now solve the same identity for \(D_{(a,p)}\), reducing its length
+by one at every step. This recovers the answer using only population
+powers. The procedure is valid also when the sample is too small
+for one of the distinct sums.
+
 For insertion into \(Y\) use \(P_j(X)=P_j(Y)+c_i^j\), with \(i\)
 uniform off \(Y\). Thus the conditional mean of \(c_i^j\) is
 \((S_j/s-P_j(Y))/(mr)\). For deletion from \(X\), use the reverse

@@ -1,0 +1,359 @@
+\section{A scalar proof for the far region}\label{sec:farshort}
+
+The comparison below applies to 758 entries of the full numerical
+list. If the three points \(r=3,\ m=4,5,6\) are counted separately,
+the remaining number is 755.
+The direct computation still checks all 6,061 entries. We compare two
+estimates for the same mixed moment. We keep the entire link through
+the last label in the lower estimate. In the upper estimate we
+complete a square on the missing rows so that the first variance
+cancels. A covariance between the two lower sections is important
+at the smaller matching sizes.
+
+\begin{proposition}\label{prop:farshort}
+Use the trimmed line \eqref{eq:score}, assume \(g<1\) and
+\(\LS(m,r)\), and let \(r\ge3\). Then \(e<e_*+3/10\) throughout
+the following ranges.
+\[
+\begin{array}{c|rrrrc}
+m&4&5&6&7&\ge8\\ \hline
+\text{largest rank}&6&8&15&48&\text{unbounded}
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+Use \eqref{eq:T} and \eqref{eq:UJ}, and abbreviate
+\[
+ R=1-y,\quad d=1-xy,\quad n_0=1+xR,\quad c=\frac{xR}{1-2xy},
+ \quad \nu=1-e,\quad \zeta=\frac{\delta}{\rho b}.
+\]
+Thus \(h=a\nu,\ 1-g=b\nu,\ u=-\zeta\nu\) and
+\(0<\nu\le1\). Let \(W=\widehat H,\ V=G-W\) and
+\(\mathcal D=(\E-K)/\rho\). Write
+\[
+ U=u+L+\mathcal R,\qquad
+ D_2=\Var(T)/b^2-v,\qquad M=\E WU,\quad P_1=\E VU.
+\]
+Let \(J_V=\mathcal D V,\ j^2=\E J_V^2,\ Z=(T-A)L/b-v\) and
+\(\pi=y n_0 a(1-h)\). In particular \(\E Z=0\).
+The three quantities \(D_2,M,P_1\) are nonnegative.
+By Lemma~\ref{lem:spectra} the multipliers of \(\mathcal D\)
+above degree one lie in \([-c,cx]\). The squared norm of deletion
+averaging on centred functions is at most \(Rd=1-y n_0\).
+Consequently \(S_0=\E WV=h-\E W^2\ge\nu\pi\).
+Expanding \(V^2,T^2\) gives
+\begin{equation}\label{eq:fartotal}
+\begin{aligned}
+ \Var V &=e\nu-S_0,\qquad
+ b^2(v+D_2)=(ab+\delta^2 e)\nu-B^2S_0,\\
+ \E\mathcal R^2&\le x^2D_2,\qquad
+ M+AP_1=\E TU\le b(v+x^2D_2)+\mu u .
+\end{aligned}
+\end{equation}
+
+\paragraph{The square on missing rows.}
+Put \(q=(B+Ae/(1+\rho))/b\). We claim
+\begin{equation}\label{eq:farupper}
+\begin{split}
+ q\big(M+(1+B)P_1-bq\nu-(1+Be)u-B\E V\mathcal R\big)
+ +\frac{x A}{n_0}\E J_V Z
+ \le \frac{x^2D_2+u^2}{4}.
+\end{split}
+\end{equation}
+Indeed, use \(L-xc_i=dL+xy(L-rc_i)\) and
+\(J=b(U-u)-A J_V\) in \eqref{eq:boundary}. The result is
+\[
+ \E[(1-W+\rho(1-T))LU]
+ =(1+\rho)bqv-\frac{1-x-xy}{d}\E PU-\rho A\E J_V Z .
+\]
+Here \(P\) is the nonnegative boundary weight of
+Section~\ref{sec:restrictions}. After division by \(1+\rho\),
+the coefficient of \(LU\) is \(1-G+(1+\rho B)V/(1+\rho)\),
+which lies in \([0,1]\). On \(G=0\) use
+\[
+ LU\ge-q(L+U)-q^2-(L-U)^2/4,
+\]
+by squaring \(L+U+2q\). On \(G=1\) use \(LU\ge-(L-U)^2/4\).
+The identity
+\[
+ -\E[(1-G)(L+U)]=bv+M+(1+B)P_1-(1+Be)u-B\E V\mathcal R
+\]
+follows from \(G=T+BV\). The terms \(bqv\) cancel, proving
+\eqref{eq:farupper} since \(\rho/(1+\rho)=x/n_0\).
+
+We record two bounds for the mixed terms. Set \(c_\pm=c(1\pm x)/2\).
+On degrees at least two the norm of \(\mathcal D+c_- I\) is at
+most \(c_+\). Apply this to \((T-\mu)/b-L\) and pair with \(V-e\).
+Use \(\E V(T-\mu)=B S_0-\delta e\nu\) and
+\(\E VL=P_1-eu-\E V\mathcal R\). For any \(t_0>0\),
+\begin{equation}\label{eq:farmixed}
+\begin{split}
+ (1+c_-)\E V\mathcal R
+ &\le \frac{c_+}{2}\big(t_0\nu(e-\pi)+D_2/t_0\big)\\
+ &\quad + c_-\big((\zeta+\delta/b)e\nu+P_1-(B/b)\nu\pi\big).
+\end{split}
+\end{equation}
+For the second bound put \(C=2A-1\) and \(K_e=h+Ce\).
+Here \(0<C<a\), also checked in the scalar tests below.
+We have \((T-A)^2=A^2(1-G)+B^2W^2\).
+Use \(W^2\le W\) and weighted Cauchy on
+\(bv=\E(W+AV)L\) to obtain
+\[
+ b^2(\E Z^2+v^2)\le A^2v-C\E WL^2-A^2\E VL^2
+               \le A^2v-Cb^2v^2/K_e .
+\]
+In particular \(\E Z^2\le A^4K_e/(4b^4(C+K_e))\).
+
+\paragraph{The full link.}
+Work off the largest ordinary label \(N\).
+Write primes on the averaging operators in this population.
+Let \(G_0,H_0\) be the restrictions avoiding \(N\), let
+\(M_N(Y)=G(Y+N)\), \(F_1(D)=H(D+N)\), and put
+\[
+ f=\widehat{F_1},\quad p=\E F_1,\quad h_0=\E H_0=n_0h-xRp,
+ \quad \Delta=M_N-H_0 .
+\]
+By shifting and insertion \(0\le f\le H_0\le M_N\) and
+\(0\le p\le h\). Define \(U_N(Y)=U(Y+N)\), and let \(Z_H(Y)\)
+be the average of \(U\) on extensions of \(Y\).
+On \(H_0(Y)>0\) one has
+\begin{equation}\label{eq:farlink}
+ U_N(Y)\ge \frac B{\rho b} K'_{t,t}\Delta(Y).
+\end{equation}
+To see this apply \(\LS(m,r)\) on the complement of \(Y+N\),
+with lower layer the entire link \(M_N\). Every one-point extension
+there is in \(G\) by shifting from \(N\). A forbidden partition
+would give a partition with the lower row \(Y\) on adjoining
+\(N\) to its link row. The resulting score bound improves the
+ordinary one by \(B K'_{t,t}\Delta(Y)\).
+
+A disjoint upper row off \(Y\) contains \(N\) with probability
+\(x\), and its test value in that section is
+\((1-BR)H_0+BRf+A\Delta\). Thus \eqref{eq:farlink} gives
+\[
+ Z_H\ge (1-x/B)U_N+(d/b)\big[A-K'_{t,t}((1-BR)H_0+BRf)\big]
+ \qquad(H_0>0).
+\]
+Write \(C_{00}=\ip{H_0}{K'_{t,t}H_0},\
+C_{01}=\ip{f}{K'_{t,t}H_0}\).
+By \eqref{eq:offY}, applied to \(D+N\),
+\(\E H_0U_N\ge\E F_1(D)Z_H(D+N)\ge(d/b)(Ap-C_{01})\).
+The first inequality uses \(f\le H_0\) and \(U_N\ge0\) on its
+support. Average the previous display against \(H_0\), including
+also the rows through \(N\), to find
+\[
+ M=\E H Z_H\ge\frac d{b n_0}
+ \big[A(h_0+s_0p)-(1-BR)C_{00}-(BR+s_0)C_{01}\big],
+ \qquad s_0=n_0-x/B.
+\]
+Deleting once from each of two disjoint upper rows and conditioning
+on \(N\) gives
+\(n_0\E W K W=(1-xR)C_{00}+2xR C_{01}\).
+
+\paragraph{A covariance correction.}
+Set \(\chi=h_0p-C_{01}\). First, \(\chi\ge0\).
+Indeed \(f\) decreases and \(K'_{t,t}H_0\) increases under
+coordinatewise increase of the ordered labels. Two decreasing
+functions on a uniform layer have nonnegative covariance. Condition
+on the largest element, apply induction to the remaining sample,
+and use the one-variable covariance inequality on the conditional
+means. These means decrease since one can couple samples on nested
+initial segments by a common random ordering, replacing a removed
+maximal label by a smaller one if necessary.
+
+For a sharper estimate put
+\[
+ H_c=1-\rho A/B,\quad
+ T_c=A G_0+B\widehat H_0+\rho A\widehat\Delta,\quad
+ U_c=(A-K'_{t,r}T_c)/(\rho b).
+\]
+Here \(H_c\ge0\) since \(B\ge x\) and \(d\ge1-x\).
+Deleting from a disjoint row preserves the disjoint law, so
+\(U_c=U_N-(A/b)K'_{t,t}\Delta\ge H_c U_N\) on \(H_0>0\).
+It follows that \(\rho b\ip f{U_c}\ge x H_c(Ap-C_{01})\).
+Also
+\[
+ Q=\E T_c-A=h_0+A(1+\rho)(g-h_0)-A,
+\]
+by \(\E G_0=g+\rho(g-\E M_N)\).
+
+Take \(s=4/5,\ \lambda=7/10,\ \phi=(1-x)/(2\lambda)\) and
+\(T'=T_c-s\widehat H_0+\phi\widehat f\).
+An upper bound \(\mathcal V\) for its variance is the variance
+of the following law.
+\[
+\begin{array}{c|cccc}
+\text{mass}&1-g&g-h_0&h_0-p&p\\ \hline
+\text{value}&0&A(1+\rho)&1-s&1-s+\phi
+\end{array}
+\]
+To prove it, delete twice off \(N\), giving \(X\supset Y\supset D\).
+Use one uniform threshold for \(H_0(Y),F_1(D)\) to give indicators
+\(I_0,I_1\) with \(I_1\le I_0\le M_N(Y)\le G_0(X)\).
+The random variable
+\[
+ A G_0(X)+(B-s)I_0+\rho A(M_N(Y)-I_0)+\phi I_1
+\]
+has conditional expectation \(T'(X)\). Its mean agrees with the
+table and its second moment differs from that in the table by
+\(-A^2\rho(1+\rho)(g-\E M_N)\le0\), by shifting. Apply Jensen.
+
+For centred \(l\) on the off-label \(t\)-sets, Lemma~\ref{lem:spectra}
+gives
+\[
+ \frac{\|(K'_{t,r})^*l\|^2}{\sigma^2}
+ \le x\|l\|^2-(1-x)\frac{\ip l{K'_{t,t}l}}{\rho R},
+ \qquad \sigma^2=\frac{x^2R}{d(1-2xy)} .
+\]
+There is equality in degree one. In higher degrees the multiplier
+on the left is at most \((r-2)(r-1)/((mr-2)(mr-3))\le x^2\),
+while on the right it is at least \(x-(1-x)x=x^2\).
+Set \(\chi_f=p^2-\ip f{K'_{t,t}f}\). Apply the last display to
+\(l=f-p\), then use a square and \(\Var f\le p(1-p)\). This yields
+\[
+ 2\lambda\ip f{(\E-K'_{t,r})T'}
+ \le \rho R x p(1-p)+(1-x)\chi_f+
+      \frac{\lambda^2 x}{1-2xy}\mathcal V .
+\]
+The inner product is
+\(\rho b\ip f{U_c}+pQ-s\chi+\phi\chi_f\).
+The terms with \(\chi_f\) cancel, leaving
+\begin{equation}\label{eq:farchi}
+ \chi\ge\chi_*=
+ \frac{2\lambda p[Q+xH_c(A-h_0)]-\rho R x p(1-p)
+              -\lambda^2 x\mathcal V/(1-2xy)}
+      {2\lambda(s-xH_c)} .
+\end{equation}
+
+\paragraph{The lower estimate.}
+For a chosen \(0\le w\le1\) use \(\chi\ge w\chi_*\).
+Put
+\[
+ \theta=\frac{1-BR}{1-xR},\quad \xi=x\theta,\quad
+ \beta=BR+s_0-2xR\theta=(1-x/B)\left(1+\frac{RB n_0}{1-xR}\right),
+\]
+\[
+ F_0=Ah-\theta h^2+
+ \frac{A(1-x/B)p-\beta(ph_0-w\chi_*)}{n_0}.
+\]
+Eliminating \(C_{00}\) gives
+\(M\ge(d/b)[F_0+\theta(h^2-\E W K W)]\).
+On inserting \(W=T-AV\) we get
+\[
+ \frac{h^2-\E W K W}{\rho}
+ = b[M-AP_1-u(h-Ae)]+A^2\E VJ_V .
+\]
+Every nonconstant multiplier \(\ell\) of \(\mathcal D\) satisfies
+\((1-\ell)(\ell+c)\ge0\). Thus
+\(\E VJ_V\ge(j^2-c\nu(e-\pi))/(1-c)\), and hence
+\begin{equation}\label{eq:farlower}
+ (1-\xi)M+\xi A P_1\ge
+ \frac d b F_0-\xi u(h-Ae)
+ +\frac{\xi A^2}{b}\frac{j^2-c\nu(e-\pi)}{1-c}.
+\end{equation}
+
+\paragraph{Reduction to endpoint signs.}
+Suppose \(e\ge e_0=e_*+3/10\). For a positive margin \(\gamma\) let
+\[
+ B_0=bq-(1+Be)\zeta+x\gamma,\quad
+ \eta=\frac{\theta A^2}{b(1-c)(1-\xi)},\quad
+ \mathcal N=\frac{A^4K_{e_0}}{4b^4(C+K_{e_0})}.
+\]
+The first test is positivity of
+\[
+ \frac{d F_0}{b\nu}+\xi\zeta(h-Ae)
+ -\frac{\xi A^2}{b}\frac{c(e-\pi)}{1-c}-(1-\xi)B_0 .
+\]
+Substitute \(p=a\nu l\) for \(0\le l\le1\).
+After cancelling \(\nu\) this is affine in \(e\) and quadratic
+in \(l\). For instance, subtract \(A(1+\rho)\) from all entries
+of the variance table. Its new mean and second moment are both
+multiples of \(\nu\). At \(e=e_0,1\) express the quadratic as
+\(a_0(1-l)^2+a_1l(1-l)+a_2l^2\) and check
+\(a_0,a_2>0\) and either \(a_1>0\) or \(a_1^2<4a_0a_2\).
+The value at 1 is taken after cancellation.
+Since \(2\xi<1\), \eqref{eq:farlower} gives
+\[
+ \nu B_0+x\eta j^2<M+AP_1\le M+P_1.
+\]
+Use \(S_0\ge\nu\pi\) in the variance identity in
+\eqref{eq:fartotal} and then the bound on \(M+AP_1\). We obtain
+\[
+ D_2<\nu T_0(e),\qquad
+ T_0(e)=\frac{(ab+\delta^2e-B^2\pi)/b-\mu\zeta-B_0}{b(1-x^2)} .
+\]
+Check \(T_0(12/25),T_0(1)<0\). Affinity forces \(e<12/25\).
+
+Choose \(t_0,d_0,p_0>0\) and put
+\[
+ \mathcal B=\frac B{1+c_-}\left[
+ \frac{c_+}{2}\left(t_0(e-\pi)+T_0(e)/t_0\right)
+ +c_-\left((\zeta+\delta/b)e-(B/b)\pi\right)\right].
+\]
+The last three tests, at both \(e_0\) and \(12/25\), are
+\begin{equation}\label{eq:farprices}
+\begin{aligned}
+ \mathcal B&<x(\gamma-d_0-p_0),\\
+ x^2T_0(e)+\nu\zeta^2&<4qxd_0,\\
+ (A/n_0)^2\mathcal N&<4\eta p_0 q^2\nu .
+\end{aligned}
+\end{equation}
+The first two interpolate by affinity. For the third, if
+\(L<q(s)^2(1-s)\) at both endpoints, with \(L>0\), fix
+\(z=q(e)>0\). At each endpoint
+\(z^3(1-s)>L(3z-2q(s))\), since
+\(z^3-(3z-2q(s))q(s)^2=(z-q(s))^2(z+2q(s))\).
+Interpolate this affine comparison and divide by \(z\) at \(s=e\).
+
+Now \eqref{eq:farmixed} gives
+\(B\E V\mathcal R\le\nu\mathcal B+BP_1\).
+As \(K_e\le K_{e_0}\), the bound on \(\E Z^2\) and Cauchy give
+\[
+ -(A/n_0)\E J_VZ\le q\eta j^2+q\nu p_0 .
+\]
+Substitute in \eqref{eq:farupper} and use the middle test in
+\eqref{eq:farprices}. After cancelling \(q\) and \(x\eta j^2\)
+against the strict lower estimate, we find
+\(x(\gamma-d_0-p_0)<\mathcal B\), a contradiction.
+
+\paragraph{Reproducing the signs.}
+The following choices were sufficient. All decimal values are exact.
+\[
+\begin{array}{c|ccc}
+m&w&\gamma&t_0\\\hline
+4&.10&.074&.49\\
+5&.25&.090&.57\\
+6&.70&.1035&.68\\
+7&1&.118&.75\\
+8&1&.137&.78\\
+9&1&.150&.77\\
+10&.90&.165&.77\\
+11,12,13&.90&.165&.78\\
+14,15&.90&.165&.79\\
+\ge16&0&.310&.75
+\end{array}
+\]
+For \(m\le15\) the program \code{readback/sectiontests.py} encloses \(y\)
+between reciprocal rank endpoints. At the two score endpoints
+it bounds the required \(d_0,p_0\) in the last two tests of
+\eqref{eq:farprices} and rounds each maximum strictly upwards
+to a positive multiple of \(10^{-6}\).
+The 587 intervals and these two integers for each are given in
+\code{SectionCells04} through \code{SectionCells15}.
+The verified checks in \code{SectionReviewed} include the
+interval coverage, \(0<C<a,\ 0<2\xi<1\) and \(0<e_0<12/25\).
+
+For \(m\ge16\) use \(d_0=.025,\ p_0=.165\).
+By \eqref{eq:delta}, \(0\le\zeta\le x\).
+In \eqref{eq:farprices} divide the first comparison by \(x\)
+using \(c/x=R/(1-2xy)\), and use
+\(x(T_0(e)+\nu)<4qd_0\) for the second. These expressions have
+no singularity at \(x=0\). As in Appendix~\ref{sec:pencil} we
+use interval polynomials. For ranks 3 through 23 check
+\(0\le x\le1/16\). For \(16\le m\le23\) check \(0\le y\le1/24\).
+One square \(0\le x,y\le1/24\) suffices for the remainder.
+The three computations are checked by the kernel in
+\code{SectionInfinity} and \code{SectionQuarter}. This proves
+all the signs used above.
+\end{proof}

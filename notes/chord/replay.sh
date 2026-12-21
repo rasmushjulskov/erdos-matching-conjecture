@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-export MKL_NUM_THREADS=1 LEAN_NUM_THREADS=1 LEAN_MEM_MB=4000
+export MKL_NUM_THREADS=1 LEAN_NUM_THREADS=1 LEAN_MEM_MB="${LEAN_MEM_MB:-12000}"
 if [[ -z "${PYTHON:-}" ]]; then
     PYTHON="$(command -v python3)"
     if [[ -x .venv/bin/python ]]; then PYTHON="$PWD/.venv/bin/python"; fi
