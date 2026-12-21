@@ -100,8 +100,21 @@ problem when the rank plus the number of colours is sufficiently large.
 For three forbidden disjoint sets see Bence-Muk \cite{bmfinite}
 and \cite{bmlarge}, and the all-rank formalization \cite{wispi}.
 For specific cases with four to seven forbidden sets see
-L\'opez \cite{lopezsix} and \cite{lopez}. These references describe
-related results, without a claim of priority.
+L\'opez \cite{lopezsix} and \cite{lopez}.
+
+Yang \cite[pp.~2--5, 9]{yang} claims a computer-assisted proof of
+the maximum and all equality cases for \(n\ge r\ge1\) and matching
+number at most \(s\), for each \(2\le s\le14\). Since \(k=s+1\) is the
+smallest forbidden matching size, the claims overlap for
+\(3\le k\le15\) at every rank. For \(r\ge3\), Yang studies the two
+adjacent ground-set sizes where the extremal construction changes
+from the clique to the star. Adding isolated points yields the
+clique bound for smaller ground sets, and a shadow inequality
+extends the star bound to larger ones. The endpoint arguments
+depend on \(s\) and include exact certificates. Our reduction uses
+the weighted inequality \eqref{eq:ls} on two layers of a
+\((kr-1)\)-set. We have not verified Yang's argument or computations.
+We make no claim of priority.
 
 \paragraph{Organization of the proof.}
 Induct on \(k+r\). Complementation settles \(k=2\), and a

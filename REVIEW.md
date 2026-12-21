@@ -12,6 +12,8 @@ $$
 
 Take all $r$-sets on $kr-1$ points, or all $r$-sets meeting a fixed set of $k-1$ points. For $k\ge3$ every maximizer is a construction attaining the maximum, up to relabeling. Both types qualify in a tie. For $k=2$ and $n=2r$, choose one set from each complementary pair. For $k=2$ and $n>2r$, every maximizer is a star.
 
+[Jiasheng Yang](https://doi.org/10.5281/zenodo.25443111) claims the bound and all equality cases for $2\le s\le14$, where $s=k-1$ is the largest allowed matching size. This gives $3\le k\le15$ at every rank. For $r\ge3$, compare Yang's two adjacent ground-set sizes with the two layers in step 2 below. We have not verified Yang's proof or calculations.
+
 ## Reading order
 
 1. **Check the quantifiers.** Compare [Theorem 1.1](notes/chord/paper/introduction.tex#L8) with [`Paper.matching_bound`](src/Erdos1020General/PaperStatements.lean#L14) and [Appendix B](notes/chord/paper/equality.tex) with [`Rigidity.classified`](src/Erdos1020General/PairAll.lean#L105). The [upstream comparison](notes/chord/upstream/Statement.lean#L77) covers $r\ge3$, $k>0$, $n\ge rk-1$. Inspect $k=1$ and $n=rk-1$ explicitly.

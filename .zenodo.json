@@ -54,6 +54,11 @@
       "identifier": "arXiv:2612.27190",
       "relation": "references",
       "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.5281/zenodo.25443111",
+      "relation": "references",
+      "scheme": "doi"
     }
   ],
   "language": "eng",
