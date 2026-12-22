@@ -181,7 +181,7 @@ so \(\abs z<1/200\). Use \(D'=d'\exp z\) and
 \]
 In the latter sum keep \(0\le j\le14\), with another tail of
 magnitude below \(2^{-90}\). The routine \code{tail\_check} in
-\code{corner.py} verifies these elementary estimates.
+\code{notes/chord/corner.py} verifies these elementary estimates.
 
 No bound on derivatives of the omitted tails is required.
 For any integer parameter pair in a rectangle, choose three
@@ -242,7 +242,7 @@ the final integer upper bound must be strictly negative.
 
 The first verification uses either the integer test or outward
 ball arithmetic for the entire product. The witness files allow
-a second run with no optimizer. The reader \code{standalone.py}
+a second run with no optimizer. The reader \code{notes/chord/standalone.py}
 reconstructs the system and all bounds from the region and the
 parameters. For points it uses integer factors and exact rational
 inputs, and for lines and rectangles the integer polynomial test.
@@ -254,7 +254,7 @@ set averages over the rationals, including fractional lower rows.
 \subsection{Checking the moment formulas}
 
 Since both arithmetic methods use the same moment generator, we
-also reconstruct the equations independently. In \code{identities/run.py}
+also reconstruct the equations independently. In \code{notes/chord/identities/run.py}
 we use the rational function field in six indeterminates
 \(m,r,b,B,b(k,t),b(m,t)\). The moment labels are formal variables
 over this field. Substitute \(x=1/m,\ y=1/r\) and
@@ -286,7 +286,7 @@ inequalities uses the preceding sections.
 
 \subsection{Coverage and reproducibility}
 
-The main replay uses the compact archive and \code{compact.sh}
+The main replay uses the compact archive and \code{notes/chord/compact.sh}
 with the \code{--direct} option. The instructions in
 \code{VERIFYING.md} specify the toolchain, input digests and commands.
 The search programs and the standard-library arithmetic of
@@ -363,7 +363,7 @@ the general implication of the coefficient sign test in
 \(v\). The files \code{CertAtlas} and \code{CertRegions} check
 coverage for the 6,383 saved domains and the split into seven moment
 regions. Here the files use rational endpoints translated to Lean
-literals by \code{exact/domains.py}. The one-dimensional check uses
+literals by \code{notes/chord/exact/domains.py}. The one-dimensional check uses
 integer multiplication and consecutive denominator ranges. A
 sequence of horizontal and vertical cuts reconstructs the rectangle
 arrangement. The file \code{CertWindow} reduces the six bounds
@@ -478,7 +478,7 @@ For the three populations \(N,N-r,N-m\) the largest numbers of
 specified points used are respectively \(8,4,4\), while the minimum
 population sizes are \(8,5,6\).
 
-The symbolic check in \code{identities/run.py} covers 126,165 row
+The symbolic check in \code{notes/chord/identities/run.py} covers 126,165 row
 positions across 35 variants, including the absolute bounds in their
 respective orders. It checks divisors before cancellation.
 Substitute \(m=2+u\), \(r=3+v\), where \(u,v\ge0\), and write each
@@ -594,7 +594,7 @@ a contradiction. The reduction from acceptance is checked by the
 kernel. Executing the individual tests requires a separate
 computation.
 
-The comparison in \code{upstream/Statement.lean} copies three
+The comparison in \code{notes/chord/upstream/Statement.lean} copies three
 definitions and the full proposition from revision \code{9097e2f9}
 of Google's Formal Conjectures repository. It uses a reduced umbrella
 import under Lean 4.34.1. The kernel checks all four definitional
@@ -624,7 +624,7 @@ test number
   (6383-781)+(488-29)=6061 .
 \]
 They form thirty groups, one for each combination of six regions and
-five evaluation rules. The record in \code{chord-roster.txt} lists the
+five evaluation rules. The record in \code{notes/spectra/chord-roster.txt} lists the
 keys. A grouped run after a fresh build of all 553 imported modules
 reported a strict sign for each key. The smallest certified margin,
 the negated upper bound divided by the common scale, exceeded
@@ -634,7 +634,8 @@ region on the rectangle
   \frac5{288}\le x\le\frac7{384},\qquad
   \frac7{192}\le y\le\frac{11}{288}.
 \]
-The group minima appear in \code{chord-groups.txt}.
+The group minima appear in \code{notes/spectra/chord-groups.txt}.
+
 In a separate run, \code{CheckSigns.direct} loaded all 6,061 keys,
 formed \(w\) and called \code{verify} once. The result was true.
 

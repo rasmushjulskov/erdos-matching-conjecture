@@ -1,6 +1,6 @@
 # Source map
 
-For a reading order use the [two-page review guide](REVIEW.md). The [concordance](THEOREMS.md) ties the numbered results to declarations. Lean names below omit `Erdos1020.`.
+For a reading order use the [two-page review guide](REVIEW.md). The [concordance](THEOREMS.md) ties the numbered results to declarations. We omit the `Erdos1020.` prefix from names in that namespace. `CheckSigns` is a separate namespace.
 
 | Question | Starting point |
 | --- | --- |

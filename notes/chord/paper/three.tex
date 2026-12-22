@@ -8,8 +8,7 @@ conditions the required assertion is
 The equality cases will also follow. The proof uses a separate
 certificate of size independent of \(r\), with no smaller-rank
 hypotheses. Rank two was proved in Lemma~\ref{lem:graph}. Hence
-assume \(r\ge3\). All program references here are relative to
-\code{notes/slice-exchange}.
+assume \(r\ge3\).
 
 \subsection{Single and pair indicators}
 
@@ -22,7 +21,7 @@ By insertion a row scored 3 accepts both spares. A row scored 1
 accepts the smaller spare by shifting. For sorted scores
 \(a\le b\le c\), the partition condition excludes
 \(c=3,\ a\ge1,\ b\ge2\). The other fifteen types are \code{STATES}
-in \code{slice3.py}. Let \(p\) be their probability vector.
+in \code{notes/slice-exchange/slice3.py}. Let \(p\) be their probability vector.
 Conditional on a type, all six placements of its rows, with
 multiplicities, and both orders of the spares are equally likely
 by slot symmetry. Hence every product of these indicators has
@@ -363,7 +362,7 @@ indexed by the centre count, the two successive differences are
 at zero and two. List the six constant equations in row order,
 then the fifteen variations in function order \(G,H,gg,gh,hh\).
 Omit equations 5 and 7 numbered from zero to solve the square
-system, then recheck all 21. The program \code{variation3.py}
+system, then recheck all 21. The program \code{notes/slice-exchange/variation3.py}
 performs this calculation over \(\Q(x)\). The variations merely
 generate weights, which are checked directly below.
 
@@ -384,18 +383,18 @@ In degree one take \(\gamma\). In degree two take
 \(1-\mu-2\gamma\) for a single and \(-\mu-2\gamma\) for a pair.
 The first coordinate is nonzero in both degrees.
 
-The exact checks in \code{replay.sh} are the following.
+The exact checks in \code{notes/slice-exchange/replay.sh} are the following.
 \begin{enumerate}
-\item On \(0\le x\le1/3\), \code{cert3.py} checks the signs of the
+\item On \(0\le x\le1/3\), \code{notes/slice-exchange/cert3.py} checks the signs of the
 weight denominators, the eleven strictly positive inequality weights
 and the excesses. The constant matrix in the generator basis has
 114 strictly positive upper triangle entries and the six prescribed
 zeros. In particular it is strictly positive on any vector of
-positive excess. In degrees one and two \code{six3.py} checks that
+positive excess. In degrees one and two \code{notes/slice-exchange/six3.py} checks that
 the matrix kills the indicated vector and that deleting the first
 coordinate gives five strictly positive \(LDL^T\) pivots.
 This proves positive semidefiniteness in both degrees.
-\item For \(3\le d\le11\), \code{fixed3.py} checks all six pivots
+\item For \(3\le d\le11\), \code{notes/slice-exchange/fixed3.py} checks all six pivots
 of the reduced matrix on \(0\le x\le1/d\). A congruence multiplies
 \(Z_h,V_{hg},V_{hh}\) by \(s\) and a factor \(\delta\) is cancelled
 from just their pivots. This gives rational functions for the original
@@ -407,7 +406,7 @@ clearing the denominator, bisecting if needed.
 \item For \(d\ge12\) the first three factors of
 \((r)_d/(2r-1)_d\) multiply to at most \(1/8\) and each further
 factor is at most \(1/2\). Use \(0\le y\le1,\ 0\le z\le1/12\),
-\(x=yz,\ |\rho|\le1/4096\). The program \code{boxes3.py} encloses
+\(x=yz,\ |\rho|\le1/4096\). The program \code{notes/slice-exchange/boxes3.py} encloses
 the weights by endpoint values after a derivative sign check or
 by a certified derivative bound. All interval operations round
 outwards on the grid \(2^{-46}\mathbb Z\), using integer square
@@ -422,16 +421,17 @@ with a contradiction for positive excess. This proves
 \eqref{eq:three}.
 
 \paragraph{Finite cross-checks.}
-The program \code{chord/exact/direct\_six.py} sums the products
+The program \code{notes/chord/exact/direct\_six.py} sums the products
 of the maps in \eqref{eq:exgram} over all 33,880 ordered pairs
 of the three shapes at \(r=3,4\). It uses alternating products
 of differences of label indicators in every degree, tests the
 cross-degree products too and checks 363,720 restricted exchanges
 before averaging. A separate computation in
-\code{chord/exact/added\_slot.py} uses intersection counts to
-compare 28,509 rational Gram entries for \(1\le d\le r\le36\).
+\code{notes/chord/exact/added\_slot.py} uses intersection counts to
+compare 28,509 rational Gram entries for \(3\le r\le36\) and
+\(1\le d\le r\).
 The earlier permutation calculation is retained as a further
-cross-check. Its program \code{placements3.py} compares all 41
+cross-check. Its program \code{notes/slice-exchange/placements3.py} compares all 41
 forms for six families at each of \(r=3,4\) by enumerating ordered
 base sets and spares and solving the full slice Laplacian systems.
 

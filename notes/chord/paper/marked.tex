@@ -66,18 +66,21 @@ Use its Gram matrices on \(1,c\) under weights \(1,C_u-c,c-l\).
 \subsection{An operator constraint at an exterior row}
 
 Split the interval for \(\pi\) into \([.03,.14],[.14,.26],[.26,1]\),
-called small, medium and large. These cover the possible values by
-Lemma~\ref{lem:gap}. Impose \(w\ge1/25\), strengthened to \(1/20\)
+called small, medium and large. For \(k\le15\), Lemma~\ref{lem:gap}
+gives \(\pi>1/(2k)\ge1/30>.03\). For \(k\ge16\), use \(w>1/25\)
+from the same lemma and the estimate at the end of
+Section~\ref{sec:selector} to obtain \(\pi\ge17w/20>17/500>.03\).
+Impose \(w\ge1/25\), strengthened to \(1/20\)
 where \(r\ge5\) has been checked. Write \(R_h^+\) for the weighted
 average of the right sides of \eqref{eq:Rchord} with weights
 \(1-\beta,\beta\). Let \(u_R=\min(\bar R,\beta/\lambda)\),
-where \(\lambda=1+x/2\). For the left endpoint \(L_0'\) of the
+where \(\lambda=1+x/2\). For the left endpoint \(\pi_0\) of the
 interval let
 \begin{equation}\label{eq:selPSD}
  \begin{pmatrix}
  R_2^+&u_R&\beta-\lambda u_R\\
  u_R&1&0\\
- \beta-\lambda u_R&0&o^2(1-L_0')/L_0'
+ \beta-\lambda u_R&0&o^2(1-\pi_0)/\pi_0
  \end{pmatrix}\succeq0,\qquad 0\le u_R\le R_1^+,\quad
  \lambda u_R\le\beta .
 \end{equation}
@@ -239,8 +242,8 @@ point. Its \(l\)-th mean power is
 \[
  \frac{N_l/s-P_l(Y)+j c_{\rm mark}^l}{P-(r-1-j)} .
 \]
-This determines the conditional moments used by the method
-\code{inserted} in \code{chord/traces.py}.
+The method \code{inserted} in \code{notes/chord/traces.py} uses these
+conditional moments.
 
 Finally adjoin the two indicators of counts zero and one on \(X\)
 to \(G,\hH\) in the first two tests of \eqref{eq:bands}. For the
@@ -258,8 +261,8 @@ points. Symmetry gives the remaining entry of the disjoint form.
 For numerical evaluation cancel \(x\) in
 \((D-D(m,r))/\rho\) by using \((B-b)/\rho\).
 
-This describes the restrictions in \code{chord/marked.py},
-\code{chord/links.py} and \code{chord/traces.py}. The other
+This describes the restrictions in \code{notes/chord/marked.py},
+\code{notes/chord/links.py} and \code{notes/chord/traces.py}. The other
 scalar tests in these files are products of established nonnegative
 quantities and outer products of global scalars. In particular
 \(0\le V_a\le v\) and \(V_a+s_0(1+\tau)q^2=v-V_m\).

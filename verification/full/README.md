@@ -20,63 +20,45 @@ a special case to the full declaration is an explicit negative test. Neither a
 proof of a conditional implication nor a successful special-case run accepts
 the full statement.
 
-## What the Lean core already proves vs. what remains open
+## What the two Lean projects check
 
-The repository's Lean 4.34.1 proof core (`../../src/Erdos1020General/`, 110
-modules total including 12 imported `src/EMC/` modules) is verified separately
-in CI (`ci/verify-lean-core.py`). None of those research files are imported by
-this standalone Lean 4.37.1 harness.
+The [Lean 4.34.1 core](../../src/Erdos1020General/) has 637 modules,
+including 13 in [src/EMC](../../src/EMC/). Its [CI check](../../ci/verify-lean-core.py)
+runs separately. This standalone Lean 4.37.1 harness imports none of them.
 
-### Proved in the Lean 4.34.1 proof core
-* [ChordStep.lean](../../src/Erdos1020General/ChordStep.lean#L10-L11)
-  defines `ThreeExclusion` as `∀ r, 3 ≤ r → IsEmpty (ChordCut 3 r (3*r-1))`.
-* [ChordCut.lean](../../src/Erdos1020General/ChordCut.lean#L26-L29)
-  defines `ChordExclusion` for `k ≥ 4, r ≥ 3`, and
-  [ChordConclusion.lean](../../src/Erdos1020General/ChordConclusion.lean)
-  reduces both the matching bound and equality characterization to
-  `AnalyticInput`.
-* [CertConclusion.lean](../../src/Erdos1020General/CertConclusion.lean)
-  proves general certificate soundness (`Certificate.sound` and
-  `Certificate.exclude`).
-* [CertAtlas.lean](../../src/Erdos1020General/CertAtlas.lean) encodes the
-  complete 6,383-piece domain atlas as exact Lean literals and proves
-  `plan_valid`, `complete`, and `size` (`= 6383`).
-* [CliqueGap.lean](../../src/Erdos1020General/CliqueGap.lean) reduces
-  `BoundsInput` to `EnergyInput` and `ExteriorInput`, and
-  [CertRegions.lean](../../src/Erdos1020General/CertRegions.lean) (`by_pieces`)
-  reduces `AnalyticInput` to four explicit hypotheses:
-  `ThreeExclusion`, `PieceInputs`, `EnergyInput`, and `ExteriorInput`.
+### Proved in the Lean 4.34.1 core
 
-### Still outside unconditional Lean
-To discharge `Erdos1020.erdos_1020` unconditionally inside this harness, the
-following obligations from the
-[proof guide](../../notes/chord/PROOF.md),
-[certificate semantics](../../notes/chord/CHECK.md), and
-[reproduction guide](../../notes/chord/REPLAY.md) still remain to be formalized
-in Lean:
+* [`Erdos1020.Dyad.problem`](../../src/Erdos1020General/DyadStatement.lean#L56)
+  derives the full problem, including `k = 1`, from the single premise
+  [`Dyad.verify w = true`](../../src/Erdos1020General/DyadRoster.lean#L86).
+  [`Rigidity.classified`](../../src/Erdos1020General/PairAll.lean#L105)
+  classifies equality for `k ≥ 2` under the same premise.
+* The core proves the harmonic, moment and coverage reductions.
+  [`Dyad.Passed.base`](../../src/Erdos1020General/DyadExclude.lean#L60)
+  handles the three-row induction, and
+  [`PencilComplete.lean`](../../src/Erdos1020General/PencilComplete.lean)
+  excludes the high-variance region in the kernel.
+  [`CertRegions.by_pieces`](../../src/Erdos1020General/CertRegions.lean)
+  records the earlier four-hypothesis route.
 
-1. **Three-row base (`ThreeExclusion`).** Derive the exchange and harmonic
-   forms from every admissible cut, formalize the 41 forms, low-degree Schur
-   bounds through degree 11, and the uniform tail (3,224 boxes) for degrees
-   at least 12, and connect the signs to impossibility of a crossing.
-2. **Set-family-to-moment derivation (`PieceInputs`, `EnergyInput`, `ExteriorInput`).**
-   Derive every moment matrix entry, equality, scalar constraint, energy bound,
-   and exterior bound directly from a hypothetical shifted cut, including the
-   marked star regions and four-row constants, and connect the Python checker's
-   enclosures to `CertConclusion.Certificate.accepted`.
-3. **In-kernel certificate sign verification.** Internalize all 6,383 external
-   certificate sign checks (currently verified externally by both `python-flint`/Arb
-   and pure-stdlib exact integer checkers in `ci-witnesses.yml`) into pure-kernel
-   Lean proofs without external assumptions.
-4. **Bridging to `MatchingSpec`.** Port the complete proof from Lean 4.34.1 to
-   Lean 4.37.1, bridge `EMCStatement` / `emcBound` to `MatchingSpec.lean`, and
-   combine `k = 1` ([Solution.lean](../Solution.lean)) with `2 ≤ k`.
+### What remains for an unconditional proof in this harness
 
-### Pinned 6,383-piece covering inventory
+1. Prove the numerical premise in the kernel for the 6,061 entries.
+   The [compiled checker](../../VERIFYING.md) returned true on the
+   supplied data. That run does not supply a Lean proof term. An equivalent
+   route proves acceptance piece by piece and uses
+   [`Dyad.passed_iff`](../../src/Erdos1020General/DyadJoin.lean#L86).
+2. Port the finished proof to Lean 4.37.1 and connect it to
+   [`MatchingSpec.lean`](../MatchingSpec.lean). The harness can combine the
+   [singleton case](../Solution.lean) with the bound for `2 ≤ k`.
 
-The pinned external witness covering (`notes/chord/exact/cover.txt`, 6,383
-pieces; reduced from an initial 6,416-piece covering by tightening 906 → 873
-bulk $1/(k-1)$ pieces) breaks down as:
+### Original seven-region inventory for `k ≥ 4`
+
+The table describes version 1.0.0's [6,383 pieces](../../notes/chord/exact/cover.txt).
+Version 2.0.0 also uses [488 three-row pieces](../../notes/chord/exact/triples.txt).
+The high-variance argument covers 781 and 29 pieces respectively, 810
+in total. This leaves `(6,383 − 781) + (488 − 29) = 6,061` entries for
+the compiled checker.
 
 | Region group | Grid | Vary `1/(k-1)` | Vary `1/r` | Vary both | Total |
 |---|---:|---:|---:|---:|---:|
@@ -92,7 +74,7 @@ bulk $1/(k-1)$ pieces) breaks down as:
    standalone project. Record source revisions, authorship, licences and all
    code changes. If reusing the spectral machinery, review the
    [source manifest](../../src/EMC/origin.json) and
-   [licence](../../src/EMC/LICENSE) for the twelve upstream files. Keep build
+   [licence](../../src/EMC/LICENSE) for the thirteen upstream files. Keep build
    products and scratch paths out of the project. Add the library to the Lake
    file, the explicit staging allowlist, module replay, any VM transfer list
    and the reviewed input hashes.

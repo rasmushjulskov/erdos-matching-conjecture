@@ -6,7 +6,7 @@ Start with the [review guide](REVIEW.md). The target is a **kernel-checked impli
 
 Use Bash on a 64-bit Linux or macOS system with Git, curl, a C toolchain, Python 3.10 or later, and internet access for the pinned Lean and Mathlib dependencies. Python 3.12 is a convenient choice. The direct run uses the Python standard library. It does not need a numerical optimizer or a Python package installation. Keep assertions enabled.
 
-**Resources.** Allow 4–8 hours on a recent machine with one worker after dependency installation. This is a planning estimate. An earlier original-input direct run with checked imports took 10,247 seconds. An original-input grouped run with a fresh project build took 13,614 seconds. Neither time measures a fresh compact run on this checkout. The default budget is 12,000 MB per Lean process. The Linux example uses a single worker and a 6,000 MB limit per Lean process to fit a smaller host. Plan for 16–24 GiB RAM and 25–35 GB of free disk including downloads, the checkout, temporary files and caches. Actual memory and time depend on the machine. The compact ZIP expands to about 385 MB before factor reconstruction. The numerical runner loads roughly 2 GB of reconstructed data.
+**Resources.** Allow 4–8 hours on a recent machine with one worker after dependency installation. This is a planning estimate. An earlier original-input direct run with checked imports took 10,247 seconds. An original-input grouped run with a fresh project build took 13,614 seconds. Neither time measures a fresh compact run on this checkout. The default budget is 12,000 MB per Lean process. The Linux example uses one worker and an 8,000 MB limit per Lean process. We chose this limit from measured Linux resident memory peaks of 5,936 MB for an original-input direct run and 6,706 MB for the statement comparison. The 8,000 MB setting itself has not been tested. Plan for 16–24 GiB RAM and 25–35 GB of free disk including downloads, the checkout, temporary files and caches. Actual memory and time depend on the machine. The compact ZIP expands to about 385 MB before factor reconstruction. The numerical runner loads roughly 2 GB of reconstructed data.
 
 **Files.** Extract `finite-matching-review.zip` from the [v2.0.0 release](https://github.com/rasmushjulskov/erdos-matching-conjecture/releases/tag/v2.0.0) and enter `matching-review-kit/`. Alternatively, download just `erdos-matching-conjecture.bundle` and `finite-matching-compact.zip` into one directory. Keep the ZIP outside the clone. The [archive manifest](meta/verification-assets.json) pins it to 340,634,155 bytes and SHA-256
 
@@ -20,7 +20,7 @@ Run the following in Bash from the writable directory containing the bundle and 
 
 ```bash
 set -euo pipefail
-export PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 LEAN_JOBS=1 LEAN_MEM_MB=6000
+export PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 LEAN_JOBS=1 LEAN_MEM_MB=8000
 export PATH="$HOME/.elan/bin:$PATH"
 assets="$PWD"
 archive="$assets/finite-matching-compact.zip"
@@ -126,13 +126,15 @@ The [lexical scanner](scripts/lean_scan.py) covers `src/` and `verification/`. I
 
 The [pinned Formal Conjectures file](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1020.lean) quantifies over $r\ge3$, $k>0$, $n\ge rk-1$. The [comparison driver](notes/chord/upstream/compare.py) checks six upstream file digests and one Mathlib source digest. It replaces the umbrella import `FormalConjecturesUtil` with `Hypergraph.Finite` and `Attributes.Basic` under Lean 4.34.1. This comparison is specific to those inputs. It does not build the entire upstream repository.
 
+On a clean setup, the comparison first rebuilds the 553 project modules. The review run uses `--fresh` and leaves no project cache entries to reuse, even with the same memory limit. The rebuild and comparison took 66 minutes in total on a 15 GB Linux host with a 12,000 MB limit. The comparison failed at 6,000 MB. The command below sets its own limit because `upstream.sh` defaults to 4,000 MB. In a new shell, set `mathlib` to the path of the pinned Mathlib checkout from the review run.
+
 ```bash
 up=$(mktemp -d)
 git init -q "$up"
 git -C "$up" fetch --depth 1 https://github.com/google-deepmind/formal-conjectures.git \
   9097e2f90e66d2f6244209cb1c07f7120d17ec53
 git -C "$up" checkout --detach FETCH_HEAD
-python3 -B -S ci/with-lean.py "$mathlib" \
+LEAN_MEM_MB=8000 python3 -B -S ci/with-lean.py "$mathlib" \
   ./notes/chord/upstream.sh "$up" --mathlib "$mathlib"
 ```
 

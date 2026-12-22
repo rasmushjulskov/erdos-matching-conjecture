@@ -1,6 +1,6 @@
 # Reviewing the Erdős matching conjecture
 
-This computer-assisted proof has not been independently reviewed. Start with the [paper](notes/chord/FiniteMatching.pdf) and the [proof of the implication](src/Erdos1020General/DyadStatement.lean#L56). The links to Lean declarations omit the shared namespace `Erdos1020`.
+This computer-assisted proof has not been independently reviewed. Start with the [paper](notes/chord/FiniteMatching.pdf) and the [proof of the implication](src/Erdos1020General/DyadStatement.lean#L56). We omit the `Erdos1020.` prefix from names in that namespace. `CheckSigns` is a separate namespace.
 
 ## The claim
 

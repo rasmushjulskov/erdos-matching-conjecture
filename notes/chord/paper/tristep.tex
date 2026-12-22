@@ -5,7 +5,7 @@ It uses only the elementary bases of Section~\ref{sec:tower} and
 \(\LS(3,r-1)\) in the induction. In particular no exchange
 calculation on permutations is needed for this route. We derive
 exactly the system of Section~\ref{sec:four}, now evaluated at
-\(m=2\). The rational comparisons are in \code{chord/tri\_scalar.py}.
+\(m=2\). The rational comparisons are in \code{notes/chord/tri\_scalar.py}.
 
 \subsection{The clique bound}
 
@@ -187,14 +187,14 @@ apply as at \(k=4\), with parameters now evaluated at \(k=3\).
 
 \subsection{Verification and conclusion}
 
-Use \code{chord/tri\_step.py all} to generate the certificates.
+Use \code{notes/chord/tri\_step.py} \code{all} to generate the certificates.
 The sign and coverage tests of Section~\ref{sec:verification} now
 run at \(k=3\), first for \(3\le r\le23\) and then on the line
 \(0<y\le1/24\). The saved covering uses 21 grid points per region.
 In order low, high, middle, far, small, medium and large, the
 numbers of line pieces are \(228,8,42,51,8,2,2\), respectively.
 All 488 pieces have strict signs.
-The separate reader \code{chord/exact/tri\_step.py} uses the same
+The separate reader \code{notes/chord/exact/tri\_step.py} uses the same
 two arithmetic methods as the larger verification. Both passed
 all 488 pieces with margins greater than \(1.75\cdot10^{-6}\).
 The Lean kernel checks the domain coverage in \code{TriAtlas}.

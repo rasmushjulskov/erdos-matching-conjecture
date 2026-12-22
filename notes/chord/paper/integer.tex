@@ -14,7 +14,7 @@ checked by Lean for the Boolean route.
 
 \subsection{The three-row calculation}
 
-The file \code{weights3.json} gives the 41 rational functions of
+The file \code{notes/chord/exact/weights3.json} gives the 41 rational functions of
 Appendix~\ref{sec:three}. Each is a pair of integer coefficient
 lists, numerator first and in increasing degree. Any functions
 passing the tests may be used. To check the constant and low-degree
@@ -29,7 +29,7 @@ For each type, enumerate the twelve placements. Use the rays of the
 excess cone directly, multiplying by the positive excess of the
 distinguished type and clearing positive denominators. Check the
 signs and zeros of all 120 entries of the constant matrix.
-For degrees one and two, \code{six.py} evaluates \eqref{eq:exschur}
+For degrees one and two, \code{notes/chord/exact/six.py} evaluates \eqref{eq:exschur}
 in the quadratic extension by \(s\) and checks that the specified
 congruence eliminates all square roots. Clear a common positive
 denominator. Check the two kernel identities and compute the ten
@@ -37,7 +37,7 @@ required principal minors by polynomial determinant expansion.
 The degrees of the minors are \(35i\) and \(117i\), respectively,
 for \(1\le i\le5\). All strict signs use nonnegative coefficients
 and a positive constant term, including for every divisor.
-The separate slot calculation in \code{three\_low.py} checks
+The separate slot calculation in \code{notes/chord/exact/three\_low.py} checks
 thirteen minors with the same weights.
 
 For the other degrees the reader constructs \eqref{eq:exschur}

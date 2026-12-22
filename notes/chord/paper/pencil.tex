@@ -147,7 +147,7 @@ The formula for the star simplifies to
  v_*=\frac{(1+x-2xy)(1-y)(1-Bxy)^2}
              {(1+x)(1-xy)(1-y+by)^2}.
 \]
-The file \code{exact/pencil.py} checks the resulting 39 signs
+The file \code{notes/chord/exact/pencil.py} checks the resulting 39 signs
 by rational arithmetic at \(3\le k\le24,\ 3\le r\le23\).
 For a varying reciprocal use the unit variable \(24x\) or \(24y\),
 or both together. Use the same input enclosures as in
@@ -160,7 +160,7 @@ variables. Thus the check takes 462 points, 43 intervals and one
 square. All 19,734 lower bounds exceed \(10^{-6}\).
 \end{proof}
 
-As a separate check, \code{identities/contract.py} expands this
+As a separate check, \code{notes/chord/identities/contract.py} expands this
 identity over the rational function field in the original moment
 coordinates. It uses 40 entries from nine blocks on 27 columns.
 The only surviving monomials are \(1,e,e^2,e^3,v,ev\).
@@ -178,7 +178,7 @@ the remaining tests use the Schur complement multiplied by
 \(\det P_0\). In order four its determinant equals \(\det P_0\)
 times the full determinant. Thus only \(2(3+2+2+1+2+2)+7=31\)
 scalar signs are needed. The external check
-\code{exact/pencil\_lean.py} repeats the calculation in this order,
+\code{notes/chord/exact/pencil\_lean.py} repeats the calculation in this order,
 reading the 60 integers from \code{PencilTable}.
 
 The formal arithmetic program \code{PencilProgram} evaluates these
@@ -199,7 +199,7 @@ For \(A=a+tu\) and \(B=b+tv\), the recursions are
 \[
  AB=ab+t(av+uB),\qquad A/B=a/b+t\bigl(u-(a/b)v\bigr)/B.
 \]
-At the last level, substitute \([-1,1]\) for \(t\). Centers and
+At the last level, substitute \([-1,1]\) for \(t\). Centres and
 radii are multiples of \(2^{-96}\). Every division checks a strictly
 positive lower denominator bound. The real identities and the
 rounding bounds are proved in the kernel.

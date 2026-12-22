@@ -18,7 +18,7 @@ For $n<kr$ the whole layer is extremal. For $k=2$ and $n=2r$ one takes one membe
 
 ## Verification matrix
 
-Lean names below omit `Erdos1020.`. The main development uses Lean 4.34.1. The proof of the bound and the classification has the **same single computational premise**, `Dyad.verify w = true`.
+We omit the `Erdos1020.` prefix from names in that namespace. `FC9097` and `CheckSigns` are separate namespaces. The main development uses Lean 4.34.1. The proof of the bound and the classification has the **same single computational premise**, `Dyad.verify w = true`.
 
 | Result | Evidence | What a reader still has to trust or check |
 | --- | --- | --- |

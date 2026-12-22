@@ -117,6 +117,7 @@ the weighted inequality \eqref{eq:ls} on two layers of a
 We make no claim of priority.
 
 \paragraph{Organization of the proof.}
+All file paths are relative to the repository root.
 Induct on \(k+r\). Complementation settles \(k=2\), and a
 missing-pair argument settles \(r=2\). The three-row case, proved in
 Appendix~\ref{sec:three}, uses a separate certificate uniform in
@@ -149,8 +150,9 @@ The smaller inequalities give a lower bound on \(h\) away from the
 clique and on the mass outside the star. We then study the linear
 projection of a particular mixture of \(G\) and the lift of \(H\).
 Its variance \(v\), together with \(e\), splits the problem into
-five regions. In the region containing the star parameters we also
-keep track of how often the first \(m\) labels are hit. The final
+five regions. In the region containing the star parameters we track
+how often the first \(m\) labels are hit. This splits that region into
+three, giving seven regions in all. The final
 contradiction in each region has the form of a sum of nonnegative
 expected squares whose value is strictly negative. The coefficients
 depend on \(1/m,1/r\). Their verification is finite even when both

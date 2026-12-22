@@ -1,6 +1,6 @@
 # Paper and Lean concordance
 
-This index covers the 18 numbered results in the [manuscript](notes/chord/FiniteMatching.pdf). Each heading links to its statement. Lean names below omit the common `Erdos1020.` prefix. Links go to declarations, so the hypotheses are visible in context. The [axiom report](notes/spectra/chord-axioms.txt) records the names checked in the project environment. It says nothing about the truth of a theorem's premises.
+This index covers the 18 numbered results in the [manuscript](notes/chord/FiniteMatching.pdf). Each heading links to its statement. We omit the `Erdos1020.` prefix from names in that namespace. `FC9097` is a separate namespace. Links go to declarations, so the hypotheses are visible in context. The [axiom report](notes/spectra/chord-axioms.txt) records the names checked in the project environment. It says nothing about the truth of a theorem's premises.
 
 **Conditional** means that the proof needs `Dyad.verify w = true` for a function
 `w : Domains.Region → Dyad.Spot → ByteArray`. **Kernel** means that Lean proves the indicated implication with the local mathematical hypotheses listed in the paper. These include smaller induction cases where stated. **Variant** identifies a change of formulation or scope. **Prose** and **external calculation** identify claims for which this distribution gives no matching Lean theorem.

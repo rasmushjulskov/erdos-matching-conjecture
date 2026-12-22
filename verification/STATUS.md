@@ -54,9 +54,12 @@ assertion and exit 101. The other checkers reported type mismatches.
 Challenge compiles with its one expected hole. Its default project build
 exits 1 because `FullSolution.lean` is absent. A direct macOS Comparator run
 exported the full statement, failed at `build_solution` and skipped comparison.
-The [committed reduction](full/README.md)
-requires `ThreeExclusion`, `ChordExclusion` and `2 ≤ k`. Its harmonic,
-moment, sign and coverage obligations remain separate from this work.
+The [separate Lean 4.34.1 core](full/README.md) proves the harmonic,
+moment, coverage, three-row and high-variance reductions.
+[`Erdos1020.Dyad.problem`](../src/Erdos1020General/DyadStatement.lean#L56)
+derives the conjecture from `Dyad.verify w = true` on 6,061 entries.
+The compiled checker returned true. A kernel proof of that premise
+remains open. This Lean 4.37.1 harness imports none of the core modules.
 
 The [metadata check](evidence/draft.json) also exits **2**: `authors`,
 `responsible_maintainers`, and `license` are populated in

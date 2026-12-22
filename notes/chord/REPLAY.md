@@ -79,7 +79,7 @@ forms. It checks all 41 forms of Appendix A and uses the oracle in
 placements, counted separately for each test family.
 The [one-slot test](exact/added_slot.py) also reconstructs the Gram
 matrices from intersection sizes using the formula for a single
-harmonic, in 25,585 rational comparisons for $3\le d\le r\le36$.
+harmonic, in 28,509 rational comparisons for $3\le r\le36$ and $1\le d\le r$.
 It runs as part of the standard-library basic check.
 
 ## Optional search from source
