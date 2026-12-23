@@ -1,0 +1,27 @@
+import Erdos1020General.FastPiece
+import Erdos1020General.FastLink
+
+/-! Fixed low point at k = 5, r = 3. Generated from the row and column addresses. -/
+namespace Erdos1020.Pocket.Fast.K5
+open Erdos1020.Slice.SignWitness.K5R3Low
+set_option Elab.async false
+set_option maxHeartbeats 30000000
+set_option maxRecDepth 8192
+
+def part1114 : Batch := [
+  [(52,52,405549667444161390198048000), (57,58,181228996316585533155840000), (53,60,2932124527992374072598240000), (41,53,-115010709200910049887360000), (37,45,-207019276561638089797248000), (163,14,-399251461940302030323264000), (33,52,-46004283680364019954944000), (26,75,411621551232401894608224000), (25,87,83055397490334961643952000), (54,54,-48331722988885286910960000), (115,42,-175170157090616845213056000), (118,36,37536462233703609688512000), (126,10,-289566994374284989025664000), (127,50,27109667168785940330592000), (132,7,-253371120077499365397456000), (133,29,-150145848934814438754048000), (162,10,72391748593571247256416000), (527,2,-362487922416639651832200000)]]
+
+theorem piece1114 : Accounts 4 3 .low data.D (copy data.a) 1114 1 18 := by
+  apply Accounts.of_piece (l := part1114)
+  · unfold delivers
+    apply beq_iff_eq.mp
+    decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+
+theorem group24 : Accounts 4 3 .low data.D (copy data.a) 1114 1 18 :=
+  piece1114
+
+#print axioms group24
+end Erdos1020.Pocket.Fast.K5

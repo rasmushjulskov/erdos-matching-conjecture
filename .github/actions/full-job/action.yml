@@ -1,0 +1,82 @@
+name: One job of the full proof
+description: Compile the modules of one job from source and replay each one in the Lean kernel
+
+inputs:
+  job:
+    description: Job name in meta/full/plan.json
+    required: true
+  tag:
+    description: Release that holds the source archives
+    required: true
+  token:
+    description: Token that can read the release
+    required: true
+  needs:
+    description: Pattern of the artifacts of earlier jobs, empty for none
+    default: ''
+  disk:
+    description: "'compressed' for a compressed file system"
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: Make room
+      shell: bash
+      env:
+        DISK: ${{ inputs.disk }}
+      run: ci/full/disk.sh "$RUNNER_TEMP/objects" "$DISK"
+
+    - name: Restore pinned Lean & Mathlib (never project objects)
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ~/.elan
+          ${{ runner.temp }}/mathlib4
+        key: lean-core-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'meta/mathlib-modules.txt', 'meta/lean-closure.json') }}
+
+    - name: Install and verify pinned Lean & Mathlib
+      shell: bash
+      run: bash ci/install-lean.sh "$RUNNER_TEMP/mathlib4"
+
+    - name: Download the source archive of this job
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        JOB: ${{ inputs.job }}
+        TAG: ${{ inputs.tag }}
+      run: ci/full/fetch.sh "$JOB" "$TAG" "$RUNNER_TEMP/archives"
+
+    - name: Get the objects and receipts of earlier jobs of this run
+      if: inputs.needs != ''
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        pattern: ${{ inputs.needs }}
+        path: ${{ runner.temp }}/objects
+
+    - name: Compile and replay
+      shell: bash
+      env:
+        JOB: ${{ inputs.job }}
+      run: |
+        export PATH="$HOME/.elan/bin:$PATH"
+        ulimit -s 65536
+        # One artifact is unpacked without a folder of its own.
+        if [[ -f "$RUNNER_TEMP/objects/receipt.json" ]]; then
+          mkdir "$RUNNER_TEMP/objects/full-earlier"
+          mv "$RUNNER_TEMP/objects/receipt.json" "$RUNNER_TEMP/objects/lib" "$RUNNER_TEMP/objects/full-earlier/"
+        fi
+        python3 -u -B ci/full/check.py "$JOB" \
+          --mathlib "$RUNNER_TEMP/mathlib4" \
+          --archives "$RUNNER_TEMP/archives" \
+          --objects "$RUNNER_TEMP/objects" \
+          --out "$RUNNER_TEMP/objects/full-$JOB"
+        df -h /
+
+    - name: Keep the receipt
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: receipt-${{ inputs.job }}
+        path: ${{ runner.temp }}/objects/full-${{ inputs.job }}/receipt.json
+        if-no-files-found: error
+        retention-days: 90

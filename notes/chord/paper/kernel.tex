@@ -1,0 +1,216 @@
+\section{A proof checked entirely by the Lean kernel}\label{sec:kernel}
+
+The theorem of Section~\ref{sec:verification} has a Boolean premise
+that is evaluated by a compiled program. This section describes the
+proof of the same conclusions without that premise. Its
+numerical part consists of separate Lean proofs of the strict signs.
+It uses the reduction of Sections~\ref{sec:intro}--\ref{sec:four}
+and the same induction. The numerical exclusions for three rows and for many
+other parameters are replaced by general arguments. The proof does not use the result of any execution
+in Section~\ref{sec:verification}.
+
+\begin{theorem}\label{thm:kernel}
+Theorem~\ref{thm:matching} is proved in Lean without a numerical
+premise. The formal statements are \code{problem}, \code{sizes} and
+\code{maximizers} in \code{proof/Statements.lean}, in the namespace
+\code{Erdos1020.Proved}. Their only axioms are \code{propext},
+\code{Classical.choice} and \code{Quot.sound}.
+\end{theorem}
+
+The statement \code{problem} gives the maximum for \(r\ge3\),
+\(k\ge1\) and \(n\ge rk-1\), as in Formal Conjectures. The statement
+\code{sizes} gives the same value for all \(r,k\ge1\) and
+\(n\ge rk-1\). The statement \code{maximizers} concerns \(k\ge2\),
+\(r\ge1\), every \(n\) and every family of \(r\)-sets. It says that the
+family has no matching of size \(k\) and attains the maximum if and
+only if it is one of the families described after
+Theorem~\ref{thm:matching}. For Theorem~\ref{thm:ls} there is no separate
+statement of this kind. Lean derives the hypothesis
+\code{AnalyticInput} of Section~\ref{sec:verification} from the signs in
+\code{StampLow65.input\_from\_rest} (module \code{StampLow65Final}), and all these signs are supplied. From it
+\code{AnalyticInput.chord} derives \eqref{eq:ls}. For \(k,r\ge3\)
+\code{AnalyticInput.sharp} shows that equality forces the upper family to be
+the full layer or a star. The equality then determines the size of the lower family.
+
+The proof has two parts. General arguments first remove more than half of the
+6,061 pieces of the numerical list. Each remaining piece then has its
+own sign theorem. We describe the two parts in turn.
+
+\subsection{Ranges excluded without a separate sign}
+
+Put \(m=k-1\). An obstruction is a pair on the trimmed score line
+\eqref{eq:score} with \(g<1\) that is not the shifted star. Its
+moments \((e,v)\) lie in one of the regions of
+Table~\ref{tab:regions}. The last region is divided by the exterior
+average \(\pi\) into its small, medium and large parts, as in
+Section~\ref{sec:marked}.
+
+\begin{proposition}\label{prop:exclusions}
+Let \(k,r\ge3\), and assume \eqref{eq:ls} for all smaller values of
+\(k+r\). There is no obstruction in the region and range named in any
+row of Table~\ref{tab:exclusions}.
+\end{proposition}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Ranges with a general exclusion, for \(m=k-1\).}\label{tab:exclusions}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Region & Range & Argument\\ \midrule
+all    & \(m=2,\ r\ge3\) & three rows, Appendix~\ref{sec:short}\\
+high   & \(m\ge2,\ r\ge3\) & Proposition~\ref{prop:pencil}\\
+far    & \(m=4,5,6,7\) with \(r\le6,8,15,48\) & Proposition~\ref{prop:farshort}\\
+       & \(m\ge8,\ r\ge3\) & Proposition~\ref{prop:farshort}\\
+low    & \(m\ge96,\ r\ge3\) & polygonal price, Lemma~\ref{lem:polygon}\\
+       & \(3\le m\le23,\ r\ge3\) & one certificate for each \(m\), Lemma~\ref{lem:line}\\
+       & \(24\le m\le98,\ 3\le r\le23\) & one certificate for each \(r\), Appendix~\ref{sec:short}\\
+middle & \(m\ge49,\ r=3\) & direct bound at the last label\\
+       & \(m\ge96,\ 4\le r\le9\) & same, and a price of five segments\\
+       & \(m\ge72,\ 10\le r\le23\) & same\\
+       & \(m\ge64,\ r\ge24\) & same\\
+small  & \(m\ge48,\ r\ge3\) & deletion of one random mark\\
+       & \(m\ge33,\ r\ge5\) & same\\
+medium & \(m\ge96,\ r\ge3\) & same\\
+       & \(m\ge58,\ r\ge4\) & same, with a sharper last step\\
+       & \(m\ge49,\ 6\le r\le14\) & as for \(m\ge58\)\\
+       & \(m\ge53,\ 15\le r\le19\) or \(24\le r\le28\) & as for \(m\ge58\)\\
+       & \(m\ge55,\ 20\le r\le23\) & as for \(m\ge58\)\\
+large  & \(m\ge96,\ r\ge3\) & prices at the first and last labels\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Lean proves every row of the table. The complete arguments in this
+paper cover the rows that cite Propositions~\ref{prop:pencil}
+and~\ref{prop:farshort}. For the other rows
+Appendix~\ref{sec:short} proves the two common lemmas and gives
+outlines, where the polygonal prices and the sharper last step are
+explained. An outline there is a guide to the Lean proof and does not
+replace it. Several of these proofs also contain finite tables of
+rational inequalities. The kernel checks those tables as part of the
+same theorems.
+
+\subsection{The remaining signs}
+
+A piece is needed only if it contains an integer pair \((m,r)\)
+outside the ranges for its region. Of the 6,061 pieces this leaves
+2,771. One is
+the pair \(m=r=3\) in the far region, treated separately below. Another
+is a rectangle in the medium region whose only integer pairs lie on an
+edge shared with a piece that is kept. The other 2,769 are counted in
+Table~\ref{tab:signs}. The three kinds are a single pair,
+an interval in one reciprocal parameter with the other fixed, and a
+rectangle in both.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Pieces with a sign theorem of their own.}\label{tab:signs}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Region & Pairs & Intervals in \(1/m\) & Intervals in \(1/r\) & Rectangles & Total\\ \midrule
+low    & 0   & 0  & 0   & 31  & 31\\
+middle & 486 & 91 & 132 & 40  & 749\\
+far    & 99  & 0  & 50  & 0   & 149\\
+small  & 441 & 23 & 50  & 12  & 526\\
+medium & 445 & 54 & 60  & 104 & 663\\
+large  & 465 & 75 & 56  & 55  & 651\\ \midrule
+total  & 1,936 & 243 & 348 & 242 & 2,769\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pair \(m=r=3\) in the far region is not counted in
+Table~\ref{tab:signs}. A small exact certificate on a few rows of the
+system excludes it, in the theorem \code{Pocket.At43.excluded} of
+\code{PocketProof}. All 2,769 pieces in the table use the test of
+\eqref{eq:sos}, in the following form.
+
+\paragraph{Layouts.}
+The nonzero positions in the products of the Gram factors depend on
+the region and the evaluation rule, not on the individual piece. The thirty
+groups of Section~\ref{sec:verification} use twenty such layouts. The
+other ten groups have the same positions as one of these twenty.
+Each layout is proved once to compute the sum in \eqref{eq:sos} for
+arbitrary weights. A sign theorem then contains only the
+integer factors of its piece and the intermediate results.
+
+\paragraph{Integer arithmetic.}
+On a rectangle a value is a polynomial of total degree at most six
+in two variables from \([-1,1]\), with a bound on its error. Its 28
+coefficients, shifted to be nonnegative, are the digits of one natural
+number in a large base. A single multiplication of natural numbers
+gives all products of coefficients at once. A mask selects the terms
+that are kept, and the others are charged to the error. Intervals use
+the same scheme in one variable, with degree at most ten. For a pair each value is
+a single number with an error. Every operation has a general theorem saying that a
+successful comparison of integers implies the stated enclosure.
+
+The generated modules contain numerals and applications of these
+theorems to closed Boolean comparisons. The programs that found the numerals are
+not trusted. If a numeral is wrong, then either a comparison fails or
+the resulting enclosure is still true. The kernel evaluates the
+comparisons by reduction, using its arithmetic on natural number
+literals. No step uses \code{native\_decide}.
+
+\subsection{Joining the pieces}
+
+Some general exclusions, a few pieces with separate proofs and the
+removal of redundant rectangles first reduce the list of 6,061 pieces to a
+fixed list of 4,609. Each piece keeps its position in that list.
+The conditional theorem of Section~\ref{sec:verification} is restated
+with a hypothesis that asks for a sign at each of these positions. For three rows
+the induction on \(r\) and the estimates of Appendix~\ref{sec:tri} still give the
+split into regions. All regions are then excluded by
+\code{Tri.excludes\_three}. Its proof, described in
+Appendix~\ref{sec:short}, does not use Appendix~\ref{sec:tri}.
+Proposition~\ref{prop:exclusions} removes the hypothesis at a
+position when every integer pair in the piece is excluded for its
+region. Lean checks this condition on the closed list, so the
+numbers in Table~\ref{tab:signs} do not enter the argument. The
+remaining hypotheses are supplied by the sign theorems. A missing or
+misplaced sign leaves a hypothesis or gives a type error. The result
+is \code{AnalyticInput}, and the induction is the one used in
+Section~\ref{sec:verification}.
+
+\subsection{What the check establishes}
+
+The proof has 11,179 Lean modules, not counting Mathlib.
+The file \code{proof/README.md} describes a complete check from source,
+and \code{meta/full/modules.tsv} lists the modules and their digests.
+Each module is compiled
+and then replayed by the kernel in a separate process. A final step
+loads the proof as a whole, inspects its axioms, and proves the
+statement in Google's Formal Conjectures repository as given there. The
+end of Section~\ref{sec:verification} describes the same comparison for
+the earlier route.
+
+\paragraph{A second kernel.}
+NanoDa is a kernel for Lean written independently in Rust
+\cite{nanoda}. It checked the bound for \(r\ge3\), that is, the theorem from which
+\code{problem} follows directly, with every
+declaration that this theorem uses, including those from Mathlib. The proof is too large for one run, so it was
+exported in 424 pages and checked in 3,700 pieces. A theorem proved in
+another piece enters as an assumption. A separate program checks that
+each assumption has exactly the name and type of a theorem proved in
+full elsewhere, and that these references contain no cycle.
+This second check does not cover the statements \code{sizes} and
+\code{maximizers} or the comparison with Formal Conjectures. For those
+we have the Lean kernel alone. The check relies on NanoDa, on the
+export of the proof from Lean and on the program that compares the pieces.
+
+\paragraph{What remains to be trusted.}
+The conclusion relies on the Lean kernel, including its integer
+arithmetic, on the compiled files of Lean's own library and of the
+pinned version of Mathlib, and on the machine. Modules are replayed one at a time over their
+imports, so it also relies on \code{leanchecker} and on the SHA-256
+digests that link the separate jobs. Each job records what it ran in a
+receipt. The conclusion relies on these receipts and on the scripts in
+\code{ci/full}, which choose what is compiled and compare the results.
+The link to Formal Conjectures also relies on the copy of its statement
+made by
+\code{notes/chord/upstream/Statement.lean}. The conclusion relies on the formal statement
+expressing the problem as intended. No step trusts the result of a
+compiled evaluation, such as \code{native\_decide} or the
+test of Section~\ref{sec:verification}, or the search for certificates.
+A check by a kernel does not replace a review of
+the exposition here, and no human has refereed it.

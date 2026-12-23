@@ -1,0 +1,23 @@
+{
+  "batch": "9b86ac8996ae064177707dc730c4bca2542179c23172528e13761a80650dfa39",
+  "batch_instances": "35204b9501e0807b359ecb73f727b6054e528f092b3733d55b5e38bc133ae880",
+  "bridges": "2f53ca8b98b585249b75bca3c2bc8cca50cf9ed8280fccfd02721537c192a2d0",
+  "extremes": "c9d214d9845edbe3f6270644f6d1d69dd539e1092f5a9331a3b78a9d5e8f4271",
+  "instances": "35204b9501e0807b359ecb73f727b6054e528f092b3733d55b5e38bc133ae880",
+  "matching": {
+    "declaration_names_sha256": "0e72ada5ccca45f8183bce132e4d1363e0cb7155c8dffc549f1132620d164429",
+    "kinds": {
+      "axiom": 3,
+      "def": 188107,
+      "inductive": 3391,
+      "opaque": 18,
+      "quot": 4,
+      "thm": 1461389
+    },
+    "theorem_names_sha256": "90ea217fe44cd589205f28f06d29a15572f82be0f40d51f542114af5ef33398e"
+  },
+  "pilots": "b7a7131d9d3048dfa1e9869fc4b50961351be8869eb4453b447ca69e2d285f7d",
+  "sample_inventory": "905aa71bf7b05d50bfc96136e7bf538ee2b1168fe8bca18d7e68805bb5c029b7",
+  "stock": "c582b2ec17b8671394008e858ddfbf693fa00bf566d59166ebbc58d9344968dd",
+  "top": "9fb5174de079cb190ba65e79cebfab5113f02f46825a77a112692d75bfd4ae66"
+}

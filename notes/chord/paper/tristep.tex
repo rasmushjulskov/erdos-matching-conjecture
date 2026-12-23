@@ -5,7 +5,10 @@ It uses only the elementary bases of Section~\ref{sec:tower} and
 \(\LS(3,r-1)\) in the induction. In particular no exchange
 calculation on permutations is needed for this route. We derive
 exactly the system of Section~\ref{sec:four}, now evaluated at
-\(m=2\). The rational comparisons are in \code{notes/chord/tri\_scalar.py}.
+\(m=2\). The compiled check of Section~\ref{sec:verification} uses this route.
+The kernel proof of Section~\ref{sec:kernel} keeps the induction and the
+split into regions, but excludes every region at \(m=2\) by the
+three-row theorem of Appendix~\ref{sec:short}. The rational comparisons are in \code{notes/chord/tri\_scalar.py}.
 
 \subsection{The clique bound}
 
@@ -58,7 +61,10 @@ Partition the \(3r-1\) labels uniformly into upper rows \(X,Z\)
 and a lower row \(Y\). Given \(X\), the functions \(G(Z)\) and
 \(H(Y)\) have this property. If \(G(X)=1\) their product is zero.
 Their conditional means are \(KG(X)\) and \(K\hH(X)\), respectively.
-Since \(A=B=1/2\), the arithmetic-geometric mean inequality gives
+By symmetry of \(X,Z\) we have
+\(\ip G{K\hH}=\E[G(Z)H(Y)]=\E[(1-G(X))G(Z)H(Y)]\). The covariance
+bound given \(X\), the arithmetic-geometric mean inequality with
+\(A=B=1/2\), and \(T\le G\) give
 \[
  \ip{G}{K\hH}\le \E[(1-G)(KT)^2]\le \E[(1-T)(KT)^2].
 \]

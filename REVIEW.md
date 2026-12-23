@@ -1,6 +1,6 @@
 # Reviewing the Erdős matching conjecture
 
-This computer-assisted proof has not been independently reviewed. Start with the [paper](notes/chord/FiniteMatching.pdf) and the [proof of the implication](src/Erdos1020General/DyadStatement.lean#L56). We omit the `Erdos1020.` prefix from names in that namespace. `CheckSigns` is a separate namespace.
+The Lean kernel checks the complete proof [without a hypothesis](proof/Statements.lean). It is computer-assisted, and no human has refereed it. Read those statements first, then the [paper](notes/chord/FiniteMatching.pdf) for the argument. We omit the `Erdos1020.` prefix from names in that namespace.
 
 ## The claim
 
@@ -16,13 +16,13 @@ Take all $r$-sets on $kr-1$ points, or all $r$-sets meeting a fixed set of $k-1$
 
 ## Reading order
 
-1. **Check the quantifiers.** Compare [Theorem 1.1](notes/chord/paper/introduction.tex#L8) with [`Paper.matching_bound`](src/Erdos1020General/PaperStatements.lean#L14) and [Appendix B](notes/chord/paper/equality.tex) with [`Rigidity.classified`](src/Erdos1020General/PairAll.lean#L105). The [upstream comparison](notes/chord/upstream/Statement.lean#L77) covers $r\ge3$, $k>0$, $n\ge rk-1$. Inspect $k=1$ and $n=rk-1$ explicitly.
+1. **Check the statements.** Compare [Theorem 1.1](notes/chord/paper/introduction.tex#L8) with [`Proved.problem`](proof/Statements.lean#L12), [`Proved.sizes`](proof/Statements.lean#L17) and [`Proved.maximizers`](proof/Statements.lean#L21). Read the definitions they use: [`f`, `emcBound` and `EMCStatement`](src/Erdos1020General/Definitions.lean), [`Family`](src/Erdos1020General/TwinShift.lean#L13) and [`Rigidity.Winners`](src/Erdos1020General/PairAll.lean#L51). The last one uses [`layer`](src/Erdos1020General/TwinSections.lean#L11), [`Two.Transversal`](src/Erdos1020General/PairTight.lean#L8), [`IsStar`](src/Erdos1020General/SliceStars.lean#L17), [`starSize`](src/Erdos1020General/SliceStars.lean#L10) and [`Clique`](src/Erdos1020General/ChordEquality.lean#L11). Inspect $k=1$ and $n=rk-1$ explicitly.
 
-2. **Reduce to two layers.** [Theorem 1.2](notes/chord/paper/introduction.tex#L62) bounds a weighted sum on ranks $r,r-1$ of a $(kr-1)$-set. [`Paper.two_layers`](src/Erdos1020General/PaperStatements.lean#L29) gives the count form. [Proposition 2.5](notes/chord/paper/tower.tex#L94) and [`twinEndBridge`](src/Erdos1020General/TwinEndBridge.lean#L109) turn it into the matching bound. Check that adjoining the distinguished point preserves the forbidden matching condition.
+2. **Reduce to two layers.** [Theorem 1.2](notes/chord/paper/introduction.tex#L62) bounds a weighted sum on ranks $r,r-1$ of a $(kr-1)$-set. [Proposition 2.5](notes/chord/paper/tower.tex#L95) and [`twinEndBridge`](src/Erdos1020General/TwinEndBridge.lean#L109) turn it into the matching bound. Check that adjoining the distinguished point preserves the forbidden matching condition.
 
 3. **Isolate a counterexample.** Follow the reduction to [`Slice.Obstruction`](src/Erdos1020General/ChordObstruction.lean#L15) and the [exterior gap](notes/chord/paper/exterior.tex#L3) in [`Paper.gap`](src/Erdos1020General/PaperStatements.lean#L142). After trimming to equality, some lower rows may have fractional weight. Check where the proof uses its positive support and where it needs the actual mass.
 
-4. **Read the induction.** [Appendix D](notes/chord/paper/tristep.tex) and [`Dyad.Passed.base`](src/Erdos1020General/DyadExclude.lean#L60) handle three rows by induction on rank. [Proposition E.1](notes/chord/paper/pencil.tex#L8) and [`Slice.Traces.Pencil.below_high`](src/Erdos1020General/PencilComplete.lean#L32) remove the high region. Check the smaller parameters at rank three, where the graph case supplies the start.
+4. **Read the induction.** [`Slice.AnalyticInput`](src/Erdos1020General/ChordConclusion.lean#L15) is the whole induction step: no obstruction at $(k,r)$, given the inequality at the smaller parameters. [`Tri.excludes_three`](proof/src/Erdos1020General/TriJoin.lean#L194) excludes every region at $k=3$. Check the smaller parameters at rank three, where the graph case supplies the start.
 
 <!-- page -->
 
@@ -30,18 +30,14 @@ Take all $r$-sets on $kr-1$ points, or all $r$-sets meeting a fixed set of $k-1$
 
 5. **From a family to numbers.** In [Sections 7–9](notes/chord/paper/moment.tex) and [`Slice.Traces.Moments.realize`](src/Erdos1020General/MomentSetup.lean#L96), a hypothetical obstruction supplies a feasible system of moment inequalities. Trace one diagonal and one off-diagonal entry. Check signs, factors of two, monomial bounds and which layer normalizes each average. Only this direction of the reduction is needed.
 
-6. **From bytes to a contradiction.** Follow the [sign test](notes/chord/paper/verification.tex#L21), [`Dyad.coefficient_ok`](src/Erdos1020General/DyadValues.lean#L100) and [`Dyad.reject_bytes`](src/Erdos1020General/DyadScore.lean#L54). A sum of nonnegative terms would have a strictly negative upper bound. Inspect the error charged for rounding and discarded degrees, especially near zero reciprocal parameters in the [unbounded corner](notes/chord/paper/verification.tex#L155).
+6. **Ranges excluded in general.** [Proposition 11.2](notes/chord/paper/kernel.tex#L48) removes the high region by [Proposition E.1](notes/chord/paper/pencil.tex#L8) and large ranges of the other six regions. The paper proves the high and far rows of its table. For the other rows [Appendix G](notes/chord/paper/shortlist.tex) gives outlines, and the proof is the Lean source. The [concordance](THEOREMS.md) links every row to its theorem.
 
-7. **From finitely many tests to all integers.** Inspect [`Dyad.cover`](src/Erdos1020General/DyadCoverage.lean#L82) and [`Dyad.Passed.no_loss`](src/Erdos1020General/DyadExclude.lean#L50). Check strip endpoints, the corner and the three-row inventory. The original seven-region claim in Section 10 is separate. The executable covers six regions and five evaluation rules, with $(6383-781)+(488-29)=6061$ keys.
+7. **The remaining 2,769 signs.** In each, a sum of nonnegative terms would have a strictly negative upper bound. Follow the [sign test](notes/chord/paper/verification.tex#L25). Inspect the error charged for rounding and discarded degrees, especially near zero reciprocal parameters in the [unbounded corner](notes/chord/paper/verification.tex#L159). The final join requires a sign at every position left in a closed list. [`Stamp.Dispatch.StampClosing.pending_count`](proof/src/Erdos1020General/StampClosing.lean#L47) proves that none is missing.
 
-## What must be computed
+## What the checks establish
 
-The kernel proves that [`Dyad.verify`](src/Erdos1020General/DyadRoster.lean#L86) returning `true` implies [`Problem`](src/Erdos1020General/DyadStatement.lean#L36), via [`Dyad.verify_passed`](src/Erdos1020General/DyadExclude.lean#L24) and [`Dyad.Passed.complete`](src/Erdos1020General/DyadTheorem.lean#L11). The same premise gives the equality classification. The [recorded runs](meta/observed-runs.json) returned `true` with both original and compact data. This last result relies on the compiled code, runtime, arithmetic implementation and hardware. A complete kernel proof of the Boolean result remains in progress.
+The [full check](proof/README.md) compiles all 11,179 modules from source and replays each with Lean's kernel. The results use only `propext`, `Classical.choice` and `Quot.sound`, and the check proves the [pinned public statement](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1020.lean). A second kernel, NanoDa, has checked the theorem behind `Proved.problem`, the value for $r\ge3$. It has not checked ranks 1 and 2, the classification or the comparison with the public statement. One still has to trust the kernel, the compiled Mathlib files, the machine and the [wording of the statements](proof/README.md#what-remains-to-be-trusted).
 
-For an independent check, follow [VERIFYING.md](VERIFYING.md) on a clean clone. Inspect [`CheckSigns.direct`](notes/chord/readback/CheckSigns.lean#L74) to see how it constructs one function from distinct keys and calls the theorem's verifier. A successful sample cannot establish the result.
+An [earlier check](VERIFYING.md) from v2.0.0 uses other data. There the kernel proves that [`Dyad.verify`](src/Erdos1020General/DyadRoster.lean#L86) returning `true` implies the result, and a compiled program evaluates it on 6,061 entries. The complete proof does not depend on it.
 
-One useful stress test is the [smallest group margin](notes/spectra/chord-groups.txt) on the original data. It occurs in the medium region at $5/288\le x\le7/384$ and $7/192\le y\le11/288$. Recheck that the upper bound remains strictly negative after all error terms. Compact factors can give different margins.
-
-For a discrepancy, record the revision, input hashes, command, transcript and first failing key if available. For a proof issue, identify the first unsupported implication.
-
-The [concordance](THEOREMS.md) lists all 18 numbered results, including the stronger prose claims and separate computations.
+For a discrepancy, record the revision, command, module or key, and transcript. For a proof issue, identify the first unsupported implication. The concordance lists all 22 numbered results and says which claims are argued only in prose.

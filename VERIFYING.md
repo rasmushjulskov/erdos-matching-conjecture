@@ -1,6 +1,8 @@
-# Reproducing the computer-assisted proof · v2.0.0
+# The compiled check of v2.0.0
 
-Start with the [review guide](REVIEW.md). The target is a **kernel-checked implication** and **a separate execution** establishing its premise on concrete inputs. There is no complete kernel-only proof of the numerical result in this distribution. The computer-assisted proof has not been independently reviewed.
+**The complete proof does not need this page.** It has no computational premise. Its check is described in [proof/README.md](proof/README.md). This page keeps the earlier route, in which a compiled program evaluates the numerical part, as a separate check with other data.
+
+Start with the [review guide](REVIEW.md). The target is a **kernel-checked implication** and **a separate execution** establishing its premise on concrete inputs. AI referees at Erdős Problem a Day [reviewed v2.0.0](https://erdosproblemaday.com/submission/cfk54v). They compiled the 553 modules of this route, replayed them with Lean's kernel and ran the sign test on all 6,061 entries. They also wrote [their own exact-integer checker](https://github.com/pw/erdosproblemaday-verification/tree/main/1020/hjulskov-matching-conjecture-computer-assisted). It found all 6,061 values strictly negative and the same smallest margin in each of the 30 groups. It takes the symbolic tables from the Lean definitions here. They read the classification but did not build it. No human has refereed the proof.
 
 ## Fresh clone to the result
 

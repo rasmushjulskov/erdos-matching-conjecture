@@ -1,0 +1,429 @@
+{
+  "binding": {
+    "clean": "5101c681ac07c005b2b7a30b5a3d09a9b4d1e616a828055e315fc770f3fb31ce",
+    "jobs": {
+      "core-1": "a2305fc67369647a2c3804098d79e1f793a2d5abff189de347448b6faaf555e4",
+      "core-2": "785be5cc7bc0a8b23800b1f39acbe0a2517253ab3b210bd9b981f3351f21ab87",
+      "join": "66edb8c68762a834ee0e5f18092298b1e8fd956c03c179e4bccc0768f3175ded",
+      "part-001": "4b5c1e2663dc1593317763e704e384b65b8cbdf87b8c6ee2b4d21ae369416f26",
+      "part-002": "2eb864d94c2a2465c07b345b8e3ebb3bf51481c4196ec2408eb233499f235e5b",
+      "part-003": "160d159d0117ebe64fc42fe66a276e75654cf2e5cfee58d870e5f0ba2ddbc0eb",
+      "part-004": "876275ba269160154acdb872bb757d3b2501fd7a549b78c6d65fa1c9542a3e4b",
+      "part-005": "fad452b2aa417064093ecc1d256112c28d091cf40725b530c7a9a52f00495afb",
+      "part-006": "89b14ed477db563e681b49def658affce0b7ca8c4511fd7877032f56051c4ca4",
+      "part-007": "25f8a428c6c715f7bf1b52cd0477e1987699dc3d285a941e6098adf06e313a6a",
+      "part-008": "3b42d554437773adc628165dd6898780f8c4e1bcef276ad323b6f7469df985b7",
+      "part-009": "dcce0e777827eb53374ab029001116b70c683f76e6e20dc7c055b52a6437c38c",
+      "part-010": "bb9134f51b1a595628fe35b2a97716080333f5faa86294cec57ab0b46d32cb2a",
+      "part-011": "b2ef41f9f9133e2074433becfe337ddae1146b1c44ccb0ab79d01d04aea468f7",
+      "part-012": "a397d503903a215e24cb0f31f0b96768bb22efccba0665e20f471f075841d417",
+      "part-013": "b8654cde3bcf925b3e81de6b728de67ea6b098ed05cbb96b11258b262a595b37",
+      "part-014": "4d8488bd70d0ec046d3a1ee6517fe7795a4e29ed6ff30e7f21dbf87fdb20c6ea",
+      "part-015": "29c3228b1949b728a831986a7350a5dfed429653b9875133efb1bb3f1db97666",
+      "part-016": "d0500a207265621680e593f93aa24f052b0fc488d496a529ec4e2d82f1021279",
+      "part-017": "5a2c54ea8fc40940344b3b4fb44f8aa89011c4a5bee9413ad12a10f3f5b62d86"
+    },
+    "objects": "87d89c3c18766173931031b19dbd67fcf0f8e011ce15535ea98f24ab2f07b07a",
+    "old": "d55fdbe9e8c766f840379cd8c787b77c9ea23b101ad088547905f7fcbc48a943",
+    "plan": "b99a769c7ddf3136d25b03acfc665e8e03f97b8e77ef73097f9fcb3b7356cd0e",
+    "reader": "bc558b15ae12e4f9b32d2f0cb839ff69d05403ea2b0273b07c6d4b0f228f2aa9",
+    "sources": "8d1fbf48629ab30705d750a46ac02fa8635b01f1898e8f306fc538450b1fb7e3",
+    "table": "26aa6f79f487b6462cd7b393e1f893bf11506ff72fbd97be424f953fb3e2ee94",
+    "totals": {
+      "compared": 35,
+      "identical": 11144,
+      "modules": 11179
+    }
+  },
+  "binding_controls": [
+    "core-1 2305 modules 0 imports 11 changes rejected",
+    "core-2 194 modules 1754 imports 13 changes rejected",
+    "join 741 modules 10438 imports 13 changes rejected",
+    "part-001 184 modules 747 imports 13 changes rejected",
+    "part-002 325 modules 2426 imports 13 changes rejected",
+    "part-003 308 modules 614 imports 13 changes rejected",
+    "part-004 305 modules 593 imports 13 changes rejected",
+    "part-005 348 modules 636 imports 13 changes rejected",
+    "part-006 393 modules 647 imports 13 changes rejected",
+    "part-007 404 modules 834 imports 13 changes rejected",
+    "part-008 432 modules 632 imports 13 changes rejected",
+    "part-009 450 modules 625 imports 13 changes rejected",
+    "part-010 532 modules 603 imports 13 changes rejected",
+    "part-011 575 modules 852 imports 13 changes rejected",
+    "part-012 528 modules 599 imports 13 changes rejected",
+    "part-013 542 modules 591 imports 13 changes rejected",
+    "part-014 544 modules 599 imports 13 changes rejected",
+    "part-015 553 modules 621 imports 13 changes rejected",
+    "part-016 631 modules 2413 imports 13 changes rejected",
+    "part-017 885 modules 816 imports 13 changes rejected"
+  ],
+  "composition": {
+    "admitted": "6dd43c252bc4c41833f31110bad52b44a68bb36f509124684036a791d9d50e50",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "clean": "eb29877f6a62a437e3f9c08d6adb2b90a4a4d671da231c3e76c62377b483a47b",
+    "declaration_names_sha256": "0e72ada5ccca45f8183bce132e4d1363e0cb7155c8dffc549f1132620d164429",
+    "declarations": 1652912,
+    "edges": 75762,
+    "groups": {
+      "application": 10,
+      "core": 20,
+      "final": 2,
+      "joins": 1,
+      "leaf": 372,
+      "legacy": 13,
+      "library": 5,
+      "poly": 1
+    },
+    "imports": 1839263,
+    "inventory": "45ec089e9e2ee7961fe821df670cd1b1ae173e72962fed4f1425bd588a6c0abc",
+    "kinds": {
+      "axiom": 3,
+      "def": 188107,
+      "inductive": 3391,
+      "opaque": 18,
+      "quot": 4,
+      "thm": 1461389
+    },
+    "missing": 0,
+    "modules": 11179,
+    "ordered": "d001520a27588d90807df5d55fe60194afd2eb02099fe71968dc22b324d70737",
+    "owners": 1461389,
+    "pages": 424,
+    "pieces": 3700,
+    "plan": "b99a769c7ddf3136d25b03acfc665e8e03f97b8e77ef73097f9fcb3b7356cd0e",
+    "rechecks": 59759,
+    "signature": "f077a17fe7af735516659abf580e0f3ac05223b9685dc049b27db504c19ab4bc",
+    "sources": "8d1fbf48629ab30705d750a46ac02fa8635b01f1898e8f306fc538450b1fb7e3",
+    "status": "COMPOSED",
+    "target": "Erdos1020.Stamp.Dispatch.StampTheorem.erdos_1020",
+    "theorem_names_sha256": "90ea217fe44cd589205f28f06d29a15572f82be0f40d51f542114af5ef33398e",
+    "worker_roles": "016ee65fdf5729e925d465e2a22c05b04e7cac8e50837cd09d24351dcef75b7b",
+    "workers": "b8a942d63778afa115428b711f408acfff0227e2ff16cd88cda7a03e963074a7"
+  },
+  "init": {
+    "absent": [
+      [
+        "Nat",
+        "xor"
+      ]
+    ],
+    "admitted": "6dd43c252bc4c41833f31110bad52b44a68bb36f509124684036a791d9d50e50",
+    "distinct": 543,
+    "init_sha256": "c3888ac0b0719d7076b43de1c01cde1e4ea59da84e169b99c6895461e97913c0",
+    "occurrences": 145563,
+    "pages": 424,
+    "refusals": {},
+    "scope": "complete",
+    "xor_pages": 0
+  },
+  "init_audit": [
+    "644 pages, 544 declarations of Init compared, 543 of them occur, 0 differ []",
+    "asked for but in no page so far: ['Nat.xor']"
+  ],
+  "last_two_pieces": {
+    "closing": {
+      "kernel_input": "7db56bc674edf3eb312bb7cf613ecaa8dd012420090a7fbf467c297bd60fe602",
+      "owned": [
+        [
+          [
+            "Erdos1020",
+            "Stamp",
+            "Dispatch",
+            "StampClosing",
+            "pending_count",
+            "_proof_1"
+          ],
+          "thm",
+          "3e484dbfd084added5195baeed2c778d9eb417c5f485931f26540fffb2e1d550",
+          "b873d5de209cb7e52b319565071559df34d84def420d1ddb49737eeedd010f7d",
+          "own"
+        ],
+        [
+          [
+            "Erdos1020",
+            "Stamp",
+            "Dispatch",
+            "StampClosing",
+            "held",
+            "_proof_1"
+          ],
+          "thm",
+          "3fac7c23405312140e6c034cc57f8b22258f58014b0e4c13ed6626cbebcba784",
+          "3928aa95514a6799c04048387802605601c7268fdb402a125e41706d3a5e7b1f",
+          "own"
+        ],
+        [
+          [
+            "Erdos1020",
+            "Stamp",
+            "Dispatch",
+            "StampClosing",
+            "held"
+          ],
+          "thm",
+          "dcbcd3761491dbb8479296de3a99b7fc59eb0197bb3e5e79210ce55f9102e96f",
+          "67d9907b4f988c77d3ae6209868f1fa69e1bff48577cd10b7d15ffee7777fa36",
+          "own"
+        ],
+        [
+          [
+            "Erdos1020",
+            "Stamp",
+            "Dispatch",
+            "StampClosing",
+            "resumed"
+          ],
+          "thm",
+          "179a482de094bf20354ea2131ddc3262456614f0105552d9bbdce59d051f1af7",
+          "49ad7daf8af8618de11f68c55954b526a83fe8078e8e5d6fde3c77384c36eb16",
+          "own"
+        ],
+        [
+          [
+            "Erdos1020",
+            "Stamp",
+            "Dispatch",
+            "StampClosing",
+            "final_problem"
+          ],
+          "thm",
+          "60475d39e95ad9936dea7e01829a40f73bdefe0ce049db0eb9902380280a4ecd",
+          "7f883ff4be83ebad6f5ebafad83361b1e9704e9d599bf42c19227f726082ee5b",
+          "own"
+        ],
+        [
+          [
+            "Erdos1020",
+            "Stamp",
+            "Dispatch",
+            "StampClosing",
+            "pending_count"
+          ],
+          "thm",
+          "a3d1e86a0ef181f294465d02e7edfa5d653653c50b8fbb272f50f322d71f5397",
+          "730556d57afc15ccdd69e86d096140835b2ceeeb70466eb0bcf1baf90d669685",
+          "own"
+        ]
+      ],
+      "receipt": "b325c0119ffc25707aafd39f97b8ebb05914ed75891af3b9a8556a835d51ba46"
+    },
+    "theorem": {
+      "kernel_input": "b2a19ef4a4c2732d30e7bd4c201bd62eb054578ca12cbaadecc6f195f692fde3",
+      "owned": [
+        [
+          [
+            "Erdos1020",
+            "Stamp",
+            "Dispatch",
+            "StampTheorem",
+            "erdos_1020"
+          ],
+          "thm",
+          "f077a17fe7af735516659abf580e0f3ac05223b9685dc049b27db504c19ab4bc",
+          "564c6392a3664d3e452f952362a39c5936bc84c7e7d9f7f9cae4c04eeef69345",
+          "own"
+        ]
+      ],
+      "receipt": "632a6dc415fe54d7cfc0753f7e78756ee5062e65fbc2ff790a467bd69ad5ee19"
+    }
+  },
+  "linear": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declaration_names_sha256": "0e72ada5ccca45f8183bce132e4d1363e0cb7155c8dffc549f1132620d164429",
+    "declarations": 1652912,
+    "edges": 75762,
+    "export_bytes": 50389435091,
+    "imports": 1839263,
+    "inventory": "45ec089e9e2ee7961fe821df670cd1b1ae173e72962fed4f1425bd588a6c0abc",
+    "kernel_cpu_s": 68991.911,
+    "kinds": {
+      "axiom": 3,
+      "def": 188107,
+      "inductive": 3391,
+      "opaque": 18,
+      "quot": 4,
+      "thm": 1461389
+    },
+    "owners": 1461389,
+    "pages": 424,
+    "peak_mb": 11316.72,
+    "peak_piece": "application-004/0002",
+    "pieces": 3700,
+    "rechecks": 59759,
+    "status": "ORDER VERIFIED",
+    "theorem_names_sha256": "90ea217fe44cd589205f28f06d29a15572f82be0f40d51f542114af5ef33398e"
+  },
+  "linux": {
+    "digest": "1ec18fd4b89edb6066b2680d3a9828031623370f7ba5cc8a37b84000cf0b94a6",
+    "linux_refusals": {},
+    "mac_refusals": {},
+    "owners": 371172,
+    "pages": 107,
+    "pieces": 921,
+    "scope": "complete"
+  },
+  "receipt_audit": [
+    "core-1 Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 2305 modules 2353 objects, 17 repeated alone, peak 10362 MB, 22b268d96144d7047223dc88824237e82ac3ad6c8b50a1541608a0b83531da4e",
+    "core-2 Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 194 modules 194 objects, 0 repeated alone, peak 4650 MB, ab7b861841a6cce6448fd364a54cfad662ecb45dc8745849e798cd6a869e70f5",
+    "join Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 741 modules 741 objects, 35 repeated alone, peak 10840 MB, 239bb3c822d5c2a9ab3e0d7bcc230583d4b0188a18be09f9cea2b34758d47da9",
+    "part-001 Linux x86_64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 184 modules 184 objects, 0 repeated alone, peak 4969 MB, d6357a0627fc05413a99b221fc0fa6fc1ad4d457b57bc96ee7c4a4c5a314815e",
+    "part-002 Linux x86_64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 325 modules 325 objects, 2 repeated alone, peak 5388 MB, 592b81373509a4cecb2f5c3f71f5c84e65c278a5d1e27757bf0fbed53ddd2d9c",
+    "part-003 Linux x86_64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 308 modules 308 objects, 0 repeated alone, peak 4352 MB, b02eb9db8204e21e5ae3e72ffdfe83e6d776f1669f55d3ef65f962f5905d9474",
+    "part-004 Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 305 modules 305 objects, 0 repeated alone, peak 3869 MB, 1ccc9f96800eaa3f314c5d0a7e211bfc8c48d09f6fe159c0f4ba56a5b40231a2",
+    "part-005 Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 348 modules 348 objects, 0 repeated alone, peak 3905 MB, bd65aa6e67ebbe1da78a85a432de41dd2f39259d0faa591d68e385f309173836",
+    "part-006 Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 393 modules 393 objects, 0 repeated alone, peak 3912 MB, 3ebb85716285c033fb5a710257927fe1e26f872315d59bd294951808ddeb060d",
+    "part-007 Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 404 modules 404 objects, 0 repeated alone, peak 4027 MB, 75ffbf4be047ce7dd12ad57c0253907533375c2cd25403e8d5822fd2cbf9241b",
+    "part-008 Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 432 modules 432 objects, 0 repeated alone, peak 3841 MB, 26d3c09923bbdb6f02b1a8aa1f94e21be8874cd1a3213a75ebde1cbca1a12c7e",
+    "part-009 Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 450 modules 450 objects, 0 repeated alone, peak 3846 MB, 013467e17acea09212b37f88996325db6ee9efa915a16fccd716940284599914",
+    "part-010 Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 532 modules 532 objects, 0 repeated alone, peak 3813 MB, 8003ceee4f767d9a4becb0bb92cea8a62a9d4319d847ed65ce23301b8c6aaf67",
+    "part-011 Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 575 modules 575 objects, 0 repeated alone, peak 4863 MB, 25ac027775d18d2dc40f45a007b304cf672707ef10b1806b762f546ea8429433",
+    "part-012 Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 528 modules 528 objects, 0 repeated alone, peak 3827 MB, aef2196b00e753e626ce6a633b5def1b83c4a987c064aa58116828c11b54b770",
+    "part-013 Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 542 modules 542 objects, 0 repeated alone, peak 3826 MB, 879e1817466205e53984be70e82f54bca6cb2e7a86d7f7793be433f0e3f2bd55",
+    "part-014 Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 544 modules 544 objects, 0 repeated alone, peak 3824 MB, 8b0cada3e7e1ba37121b5d31835f29b48ee9cc4b7708f7bba644868c1d50081f",
+    "part-015 Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 553 modules 553 objects, 0 repeated alone, peak 3828 MB, f6925fc9783ed6ab918c32e94d6aff83b56a327f51b17f906f14fc5c880b5e8f",
+    "part-016 Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 631 modules 631 objects, 0 repeated alone, peak 4574 MB, 630344592515fc070ae652b72a688384ab15d3cb0ded8e485265d103de904a12",
+    "part-017 Darwin arm64 {'lean': 'version 4.34.1, commit 5045d0056413266e57c625dcd7c365b10e377c52', 'mathlib': 'd13f23b723b8a846827a245b89c10fc7d3f11612'} 885 modules 885 objects, 0 repeated alone, peak 3729 MB, bfdb0b0d17793e80e4bef7ceed68af2181fd7479411bdcf78fe2bf7c61b767b6",
+    "jobs without a receipt here: 0",
+    "receipts held by the second kernel's binding: {'same': 20}"
+  ],
+  "sha256": {
+    "binding/complete.json": "b8289669c44a6c0173bc626cf2d75e1316402394c2adf07e859faa4b381b6aea",
+    "composed.json": "465581a855ba4dca9d881312a587f57219673768947ede2aa396245e43d8a493",
+    "logs/00048-proof.log": "eb364bab0337fb104a3d851b694013fd4c284e7aea4cbc733c9c9e27546a8f3c",
+    "logs/00049-compose.log": "d204fd4bca00fc6851e48929b1f687a209960b1e73806993bd16c1a2535cfab2",
+    "logs/bind-final.log": "ef46a9fe592ac637e934cfdd543606082cd262b2e1b390564d3e73e3d2294a64",
+    "logs/controls-all-final.log": "a1aa4445414b2a291f7575336cd7815bfbc213037da4379be1ea0eaea911965b",
+    "logs/coverage-final.log": "acd8584b64c556f522d4d0ed1d6aecb93d89e78502220f205f23f556ae0d5634",
+    "logs/exchange.log": "d2f35c3c1a3a8f38f2c676e50b296b1374ebe6a86053a3a884b9ecbf460b2219",
+    "logs/linear-final.log": "a0510152fa111bbd5ab1e929aceda776d01fa47c462b163fd4003dd67252523f",
+    "logs/review-all.log": "321cf760212639af9da7d21385c2e537de7fdfc76fa7ee27bb569d30ccbabe70",
+    "logs/review-final.log": "937f8504e10aaaacf3d6bd560866d0d5b54ef0e4b9f71b18cbdfaec027d9d1ac",
+    "order.json.gz": "02cf0659396080007632cc767cbef85792a88b538349c1eea95f05f62270f7a7",
+    "pages.json.gz": "d2e0f0c1a0a2430ca5fbe28a4dea6c2879f6b6dbf028603733f50401fd6965ae",
+    "review/final/init.catalog": "c3888ac0b0719d7076b43de1c01cde1e4ea59da84e169b99c6895461e97913c0",
+    "review/linux-results.json": "a799999404ceae2910a84fa321f3a9c41527d1891178bc09cd4b5694973905ed"
+  },
+  "structural_comparisons": {
+    "core-1": {
+      "Erdos1020General.NodeData": [
+        91
+      ],
+      "Erdos1020General.NodeFlow": [
+        10
+      ],
+      "Erdos1020General.NodePiece": [
+        118
+      ],
+      "Erdos1020General.Outer33Cash": [
+        26
+      ],
+      "Erdos1020General.Outer48Cash": [
+        26
+      ],
+      "Erdos1020General.OuterCash": [
+        26
+      ],
+      "Erdos1020General.OuterJump": [
+        29
+      ],
+      "Erdos1020General.OuterThin": [
+        22
+      ],
+      "Erdos1020General.PeakBalance": [
+        18
+      ],
+      "Erdos1020General.PeakProduct": [
+        17
+      ],
+      "Erdos1020General.RankBand": [
+        38
+      ],
+      "Erdos1020General.RankChord": [
+        33
+      ],
+      "Erdos1020General.RankDelete": [
+        12
+      ],
+      "Erdos1020General.RankFee": [
+        14
+      ],
+      "Erdos1020General.RankLoss": [
+        17
+      ],
+      "Erdos1020General.RankResponse": [
+        20
+      ],
+      "Erdos1020General.StampBands": [
+        39
+      ],
+      "Erdos1020General.StampFourLowBase": [
+        19
+      ],
+      "Erdos1020General.StampMask": [
+        72
+      ],
+      "Erdos1020General.StampNeutral": [
+        45
+      ],
+      "Erdos1020General.StampOps": [
+        14
+      ],
+      "Erdos1020General.StampUnused": [
+        38
+      ]
+    },
+    "core-2": {
+      "Erdos1020General.SignWitnessRectInverse": [
+        77
+      ],
+      "Erdos1020General.SignWitnessRectSeries": [
+        107
+      ],
+      "Erdos1020General.TriDegrees": [
+        59
+      ],
+      "Erdos1020General.TriScal": [
+        73
+      ],
+      "Erdos1020General.TriStates": [
+        34
+      ],
+      "Erdos1020General.TriSwaps": [
+        35
+      ],
+      "Erdos1020General.TriTests": [
+        27
+      ]
+    },
+    "join": {
+      "Erdos1020General.StampClosing": [
+        13
+      ],
+      "Erdos1020General.StampCornerMiddleBase": [
+        19
+      ],
+      "Erdos1020General.StampFourFarBase": [
+        19
+      ],
+      "Erdos1020General.StampFourMiddleBase": [
+        19
+      ],
+      "Erdos1020General.StampTheorem": [
+        4
+      ]
+    },
+    "part-011": {
+      "Erdos1020General.StampYMediumBase": [
+        21
+      ]
+    }
+  }
+}
