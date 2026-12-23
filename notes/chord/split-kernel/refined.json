@@ -1,0 +1,790 @@
+{
+  "audit_sha256": "2eb7b7ae2be79ae229efadc1240bb6cac6353bda8b4fbf2aea862023541b757a",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "declarations": 33573,
+  "groups": [
+    {
+      "cpu_s": 45.062,
+      "first": 0,
+      "inputs": 114874192,
+      "new_owners": 14207,
+      "original": "4e65ac12b6b1dc85c1236dca246dcce281f51c3d43503c28c1677ec664a938b7",
+      "parts": 1,
+      "peak_mb": 5715.04,
+      "read": {
+        "cpu": 4.268,
+        "exit": 0,
+        "footprint_mb": 121.19,
+        "rss_mb": 121.88,
+        "wall": 4.397
+      },
+      "seed": 0
+    },
+    {
+      "cpu_s": 3.44,
+      "first": 1,
+      "inputs": 6135346,
+      "new_owners": 274,
+      "original": "139490d7b0e5b3c1ab06120e7037dd785c170798d2c410ba8b4f40b11a862cdd",
+      "parts": 1,
+      "peak_mb": 353.6,
+      "read": {
+        "cpu": 0.193,
+        "exit": 0,
+        "footprint_mb": 13.71,
+        "rss_mb": 14.48,
+        "wall": 0.224
+      },
+      "seed": 1
+    },
+    {
+      "cpu_s": 15.773,
+      "first": 2,
+      "inputs": 22253597,
+      "new_owners": 291,
+      "original": "a24099a21194dd11ff5e0b30fec71f824dcbfa1296483e3dea1dd1aca7ca5672",
+      "parts": 1,
+      "peak_mb": 1141.34,
+      "read": {
+        "cpu": 0.326,
+        "exit": 0,
+        "footprint_mb": 16.19,
+        "rss_mb": 16.94,
+        "wall": 0.332
+      },
+      "seed": 2
+    },
+    {
+      "cpu_s": 43.088,
+      "first": 3,
+      "inputs": 43561786,
+      "new_owners": 1063,
+      "original": "9fb0c68b33ac4f134ca2a410b1b72ecadf947a0a9ecc6d0891db094c4ae59fb3",
+      "parts": 1,
+      "peak_mb": 1375.24,
+      "read": {
+        "cpu": 0.5,
+        "exit": 0,
+        "footprint_mb": 16.61,
+        "rss_mb": 17.33,
+        "wall": 0.552
+      },
+      "seed": 3
+    },
+    {
+      "cpu_s": 74.667,
+      "first": 4,
+      "inputs": 18073859,
+      "limit": 64,
+      "new_owners": 487,
+      "original": "8c37edac248acc12ef3a1a9febceef0be8661c764643acaf86eb3d25ef36df5b",
+      "parts": 8,
+      "peak_mb": 4143.73,
+      "projection": {
+        "cpu": 0.192,
+        "exit": 0,
+        "footprint_mb": 28.33,
+        "rss_mb": 29.07,
+        "wall": 0.224
+      },
+      "read": {
+        "cpu": 0.204,
+        "exit": 0,
+        "footprint_mb": 14.29,
+        "rss_mb": 15.04,
+        "wall": 0.224
+      },
+      "seed": 4
+    },
+    {
+      "cpu_s": 12.022,
+      "first": 12,
+      "inputs": 8615107,
+      "new_owners": 572,
+      "original": "c7c8b621420f19ff716363f599dd9889adafccab934343a682103029cf95b246",
+      "parts": 1,
+      "peak_mb": 720.19,
+      "read": {
+        "cpu": 0.223,
+        "exit": 0,
+        "footprint_mb": 14.65,
+        "rss_mb": 15.42,
+        "wall": 0.334
+      },
+      "seed": 5
+    },
+    {
+      "cpu_s": 15.762,
+      "first": 13,
+      "inputs": 22114730,
+      "new_owners": 291,
+      "original": "0f435420231afc680a682a118affcb0a55b2358f4a64880fecd2cf7f2ce21ce4",
+      "parts": 1,
+      "peak_mb": 1127.07,
+      "read": {
+        "cpu": 0.321,
+        "exit": 0,
+        "footprint_mb": 16.68,
+        "rss_mb": 17.43,
+        "wall": 0.436
+      },
+      "seed": 6
+    },
+    {
+      "cpu_s": 43.011,
+      "first": 14,
+      "inputs": 43588553,
+      "new_owners": 1063,
+      "original": "65f827a6993de94419241b9452dde19ba3eda514766b4928c8efb60954afa1f5",
+      "parts": 1,
+      "peak_mb": 1378.16,
+      "read": {
+        "cpu": 0.5,
+        "exit": 0,
+        "footprint_mb": 17.6,
+        "rss_mb": 18.33,
+        "wall": 0.554
+      },
+      "seed": 7
+    },
+    {
+      "cpu_s": 43.357,
+      "first": 15,
+      "inputs": 43621693,
+      "new_owners": 1063,
+      "original": "4caa1347b797026d2a0803df738f93ad495fc7a77590b569f0331b31bdf551e1",
+      "parts": 1,
+      "peak_mb": 1374.78,
+      "read": {
+        "cpu": 0.499,
+        "exit": 0,
+        "footprint_mb": 17.73,
+        "rss_mb": 18.45,
+        "wall": 0.554
+      },
+      "seed": 8
+    },
+    {
+      "cpu_s": 92.819,
+      "first": 16,
+      "inputs": 10117163,
+      "new_owners": 1302,
+      "original": "adfa5d5a14bea6cd73bed799b272cf552a9a0f7e7b69dd99c7ebaa076b580532",
+      "parts": 1,
+      "peak_mb": 2826.62,
+      "read": {
+        "cpu": 0.268,
+        "exit": 0,
+        "footprint_mb": 16.22,
+        "rss_mb": 16.99,
+        "wall": 0.32
+      },
+      "seed": 9
+    },
+    {
+      "cpu_s": 7.386,
+      "first": 17,
+      "inputs": 12325777,
+      "new_owners": 160,
+      "original": "2c03dc74535ac48f572dc175bdd0d3552755f8566185ebda418802c7f8270d33",
+      "parts": 1,
+      "peak_mb": 671.66,
+      "read": {
+        "cpu": 0.241,
+        "exit": 0,
+        "footprint_mb": 15.12,
+        "rss_mb": 15.89,
+        "wall": 0.327
+      },
+      "seed": 10
+    },
+    {
+      "cpu_s": 19.99,
+      "first": 18,
+      "inputs": 23923048,
+      "new_owners": 578,
+      "original": "ca005e6ad5e20e2728e2a98b5b8145e786bc9828753b07d74949655d587b2f68",
+      "parts": 1,
+      "peak_mb": 987.3,
+      "read": {
+        "cpu": 0.348,
+        "exit": 0,
+        "footprint_mb": 17.43,
+        "rss_mb": 18.19,
+        "wall": 0.426
+      },
+      "seed": 11
+    },
+    {
+      "cpu_s": 20.041,
+      "first": 19,
+      "inputs": 22416659,
+      "new_owners": 380,
+      "original": "844474c7a916e0848adaa2466b485e5b08f12bc422359060e87c316c21befab0",
+      "parts": 1,
+      "peak_mb": 1268.45,
+      "read": {
+        "cpu": 0.328,
+        "exit": 0,
+        "footprint_mb": 15.5,
+        "rss_mb": 16.27,
+        "wall": 0.334
+      },
+      "seed": 12
+    },
+    {
+      "cpu_s": 0.305,
+      "first": 20,
+      "inputs": 25673452,
+      "new_owners": 4,
+      "original": "638619ee2e108d6f307ce32a7f76657da1b8b1841be0bac55430977f08f4541d",
+      "parts": 1,
+      "peak_mb": 33.44,
+      "read": {
+        "cpu": 0.538,
+        "exit": 0,
+        "footprint_mb": 19.38,
+        "rss_mb": 20.15,
+        "wall": 0.55
+      },
+      "seed": 13
+    },
+    {
+      "cpu_s": 70.645,
+      "first": 21,
+      "inputs": 12534978,
+      "limit": 64,
+      "new_owners": 464,
+      "original": "0ce4bcafb6561b145c896078bf87f45b8fee3fca06786463813555d4c35edbe2",
+      "parts": 8,
+      "peak_mb": 4143.48,
+      "projection": {
+        "cpu": 0.167,
+        "exit": 0,
+        "footprint_mb": 26.92,
+        "rss_mb": 27.66,
+        "wall": 0.224
+      },
+      "read": {
+        "cpu": 0.204,
+        "exit": 0,
+        "footprint_mb": 13.73,
+        "rss_mb": 14.5,
+        "wall": 0.217
+      },
+      "seed": 14
+    },
+    {
+      "cpu_s": 195.761,
+      "first": 29,
+      "inputs": 26594748,
+      "limit": 360,
+      "new_owners": 1799,
+      "original": "50768b66edc4c6cd15e541999daec917b16bfe34a7fa8ef5cc42cfc855a8aa2a",
+      "parts": 5,
+      "peak_mb": 7852.87,
+      "projection": {
+        "cpu": 0.266,
+        "exit": 0,
+        "footprint_mb": 37.63,
+        "rss_mb": 38.37,
+        "wall": 0.334
+      },
+      "read": {
+        "cpu": 0.277,
+        "exit": 0,
+        "footprint_mb": 16.47,
+        "rss_mb": 17.25,
+        "wall": 0.334
+      },
+      "seed": 15
+    }
+  ],
+  "inventory": "905aa71bf7b05d50bfc96136e7bf538ee2b1168fe8bca18d7e68805bb5c029b7",
+  "owners": 23998,
+  "peak_mb": 7852.87,
+  "pieces": [
+    {
+      "imports": 0,
+      "index": 0,
+      "nanoda": {
+        "cpu": 45.062,
+        "exit": 0,
+        "footprint_mb": 5715.04,
+        "rss_mb": 5358.03,
+        "wall": 45.866
+      },
+      "owners": 14207,
+      "sha256": "4e65ac12b6b1dc85c1236dca246dcce281f51c3d43503c28c1677ec664a938b7",
+      "size": 114874192
+    },
+    {
+      "imports": 488,
+      "index": 1,
+      "nanoda": {
+        "cpu": 3.44,
+        "exit": 0,
+        "footprint_mb": 352.75,
+        "rss_mb": 353.6,
+        "wall": 3.476
+      },
+      "owners": 274,
+      "sha256": "139490d7b0e5b3c1ab06120e7037dd785c170798d2c410ba8b4f40b11a862cdd",
+      "size": 6135346
+    },
+    {
+      "imports": 514,
+      "index": 2,
+      "nanoda": {
+        "cpu": 15.773,
+        "exit": 0,
+        "footprint_mb": 1089.73,
+        "rss_mb": 1141.34,
+        "wall": 15.827
+      },
+      "owners": 291,
+      "sha256": "a24099a21194dd11ff5e0b30fec71f824dcbfa1296483e3dea1dd1aca7ca5672",
+      "size": 22253597
+    },
+    {
+      "imports": 549,
+      "index": 3,
+      "nanoda": {
+        "cpu": 43.088,
+        "exit": 0,
+        "footprint_mb": 1144.82,
+        "rss_mb": 1375.24,
+        "wall": 43.299
+      },
+      "owners": 1063,
+      "sha256": "9fb0c68b33ac4f134ca2a410b1b72ecadf947a0a9ecc6d0891db094c4ae59fb3",
+      "size": 43561786
+    },
+    {
+      "imports": 17,
+      "index": 4,
+      "nanoda": {
+        "cpu": 14.528,
+        "exit": 0,
+        "footprint_mb": 3119.37,
+        "rss_mb": 3118.79,
+        "wall": 14.564
+      },
+      "owners": 64,
+      "sha256": "bc421b47eb5cd5ca12947b6d004d070d5fd3ecaac9101531a3d19d8f077a3504",
+      "size": 630203
+    },
+    {
+      "imports": 19,
+      "index": 5,
+      "nanoda": {
+        "cpu": 19.912,
+        "exit": 0,
+        "footprint_mb": 4143.73,
+        "rss_mb": 4142.56,
+        "wall": 19.966
+      },
+      "owners": 64,
+      "sha256": "cb1ce8f362cfcb486926b91c2e7f13024418bd5763cc419667d4b606e407320b",
+      "size": 628261
+    },
+    {
+      "imports": 19,
+      "index": 6,
+      "nanoda": {
+        "cpu": 12.084,
+        "exit": 0,
+        "footprint_mb": 2651.16,
+        "rss_mb": 2650.73,
+        "wall": 12.171
+      },
+      "owners": 64,
+      "sha256": "b00f01bf21bb69917a6bf32e06b78665011964711050f4a1dca2d8febf75404b",
+      "size": 733549
+    },
+    {
+      "imports": 19,
+      "index": 7,
+      "nanoda": {
+        "cpu": 12.175,
+        "exit": 0,
+        "footprint_mb": 2569.67,
+        "rss_mb": 2569.31,
+        "wall": 12.274
+      },
+      "owners": 64,
+      "sha256": "51ff998939e165eb8ea7d6a4351aec0e204e95ce9f9d792193dafedd3e89842a",
+      "size": 685055
+    },
+    {
+      "imports": 27,
+      "index": 8,
+      "nanoda": {
+        "cpu": 5.9,
+        "exit": 0,
+        "footprint_mb": 1299.53,
+        "rss_mb": 1299.82,
+        "wall": 5.988
+      },
+      "owners": 64,
+      "sha256": "0a4b964ee17293960b3e98f9110cf072dc9c0a2647118c8840eba5ed2acbca5e",
+      "size": 2470489
+    },
+    {
+      "imports": 19,
+      "index": 9,
+      "nanoda": {
+        "cpu": 4.443,
+        "exit": 0,
+        "footprint_mb": 1109.85,
+        "rss_mb": 1110.21,
+        "wall": 4.547
+      },
+      "owners": 64,
+      "sha256": "c9294925e09c51d929a7b6e7f1fe3ca851663c324e85602e6aea763b154ec015",
+      "size": 552944
+    },
+    {
+      "imports": 378,
+      "index": 10,
+      "nanoda": {
+        "cpu": 4.1,
+        "exit": 0,
+        "footprint_mb": 796.17,
+        "rss_mb": 796.69,
+        "wall": 4.13
+      },
+      "owners": 64,
+      "sha256": "5730c0c82a4ae316840bc772997ae5f3765d6f43bc0fa2d101f29835760a06c3",
+      "size": 4879326
+    },
+    {
+      "imports": 433,
+      "index": 11,
+      "nanoda": {
+        "cpu": 1.525,
+        "exit": 0,
+        "footprint_mb": 314.08,
+        "rss_mb": 315.06,
+        "wall": 1.627
+      },
+      "owners": 39,
+      "sha256": "e2887548fc9c77974b5c2d084ee69f74ccd12d0c6985e295dbba11a3e84740a7",
+      "size": 7494032
+    },
+    {
+      "imports": 488,
+      "index": 12,
+      "nanoda": {
+        "cpu": 12.022,
+        "exit": 0,
+        "footprint_mb": 719.36,
+        "rss_mb": 720.19,
+        "wall": 12.115
+      },
+      "owners": 572,
+      "sha256": "c7c8b621420f19ff716363f599dd9889adafccab934343a682103029cf95b246",
+      "size": 8615107
+    },
+    {
+      "imports": 514,
+      "index": 13,
+      "nanoda": {
+        "cpu": 15.762,
+        "exit": 0,
+        "footprint_mb": 1075.28,
+        "rss_mb": 1127.07,
+        "wall": 15.882
+      },
+      "owners": 291,
+      "sha256": "0f435420231afc680a682a118affcb0a55b2358f4a64880fecd2cf7f2ce21ce4",
+      "size": 22114730
+    },
+    {
+      "imports": 549,
+      "index": 14,
+      "nanoda": {
+        "cpu": 43.011,
+        "exit": 0,
+        "footprint_mb": 1144.36,
+        "rss_mb": 1378.16,
+        "wall": 43.128
+      },
+      "owners": 1063,
+      "sha256": "65f827a6993de94419241b9452dde19ba3eda514766b4928c8efb60954afa1f5",
+      "size": 43588553
+    },
+    {
+      "imports": 549,
+      "index": 15,
+      "nanoda": {
+        "cpu": 43.357,
+        "exit": 0,
+        "footprint_mb": 1144.41,
+        "rss_mb": 1374.78,
+        "wall": 43.41
+      },
+      "owners": 1063,
+      "sha256": "4caa1347b797026d2a0803df738f93ad495fc7a77590b569f0331b31bdf551e1",
+      "size": 43621693
+    },
+    {
+      "imports": 533,
+      "index": 16,
+      "nanoda": {
+        "cpu": 92.819,
+        "exit": 0,
+        "footprint_mb": 2805.63,
+        "rss_mb": 2826.62,
+        "wall": 93.249
+      },
+      "owners": 1302,
+      "sha256": "adfa5d5a14bea6cd73bed799b272cf552a9a0f7e7b69dd99c7ebaa076b580532",
+      "size": 10117163
+    },
+    {
+      "imports": 514,
+      "index": 17,
+      "nanoda": {
+        "cpu": 7.386,
+        "exit": 0,
+        "footprint_mb": 619.79,
+        "rss_mb": 671.66,
+        "wall": 7.466
+      },
+      "owners": 160,
+      "sha256": "2c03dc74535ac48f572dc175bdd0d3552755f8566185ebda418802c7f8270d33",
+      "size": 12325777
+    },
+    {
+      "imports": 549,
+      "index": 18,
+      "nanoda": {
+        "cpu": 19.99,
+        "exit": 0,
+        "footprint_mb": 820.05,
+        "rss_mb": 987.3,
+        "wall": 20.129
+      },
+      "owners": 578,
+      "sha256": "ca005e6ad5e20e2728e2a98b5b8145e786bc9828753b07d74949655d587b2f68",
+      "size": 23923048
+    },
+    {
+      "imports": 519,
+      "index": 19,
+      "nanoda": {
+        "cpu": 20.041,
+        "exit": 0,
+        "footprint_mb": 1268.14,
+        "rss_mb": 1268.45,
+        "wall": 20.067
+      },
+      "owners": 380,
+      "sha256": "844474c7a916e0848adaa2466b485e5b08f12bc422359060e87c316c21befab0",
+      "size": 22416659
+    },
+    {
+      "imports": 451,
+      "index": 20,
+      "nanoda": {
+        "cpu": 0.305,
+        "exit": 0,
+        "footprint_mb": 32.26,
+        "rss_mb": 33.44,
+        "wall": 0.334
+      },
+      "owners": 4,
+      "sha256": "638619ee2e108d6f307ce32a7f76657da1b8b1841be0bac55430977f08f4541d",
+      "size": 25673452
+    },
+    {
+      "imports": 17,
+      "index": 21,
+      "nanoda": {
+        "cpu": 14.122,
+        "exit": 0,
+        "footprint_mb": 3119.29,
+        "rss_mb": 3118.66,
+        "wall": 14.176
+      },
+      "owners": 64,
+      "sha256": "4ca5e51ea221b893538e8cdbd7ecb9e79bfd1a8e0bf83d7179335e8ac6b0b324",
+      "size": 629222
+    },
+    {
+      "imports": 19,
+      "index": 22,
+      "nanoda": {
+        "cpu": 18.65,
+        "exit": 0,
+        "footprint_mb": 4143.48,
+        "rss_mb": 4142.3,
+        "wall": 18.734
+      },
+      "owners": 64,
+      "sha256": "ad865805a743f52e4fdef890ef7adff2942858e3dca06c67d0f70532b6681838",
+      "size": 627274
+    },
+    {
+      "imports": 19,
+      "index": 23,
+      "nanoda": {
+        "cpu": 12.118,
+        "exit": 0,
+        "footprint_mb": 2651.57,
+        "rss_mb": 2651.16,
+        "wall": 12.238
+      },
+      "owners": 64,
+      "sha256": "594e8347e62707d1e3b420a22eecc917ccd220231b58dc42afe6186212f35c2f",
+      "size": 732340
+    },
+    {
+      "imports": 19,
+      "index": 24,
+      "nanoda": {
+        "cpu": 12.398,
+        "exit": 0,
+        "footprint_mb": 2568.72,
+        "rss_mb": 2568.37,
+        "wall": 12.423
+      },
+      "owners": 64,
+      "sha256": "365ecac7a63d22074d43f82cd928154e2b34e290cde09edc799a0430859c0b26",
+      "size": 683993
+    },
+    {
+      "imports": 27,
+      "index": 25,
+      "nanoda": {
+        "cpu": 5.645,
+        "exit": 0,
+        "footprint_mb": 1248.54,
+        "rss_mb": 1248.89,
+        "wall": 5.658
+      },
+      "owners": 64,
+      "sha256": "10acd83ae444a2083634010111809cd6f6b0d4e13e797161d33fcc1c3db9c68a",
+      "size": 2456971
+    },
+    {
+      "imports": 19,
+      "index": 26,
+      "nanoda": {
+        "cpu": 4.487,
+        "exit": 0,
+        "footprint_mb": 1118.52,
+        "rss_mb": 1118.91,
+        "wall": 4.569
+      },
+      "owners": 64,
+      "sha256": "c6a51ab66c99b7667dba552a8e000c9b59d0e01746e5a65f57bd65ac32e1c247",
+      "size": 543690
+    },
+    {
+      "imports": 466,
+      "index": 27,
+      "nanoda": {
+        "cpu": 3.162,
+        "exit": 0,
+        "footprint_mb": 719.39,
+        "rss_mb": 720.04,
+        "wall": 3.243
+      },
+      "owners": 64,
+      "sha256": "faf4e2ce37aa2cf972ae60f728803902d73d1adc50771a332387899b21bd8dab",
+      "size": 5480984
+    },
+    {
+      "imports": 144,
+      "index": 28,
+      "nanoda": {
+        "cpu": 0.063,
+        "exit": 0,
+        "footprint_mb": 11.75,
+        "rss_mb": 12.91,
+        "wall": 0.114
+      },
+      "owners": 16,
+      "sha256": "493975ea095c645a2eacee5aed8dd0ba3c3edb9ec567b8bf64931acb6304d52f",
+      "size": 1380504
+    },
+    {
+      "imports": 373,
+      "index": 29,
+      "nanoda": {
+        "cpu": 39.127,
+        "exit": 0,
+        "footprint_mb": 4724.68,
+        "rss_mb": 4727.7,
+        "wall": 39.199
+      },
+      "owners": 360,
+      "sha256": "687e880a41035204ec7243bf15793a55c7d5c006a73740ccff21f5f943005e7c",
+      "size": 6925687
+    },
+    {
+      "imports": 30,
+      "index": 30,
+      "nanoda": {
+        "cpu": 71.899,
+        "exit": 0,
+        "footprint_mb": 7852.87,
+        "rss_mb": 7461.67,
+        "wall": 72.225
+      },
+      "owners": 360,
+      "sha256": "fed5041ce378ad4a4a91c114741b0e19ee9c9a9884d675f7d96ba874be46c39a",
+      "size": 3526536
+    },
+    {
+      "imports": 50,
+      "index": 31,
+      "nanoda": {
+        "cpu": 27.541,
+        "exit": 0,
+        "footprint_mb": 3074.28,
+        "rss_mb": 3074.74,
+        "wall": 27.734
+      },
+      "owners": 360,
+      "sha256": "56e50e5cb04770786f5ff1daa2271af7718fb7bc64c4a3883c8bebc306c911f0",
+      "size": 4420316
+    },
+    {
+      "imports": 64,
+      "index": 32,
+      "nanoda": {
+        "cpu": 38.413,
+        "exit": 0,
+        "footprint_mb": 3655.24,
+        "rss_mb": 3653.44,
+        "wall": 38.584
+      },
+      "owners": 360,
+      "sha256": "cbc7d415901feec5e1da9173d942f7a21c68f29a132c852349a4de4e3e9bd06c",
+      "size": 3780505
+    },
+    {
+      "imports": 452,
+      "index": 33,
+      "nanoda": {
+        "cpu": 18.781,
+        "exit": 0,
+        "footprint_mb": 3401.58,
+        "rss_mb": 3400.32,
+        "wall": 18.943
+      },
+      "owners": 359,
+      "sha256": "1b0d987faac1820d6ae1440184a4ac7c9b5f1e773ed0498a64839742c6d07506",
+      "size": 7941704
+    }
+  ],
+  "total_cpu_s": 703.129,
+  "total_input": 456424688
+}

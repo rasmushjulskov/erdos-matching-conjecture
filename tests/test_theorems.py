@@ -74,7 +74,7 @@ def main():
     paper = results()
     doc = (ROOT / "THEOREMS.md").read_text()
     entries = ENTRY.findall(doc)
-    require(len(entries) == len(paper) == 18, "Unexpected number of numbered results")
+    require(len(entries) == len(paper) == 22, "Unexpected number of numbered results")
     require([(tag, ref) for _, ref, tag in entries] == list(paper.items()),
             "Concordance and paper declarations differ in order, labels or lines")
     report = (ROOT / "notes/spectra/chord-axioms.txt").read_text().splitlines()

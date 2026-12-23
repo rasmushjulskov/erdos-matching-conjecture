@@ -12,11 +12,15 @@ three indicated subdivisions of its last row.
 \end{checkstatement}
 
 This is a computational claim about the original seven-region
-calculation. The executable proof below uses a different, sufficient
+calculation. It is not a premise of Theorem~\ref{thm:kernel}.
+The compiled check described below is the numerical part
+of version 2.0.0. It uses a different, sufficient
 test. It treats the high region by Proposition~\ref{prop:pencil},
 includes the three-row construction of Appendix~\ref{sec:tri}, and
 tests six regions by integer arithmetic. The two inventories are
-compared at the end of this section.
+compared at the end of this section. The proof of
+Section~\ref{sec:kernel} uses the sign test and the moment systems of
+this section, but none of the executions reported here.
 
 \subsection{The sign test}
 
@@ -286,9 +290,12 @@ inequalities uses the preceding sections.
 
 \subsection{Coverage and reproducibility}
 
-The main replay uses the compact archive and \code{notes/chord/compact.sh}
-with the \code{--direct} option. The instructions in
-\code{VERIFYING.md} specify the toolchain, input digests and commands.
+This subsection concerns Certificate claim~\ref{cert:full}, for
+\(k\ge4\). Its lists have 6,416 and 6,383 pieces. The compiled check, with
+its own list of 6,061 pieces, is described at the end of the
+section. To rerun that check use the compact archive and
+\code{notes/chord/compact.sh} with the \code{--direct} option, as
+explained in \code{VERIFYING.md}.
 The search programs and the standard-library arithmetic of
 Appendix~\ref{sec:integer} provide separate checks.
 For the one-parameter domains the coverage check sorts the certified
@@ -304,6 +311,9 @@ partitioned in height by the rectangles spanning that slab.
 
 The file \code{THEOREMS.md} lists the precise scope of each formal
 comparison and identifies arguments given only in prose.
+Except for \code{PaperStatements}, the Lean files named in this
+subsection also belong to the proof of Section~\ref{sec:kernel}. That
+proof does not use the value of the Boolean test.
 In particular, the real-parameter shadow bound of
 Lemma~\ref{lem:shadow} is a paper argument. Lean proves the integer
 chord directly. For Lemmas~\ref{lem:spectra} and~\ref{lem:weights}
@@ -313,7 +323,7 @@ In Lemma~\ref{lem:clique} only the rational bounds are needed.
 In Lemma~\ref{lem:selectop} the formal proof uses nonnegativity
 of the deletion term where the paper proves that it vanishes.
 
-The induction used by the verifier at three rows is
+The induction used by the compiled check at three rows is
 Appendix~\ref{sec:tri}. The six-coordinate proof in
 Appendix~\ref{sec:three} is separate. The Lean files \code{GraphChord} and
 \code{Selector} check the graph inequality and the combinatorial
@@ -437,7 +447,9 @@ the 84 rational cases in the kernel. Thus all six hypotheses of the
 region split follow in Lean from \eqref{eq:inputs}.
 Appendix~\ref{sec:tri} supplies the corresponding estimates at
 \(k=3\). The file \code{TriReduction} combines both ranges, leaving
-the exclusion of each region on the covered pieces as hypotheses.
+the exclusion of each region on the covered pieces as hypotheses. In the
+compiled check \code{Passed.base} first settles \(k=3\) by induction on
+\(r\) from the graph case, so \code{AnalyticInput} needs no other hypothesis.
 The files \code{CertOrder} and \code{CertScores} verify the reading
 of the six equalities and consecutive lower triangles in
 \eqref{eq:sos}. The module \code{MomentSign} deduces the matching
@@ -449,8 +461,10 @@ sharper scalar bounds. The files \code{RuleSplit} through
 \code{RuleBorder} give explicit formulas and kernel proofs for
 the six insertion equations and the boundary tests.
 The files \code{RuleZones} through \code{RuleMargins} prove
-all 2,062 common entries in order, the extra 130 sign tests when
-used, and the 2,100 entries selected by the number of marks.
+all 2,062 common entries in order, the extra 130 sign tests, and the
+2,100 entries selected by the number of marks. The extra tests are used for \(k\ge5\).
+They state the upper and the lower bound for each of 65 moments with a bound
+on its absolute value.
 The files \code{RuleMarks} through \code{RuleAll} finish the
 remaining marked tests and combine all the blocks in certificate
 order. The files \code{ReduceOrder} through \code{ReduceAll}
@@ -624,7 +638,10 @@ test number
   (6383-781)+(488-29)=6061 .
 \]
 They form thirty groups, one for each combination of six regions and
-five evaluation rules. The record in \code{notes/spectra/chord-roster.txt} lists the
+five evaluation rules. With \(m=k-1\), one rule covers \(k=3,4\) for all
+ranks. For \(k\ge5\) the other four are the grid \(m,r\le23\), the strips
+\(m\ge24,\ r\le23\) and \(m\le23,\ r\ge24\), and the corner \(m,r\ge24\).
+The record in \code{notes/spectra/chord-roster.txt} lists the
 keys. A grouped run after a fresh build of all 553 imported modules
 reported a strict sign for each key. The smallest certified margin,
 the negated upper bound divided by the common scale, exceeded
@@ -664,6 +681,5 @@ produces a new transcript with its own driver digest.
 Both direct results rely on executable Lean code, including compiled
 integer operations, and on the runtime and hardware. Integrity checks
 on the archives and transcripts help reproduce those results. They do
-not supply a proof term for the Boolean premise. The separate effort to
-prove every needed numerical sign in the kernel is incomplete. This
-computer-assisted proof has not been independently reviewed.
+not supply a proof term for the Boolean premise.
+Section~\ref{sec:kernel} describes the proof that avoids this premise.

@@ -1,0 +1,126 @@
+{
+ "root": "Erdos1020General.StampTheorem",
+ "theorem": "Erdos1020.Stamp.Dispatch.StampTheorem.erdos_1020",
+ "core": [
+  "core-1",
+  "core-2"
+ ],
+ "shards": [
+  "part-001",
+  "part-002",
+  "part-003",
+  "part-004",
+  "part-005",
+  "part-006",
+  "part-007",
+  "part-008",
+  "part-009",
+  "part-010",
+  "part-011",
+  "part-012",
+  "part-013",
+  "part-014",
+  "part-015",
+  "part-016",
+  "part-017"
+ ],
+ "join": "join",
+ "archives": {
+  "core-1": {
+   "file": "erdos-1020-proof-core-1.tar.xz",
+   "bytes": 18685240,
+   "sha256": "3f26c0a8375715718edd2c97ec46b16bc17e84612765bb43b78d5d8fd60bffc3"
+  },
+  "core-2": {
+   "file": "erdos-1020-proof-core-2.tar.xz",
+   "bytes": 2325232,
+   "sha256": "1bc526c1c3831af5cc76ec5087498be4dbf10bfdc8f733eed601e50197c02c9d"
+  },
+  "part-001": {
+   "file": "erdos-1020-proof-part-001.tar.xz",
+   "bytes": 20050312,
+   "sha256": "0cd453c1191bb3566098b2e7a631aa99ca16408086c2848b6924153458967e11"
+  },
+  "part-002": {
+   "file": "erdos-1020-proof-part-002.tar.xz",
+   "bytes": 164674648,
+   "sha256": "a8ac2ad1dbd45bfd0f823be3bab360be9062b452a711c327377f3d3b531144b1"
+  },
+  "part-003": {
+   "file": "erdos-1020-proof-part-003.tar.xz",
+   "bytes": 395500568,
+   "sha256": "8f09cc463a85c69c5be66303b3b4e3619f88c6dbef21e8f9f00ecd417ab4bc52"
+  },
+  "part-004": {
+   "file": "erdos-1020-proof-part-004.tar.xz",
+   "bytes": 537928820,
+   "sha256": "ab25ee87e81bedf2667ac36f0eb4abffa824672e023cb0f81faffa5783aaf500"
+  },
+  "part-005": {
+   "file": "erdos-1020-proof-part-005.tar.xz",
+   "bytes": 503561384,
+   "sha256": "bcb7efd8ee0a1470b9d8d7ab62bd416c534a98e5633ca1f127a72e831546facf"
+  },
+  "part-006": {
+   "file": "erdos-1020-proof-part-006.tar.xz",
+   "bytes": 334509144,
+   "sha256": "9c3b539bd58e407d2c4729cf46c06b8d0e6ed2c14e8b3604803e9294dcd6997a"
+  },
+  "part-007": {
+   "file": "erdos-1020-proof-part-007.tar.xz",
+   "bytes": 339593580,
+   "sha256": "77b59d6430459d659eaa3ff72c035fb84ac934ada6389d295c79784b28d59d16"
+  },
+  "part-008": {
+   "file": "erdos-1020-proof-part-008.tar.xz",
+   "bytes": 366704500,
+   "sha256": "9313119a5efcf9d692cd2a11c63e6d73463f56b1d8f6e0666cfeb1095fd4bdf0"
+  },
+  "part-009": {
+   "file": "erdos-1020-proof-part-009.tar.xz",
+   "bytes": 377922012,
+   "sha256": "af897404d7b4018187597b2538193f8de546e03abf6da8fdd3784b46f1c399d2"
+  },
+  "part-010": {
+   "file": "erdos-1020-proof-part-010.tar.xz",
+   "bytes": 228648944,
+   "sha256": "59545f429763c0c0ef22993e7bddef9e4c855567929990e37b331b85a70af747"
+  },
+  "part-011": {
+   "file": "erdos-1020-proof-part-011.tar.xz",
+   "bytes": 193486824,
+   "sha256": "d3c68e2d99088c03df2c3f899f3d8bfb621056c5b6fc04b6a9c78bb464de18bd"
+  },
+  "part-012": {
+   "file": "erdos-1020-proof-part-012.tar.xz",
+   "bytes": 94965280,
+   "sha256": "1fd49bc30a3e6f47cd890efa6eb303b968a44e008493be28407e67ce55e06f85"
+  },
+  "part-013": {
+   "file": "erdos-1020-proof-part-013.tar.xz",
+   "bytes": 92630720,
+   "sha256": "bbe4535c5b5b0b94d96a81454236894c77b83d3b72c19fcda41215f657fb0cfe"
+  },
+  "part-014": {
+   "file": "erdos-1020-proof-part-014.tar.xz",
+   "bytes": 95026748,
+   "sha256": "7f02a338705a8312bc43d23897f549f7363d44b6a04299542873fda43040a38d"
+  },
+  "part-015": {
+   "file": "erdos-1020-proof-part-015.tar.xz",
+   "bytes": 97700356,
+   "sha256": "73c8e5452fdd4ab2fa4a27c45ee0b1e354910b77888c5b15b140764c61d23c9e"
+  },
+  "part-016": {
+   "file": "erdos-1020-proof-part-016.tar.xz",
+   "bytes": 93939876,
+   "sha256": "9ef622d63388862ffeebe04b536b18617d8d77ea35b217cb6cd26fe4088b49a5"
+  },
+  "part-017": {
+   "file": "erdos-1020-proof-part-017.tar.xz",
+   "bytes": 72335192,
+   "sha256": "9b7cefcdcba0e4632db998d1483eae0eb9be1383d169343f0f9b9637292adb3f"
+  }
+ },
+ "modules_sha256": "26aa6f79f487b6462cd7b393e1f893bf11506ff72fbd97be424f953fb3e2ee94"
+}

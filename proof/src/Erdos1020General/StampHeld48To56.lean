@@ -1,0 +1,26 @@
+import Erdos1020General.StampSlots2010
+import Erdos1020General.StampSlots2018
+import Erdos1020General.StampSlots2026
+import Erdos1020General.StampSlots2034
+import Erdos1020General.StampSlots2042
+import Erdos1020General.StampSlots2050
+import Erdos1020General.StampSlots114
+import Erdos1020General.StampSlots122
+
+namespace Erdos1020.Stamp.Dispatch.StampHeld48To56
+set_option Elab.async false
+set_option maxHeartbeats 60000000
+set_option maxRecDepth 32768
+
+theorem held : Collect.Held Atlas.declared issued 0x3fffffffffffc00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003fffc0000000000000000000000000000 :=
+  Collect.Held.cast (((StampSlots2010.held.join
+    StampSlots2018.held).join
+    (StampSlots2026.held.join
+    StampSlots2034.held)).join
+    ((StampSlots2042.held.join
+    StampSlots2050.held).join
+    (StampSlots114.held.join
+    StampSlots122.held))) (by decide +kernel)
+
+#print axioms held
+end Erdos1020.Stamp.Dispatch.StampHeld48To56

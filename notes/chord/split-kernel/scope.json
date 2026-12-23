@@ -1,0 +1,36 @@
+{
+  "base": "Erdos1020.Stamp.Dispatch.StampLow65.final_problem",
+  "closure": "489ecd369052494534820555b9bd17c089bac376c4a4db6ecf8bcf8ce6354df6",
+  "declarations": 10003,
+  "inventory": "8ca1a04ea6851b4a4badb7b07d42a92164bbffff9175ffc0a89074c7bf5a8ccd",
+  "leaves": 372,
+  "missing": 373,
+  "nanoda": {
+    "cpu": 2.338,
+    "exit": 0,
+    "footprint_mb": 209.21,
+    "rss_mb": 210.21,
+    "wall": 2.386
+  },
+  "parent": "9fb5174de079cb190ba65e79cebfab5113f02f46825a77a112692d75bfd4ae66",
+  "problem_signature": "f077a17fe7af735516659abf580e0f3ac05223b9685dc049b27db504c19ab4bc",
+  "project": {
+    "cpu": 0.958,
+    "exit": 0,
+    "footprint_mb": 187.58,
+    "rss_mb": 188.22,
+    "wall": 1.085
+  },
+  "root": "Erdos1020.Stamp.Dispatch.StampTheorem.erdos_1020",
+  "scan": {
+    "cpu": 1.776,
+    "exit": 0,
+    "footprint_mb": 49.69,
+    "rss_mb": 50.4,
+    "wall": 1.954
+  },
+  "sha256": "15be207cc8748a22e7d18133b6cb71094206ecab320fe18a65e81706d1a2d721",
+  "size": 56340138,
+  "standalone_rejected": true,
+  "status": "CONDITIONAL ONLY"
+}

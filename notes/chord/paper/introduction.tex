@@ -95,7 +95,8 @@ star bound. For fixed rank and large \(s\), Cao, Liu and Zhang
 \cite{csw} treated every \(n\ge(s+1)r\).
 Wen and Lv \cite{wl} give a threshold on \(s\) independent of the rank,
 including the maximizers. Iarovikova et al.\ \cite{ikt} treat all
-sufficiently large \(n\) uniformly, and Ling \cite{ling} treats the rainbow
+sufficiently large \(n\) uniformly and, for each fixed \(k\) and all
+sufficiently large \(r\), every \(n\ge kr\). Ling \cite{ling} treats the rainbow
 problem when the rank plus the number of colours is sufficiently large.
 For three forbidden disjoint sets see Bence-Muk \cite{bmfinite}
 and \cite{bmlarge}, and the all-rank formalization \cite{wispi}.
@@ -119,10 +120,13 @@ We make no claim of priority.
 \paragraph{Organization of the proof.}
 All file paths are relative to the repository root.
 Induct on \(k+r\). Complementation settles \(k=2\), and a
-missing-pair argument settles \(r=2\). The three-row case, proved in
-Appendix~\ref{sec:three}, uses a separate certificate uniform in
-\(r\). Appendix~\ref{sec:tri} gives the three-row induction used by the
-Lean theorem. It starts at rank two and uses the preceding rank.
+missing-pair argument settles \(r=2\). The three-row case \(k=3\) is proved in
+Appendix~\ref{sec:three} by a separate certificate uniform in
+\(r\). The two Lean proofs instead use the induction on \(r\) in
+Appendix~\ref{sec:tri}. There the compiled check of
+Section~\ref{sec:verification} excludes the regions numerically. The kernel proof of
+Section~\ref{sec:kernel} excludes them by a variant of the argument in
+Appendix~\ref{sec:three}, outlined in Appendix~\ref{sec:short}.
 For \(k\ge4,\ r\ge3\) the only inductive assumptions are
 \begin{equation}\label{eq:inputs}
  \LS(m,r),\qquad \LS(k,t),\qquad \LS(m,t).
@@ -152,20 +156,35 @@ projection of a particular mixture of \(G\) and the lift of \(H\).
 Its variance \(v\), together with \(e\), splits the problem into
 five regions. In the region containing the star parameters we track
 how often the first \(m\) labels are hit. This splits that region into
-three, giving seven regions in all. The final
-contradiction in each region has the form of a sum of nonnegative
+three, giving seven regions in all. In large ranges of \(m\) and \(r\)
+a general argument excludes a region. Elsewhere the final
+contradiction has the form of a sum of nonnegative
 expected squares whose value is strictly negative. The coefficients
 depend on \(1/m,1/r\). Their verification is finite even when both
 denominators are unbounded.
 
+\paragraph{Two verifications.}
+The strict signs are checked in two ways, with different data.
+Section~\ref{sec:verification} describes the earlier one, from version
+2.0.0. The Lean kernel proves that the theorem follows if a Boolean test
+returns true, and a compiled program evaluates the test on 6,061 pieces.
+Section~\ref{sec:kernel} describes the proof that replaces it. General arguments
+exclude more than half of these pieces, and the kernel checks each of
+the remaining signs. That proof does not depend on the compiled program.
+
 \begin{proof}[Conclusion from the component claims]
 The three-row argument and the two elementary bases start the
-induction. For \(k\ge5\), Sections~\ref{sec:restrictions}--\ref{sec:marked}
+induction. Let \(k\ge4\) and \(r\ge3\). For \(k\ge5\), Sections~\ref{sec:restrictions}--\ref{sec:marked}
 give the required matrix inequalities for any trimmed pair other
 than the star or clique. Section~\ref{sec:four} provides the changes
-for four rows. Section~\ref{sec:verification} describes the certificates that
-exclude these possibilities. The executable route uses
-Appendix~\ref{sec:pencil} for the high region and checks the other six. If the trimmed pair is the star,
+for four rows. Section~\ref{sec:verification} describes certificates that
+exclude these possibilities. In Section~\ref{sec:kernel} general
+arguments exclude the high region and large ranges of the other six, and
+the kernel checks a certificate for each remaining piece.
+The certificates themselves, and several of the general exclusions, are
+proved only in Lean. Section~\ref{sec:kernel} says which arguments
+are complete in this paper.
+If the trimmed pair is the star,
 the original lower family cannot contain an additional row. Such a
 row avoids the \(m\) centres and has an extension avoiding them, contrary
 to insertion. Thus the original pair itself is the star. This proves

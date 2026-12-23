@@ -150,7 +150,7 @@ def roster():
     report = source("verification")
     assert "(6383-781)+(488-29)=6061" in report
     assert "1{,}033{,}133" in report and "340,634,155 bytes" in report
-    assert "6,061" in source("main") and "not been independently reviewed" in source("main")
+    assert "6,061" in source("main") and "no human has refereed it" in source("main")
     far = minimal.headers()["far"]
     covered = set()
     for key, ((m,_),(r,top),keep) in far.items():

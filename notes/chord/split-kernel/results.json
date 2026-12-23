@@ -1,0 +1,2152 @@
+{
+  "assembly_receipt": "0532e7434a477ada338c473de4cb3c05d7f9afe57417c7665e57dfe9b136b0ae",
+  "audit": {
+    "additional": [
+      {
+        "read": {
+          "cpu": 0.999,
+          "exit": 0,
+          "footprint_mb": 18.48,
+          "rss_mb": 19.25,
+          "wall": 1.089
+        },
+        "roots": [
+          "Erdos1020.Slice.SignWitness.Replay.W5x7Small.sign",
+          "Erdos1020.Slice.SignWitness.Replay.Sa210aeb5a.sign",
+          "Erdos1020.Slice.SignWitness.Replay.R9f8321f82.sign",
+          "Erdos1020.Slice.SignWitness.Replay.W04b486774.sign"
+        ],
+        "sha256": "c9d214d9845edbe3f6270644f6d1d69dd539e1092f5a9331a3b78a9d5e8f4271"
+      },
+      {
+        "read": {
+          "cpu": 1.079,
+          "exit": 0,
+          "footprint_mb": 23.95,
+          "rss_mb": 24.72,
+          "wall": 1.182
+        },
+        "roots": [
+          "Erdos1020.Slice.SignWitness.Replay.S41eb9d65b.sign",
+          "Erdos1020.Slice.SignWitness.Replay.Wc0f517c4e.sign",
+          "Erdos1020.Slice.SignWitness.Replay.S9ed18a7dd.sign",
+          "Erdos1020.Stamp.Dispatch.StampSlots4148.held",
+          "Erdos1020.Slice.SignWitness.Replay.MediumK10R3.sign"
+        ],
+        "sha256": "2f53ca8b98b585249b75bca3c2bc8cca50cf9ed8280fccfd02721537c192a2d0"
+      }
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "declarations": 33573,
+    "instance_theorems": 473,
+    "inventory": "905aa71bf7b05d50bfc96136e7bf538ee2b1168fe8bca18d7e68805bb5c029b7",
+    "kinds": {
+      "axiom": 3,
+      "def": 7653,
+      "inductive": 1901,
+      "opaque": 14,
+      "quot": 4,
+      "thm": 23998
+    },
+    "owners": 23998,
+    "pieces": [
+      {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "declarations": 21900,
+        "depends": [],
+        "imported": 0,
+        "index": 0,
+        "nanoda": {
+          "cpu": 42.251,
+          "exit": 0,
+          "footprint_mb": 5408.15,
+          "rss_mb": 5405.93,
+          "wall": 42.333
+        },
+        "page": 0,
+        "proof_count": 14207,
+        "read": {
+          "cpu": 4.215,
+          "exit": 0,
+          "footprint_mb": 122.52,
+          "rss_mb": 123.21,
+          "wall": 4.232
+        },
+        "rechecked": [],
+        "sha256": "4e65ac12b6b1dc85c1236dca246dcce281f51c3d43503c28c1677ec664a938b7",
+        "size": 114874192
+      },
+      {
+        "axioms": [
+          "Classical.choice"
+        ],
+        "declarations": 2940,
+        "depends": [
+          0
+        ],
+        "imported": 488,
+        "index": 1,
+        "nanoda": {
+          "cpu": 3.403,
+          "exit": 0,
+          "footprint_mb": 345.05,
+          "rss_mb": 345.9,
+          "wall": 3.513
+        },
+        "page": 0,
+        "proof_count": 274,
+        "read": {
+          "cpu": 0.189,
+          "exit": 0,
+          "footprint_mb": 14.06,
+          "rss_mb": 14.83,
+          "wall": 0.223
+        },
+        "rechecked": [
+          "AbsoluteValue.isAbsoluteValue",
+          "DivisionRing.toNontrivial",
+          "GroupWithZero.noZeroDivisors",
+          "GroupWithZero.toNontrivial",
+          "IsAbsoluteValue.abs_isAbsoluteValue",
+          "IsCancelMulZero.toIsRightCancelMulZero",
+          "IsDomain.toIsCancelMulZero",
+          "IsDomain.to_noZeroDivisors",
+          "IsRightCancelMulZero.to_noZeroDivisors",
+          "Nat.instAtLeastTwoHAddOfNat",
+          "Nat.instNeZeroSucc",
+          "Rat.instIsOrderedAddMonoid",
+          "Rat.instIsStrictOrderedRing",
+          "Rat.instZeroLEOneClass",
+          "Rat.isDomain",
+          "Rat.nontrivial"
+        ],
+        "sha256": "139490d7b0e5b3c1ab06120e7037dd785c170798d2c410ba8b4f40b11a862cdd",
+        "size": 6135346
+      },
+      {
+        "axioms": [
+          "Classical.choice"
+        ],
+        "declarations": 3120,
+        "depends": [
+          0
+        ],
+        "imported": 514,
+        "index": 2,
+        "nanoda": {
+          "cpu": 15.478,
+          "exit": 0,
+          "footprint_mb": 1091.27,
+          "rss_mb": 1143.96,
+          "wall": 15.508
+        },
+        "page": 0,
+        "proof_count": 291,
+        "read": {
+          "cpu": 0.324,
+          "exit": 0,
+          "footprint_mb": 16.58,
+          "rss_mb": 17.35,
+          "wall": 0.331
+        },
+        "rechecked": [
+          "AbsoluteValue.isAbsoluteValue",
+          "DivisionRing.toNontrivial",
+          "GroupWithZero.noZeroDivisors",
+          "GroupWithZero.toNontrivial",
+          "IsAbsoluteValue.abs_isAbsoluteValue",
+          "IsCancelMulZero.toIsRightCancelMulZero",
+          "IsDomain.toIsCancelMulZero",
+          "IsDomain.to_noZeroDivisors",
+          "IsRightCancelMulZero.to_noZeroDivisors",
+          "Nat.instAtLeastTwoHAddOfNat",
+          "Nat.instNeZeroSucc",
+          "Rat.instIsOrderedAddMonoid",
+          "Rat.instIsStrictOrderedRing",
+          "Rat.instZeroLEOneClass",
+          "Rat.isDomain",
+          "Rat.nontrivial"
+        ],
+        "sha256": "a24099a21194dd11ff5e0b30fec71f824dcbfa1296483e3dea1dd1aca7ca5672",
+        "size": 22253597
+      },
+      {
+        "axioms": [
+          "Classical.choice"
+        ],
+        "declarations": 4042,
+        "depends": [
+          0
+        ],
+        "imported": 549,
+        "index": 3,
+        "nanoda": {
+          "cpu": 42.818,
+          "exit": 0,
+          "footprint_mb": 1148.42,
+          "rss_mb": 1377.22,
+          "wall": 42.898
+        },
+        "page": 0,
+        "proof_count": 1063,
+        "read": {
+          "cpu": 0.501,
+          "exit": 0,
+          "footprint_mb": 15.81,
+          "rss_mb": 16.55,
+          "wall": 0.548
+        },
+        "rechecked": [
+          "AbsoluteValue.isAbsoluteValue",
+          "DivisionRing.toNontrivial",
+          "GroupWithZero.noZeroDivisors",
+          "GroupWithZero.toNontrivial",
+          "IsAbsoluteValue.abs_isAbsoluteValue",
+          "IsCancelMulZero.toIsRightCancelMulZero",
+          "IsDomain.toIsCancelMulZero",
+          "IsDomain.to_noZeroDivisors",
+          "IsRightCancelMulZero.to_noZeroDivisors",
+          "Nat.instAtLeastTwoHAddOfNat",
+          "Nat.instNeZeroSucc",
+          "Rat.instIsOrderedAddMonoid",
+          "Rat.instIsStrictOrderedRing",
+          "Rat.instZeroLEOneClass",
+          "Rat.isDomain",
+          "Rat.nontrivial"
+        ],
+        "sha256": "9fb0c68b33ac4f134ca2a410b1b72ecadf947a0a9ecc6d0891db094c4ae59fb3",
+        "size": 43561786
+      },
+      {
+        "axioms": [],
+        "declarations": 2670,
+        "depends": [
+          0
+        ],
+        "imported": 434,
+        "index": 4,
+        "nanoda": {
+          "cpu": 75.386,
+          "exit": 0,
+          "footprint_mb": 9248.01,
+          "rss_mb": 9243.79,
+          "wall": 75.572
+        },
+        "page": 1,
+        "proof_count": 487,
+        "read": {
+          "cpu": 0.197,
+          "exit": 0,
+          "footprint_mb": 14.12,
+          "rss_mb": 14.89,
+          "wall": 0.222
+        },
+        "rechecked": [
+          "AbsoluteValue.isAbsoluteValue",
+          "Bool.instTransOrd",
+          "EquivBEq.toReflBEq",
+          "GroupWithZero.noZeroDivisors",
+          "GroupWithZero.toNontrivial",
+          "IsAbsoluteValue.abs_isAbsoluteValue",
+          "IsCancelMulZero.toIsRightCancelMulZero",
+          "IsDomain.toIsCancelMulZero",
+          "IsDomain.to_noZeroDivisors",
+          "IsRightCancelMulZero.to_noZeroDivisors",
+          "Nat.instAtLeastTwoHAddOfNat",
+          "Nat.instNeZeroSucc",
+          "Nat.instTransOrd",
+          "Rat.instIsOrderedAddMonoid",
+          "Rat.instIsStrictOrderedRing",
+          "Rat.instZeroLEOneClass",
+          "Rat.isDomain",
+          "Rat.nontrivial",
+          "Std.LawfulBCmp.toLawfulBEqCmp",
+          "Std.LawfulBEqOrd.equivBEq",
+          "instLawfulBCmpCompare_mathlib",
+          "instLawfulBEq"
+        ],
+        "sha256": "8c37edac248acc12ef3a1a9febceef0be8661c764643acaf86eb3d25ef36df5b",
+        "size": 8203069
+      },
+      {
+        "axioms": [
+          "Classical.choice"
+        ],
+        "declarations": 3238,
+        "depends": [
+          0,
+          4
+        ],
+        "imported": 488,
+        "index": 5,
+        "nanoda": {
+          "cpu": 11.804,
+          "exit": 0,
+          "footprint_mb": 708.9,
+          "rss_mb": 709.74,
+          "wall": 11.877
+        },
+        "page": 1,
+        "proof_count": 572,
+        "read": {
+          "cpu": 0.226,
+          "exit": 0,
+          "footprint_mb": 15.02,
+          "rss_mb": 15.78,
+          "wall": 0.326
+        },
+        "rechecked": [
+          "AbsoluteValue.isAbsoluteValue",
+          "DivisionRing.toNontrivial",
+          "GroupWithZero.noZeroDivisors",
+          "GroupWithZero.toNontrivial",
+          "IsAbsoluteValue.abs_isAbsoluteValue",
+          "IsCancelMulZero.toIsRightCancelMulZero",
+          "IsDomain.toIsCancelMulZero",
+          "IsDomain.to_noZeroDivisors",
+          "IsRightCancelMulZero.to_noZeroDivisors",
+          "Nat.instAtLeastTwoHAddOfNat",
+          "Nat.instNeZeroSucc",
+          "Rat.instIsOrderedAddMonoid",
+          "Rat.instIsStrictOrderedRing",
+          "Rat.instZeroLEOneClass",
+          "Rat.isDomain",
+          "Rat.nontrivial"
+        ],
+        "sha256": "c7c8b621420f19ff716363f599dd9889adafccab934343a682103029cf95b246",
+        "size": 8615107
+      },
+      {
+        "axioms": [
+          "Classical.choice"
+        ],
+        "declarations": 3120,
+        "depends": [
+          0,
+          4
+        ],
+        "imported": 514,
+        "index": 6,
+        "nanoda": {
+          "cpu": 15.376,
+          "exit": 0,
+          "footprint_mb": 1071.27,
+          "rss_mb": 1121.71,
+          "wall": 15.444
+        },
+        "page": 1,
+        "proof_count": 291,
+        "read": {
+          "cpu": 0.318,
+          "exit": 0,
+          "footprint_mb": 16.78,
+          "rss_mb": 17.53,
+          "wall": 0.333
+        },
+        "rechecked": [
+          "AbsoluteValue.isAbsoluteValue",
+          "DivisionRing.toNontrivial",
+          "GroupWithZero.noZeroDivisors",
+          "GroupWithZero.toNontrivial",
+          "IsAbsoluteValue.abs_isAbsoluteValue",
+          "IsCancelMulZero.toIsRightCancelMulZero",
+          "IsDomain.toIsCancelMulZero",
+          "IsDomain.to_noZeroDivisors",
+          "IsRightCancelMulZero.to_noZeroDivisors",
+          "Nat.instAtLeastTwoHAddOfNat",
+          "Nat.instNeZeroSucc",
+          "Rat.instIsOrderedAddMonoid",
+          "Rat.instIsStrictOrderedRing",
+          "Rat.instZeroLEOneClass",
+          "Rat.isDomain",
+          "Rat.nontrivial"
+        ],
+        "sha256": "0f435420231afc680a682a118affcb0a55b2358f4a64880fecd2cf7f2ce21ce4",
+        "size": 22114730
+      },
+      {
+        "axioms": [
+          "Classical.choice"
+        ],
+        "declarations": 4042,
+        "depends": [
+          0
+        ],
+        "imported": 549,
+        "index": 7,
+        "nanoda": {
+          "cpu": 42.157,
+          "exit": 0,
+          "footprint_mb": 1143.03,
+          "rss_mb": 1373.54,
+          "wall": 42.277
+        },
+        "page": 1,
+        "proof_count": 1063,
+        "read": {
+          "cpu": 0.502,
+          "exit": 0,
+          "footprint_mb": 17.5,
+          "rss_mb": 18.24,
+          "wall": 0.554
+        },
+        "rechecked": [
+          "AbsoluteValue.isAbsoluteValue",
+          "DivisionRing.toNontrivial",
+          "GroupWithZero.noZeroDivisors",
+          "GroupWithZero.toNontrivial",
+          "IsAbsoluteValue.abs_isAbsoluteValue",
+          "IsCancelMulZero.toIsRightCancelMulZero",
+          "IsDomain.toIsCancelMulZero",
+          "IsDomain.to_noZeroDivisors",
+          "IsRightCancelMulZero.to_noZeroDivisors",
+          "Nat.instAtLeastTwoHAddOfNat",
+          "Nat.instNeZeroSucc",
+          "Rat.instIsOrderedAddMonoid",
+          "Rat.instIsStrictOrderedRing",
+          "Rat.instZeroLEOneClass",
+          "Rat.isDomain",
+          "Rat.nontrivial"
+        ],
+        "sha256": "65f827a6993de94419241b9452dde19ba3eda514766b4928c8efb60954afa1f5",
+        "size": 43588553
+      },
+      {
+        "axioms": [
+          "Classical.choice"
+        ],
+        "declarations": 4042,
+        "depends": [
+          0,
+          4
+        ],
+        "imported": 549,
+        "index": 8,
+        "nanoda": {
+          "cpu": 42.422,
+          "exit": 0,
+          "footprint_mb": 1143.13,
+          "rss_mb": 1376.21,
+          "wall": 42.544
+        },
+        "page": 1,
+        "proof_count": 1063,
+        "read": {
+          "cpu": 0.499,
+          "exit": 0,
+          "footprint_mb": 17.14,
+          "rss_mb": 17.87,
+          "wall": 0.543
+        },
+        "rechecked": [
+          "AbsoluteValue.isAbsoluteValue",
+          "DivisionRing.toNontrivial",
+          "GroupWithZero.noZeroDivisors",
+          "GroupWithZero.toNontrivial",
+          "IsAbsoluteValue.abs_isAbsoluteValue",
+          "IsCancelMulZero.toIsRightCancelMulZero",
+          "IsDomain.toIsCancelMulZero",
+          "IsDomain.to_noZeroDivisors",
+          "IsRightCancelMulZero.to_noZeroDivisors",
+          "Nat.instAtLeastTwoHAddOfNat",
+          "Nat.instNeZeroSucc",
+          "Rat.instIsOrderedAddMonoid",
+          "Rat.instIsStrictOrderedRing",
+          "Rat.instZeroLEOneClass",
+          "Rat.isDomain",
+          "Rat.nontrivial"
+        ],
+        "sha256": "4caa1347b797026d2a0803df738f93ad495fc7a77590b569f0331b31bdf551e1",
+        "size": 43621693
+      },
+      {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ],
+        "declarations": 3902,
+        "depends": [
+          0
+        ],
+        "imported": 533,
+        "index": 9,
+        "nanoda": {
+          "cpu": 89.506,
+          "exit": 0,
+          "footprint_mb": 3307.88,
+          "rss_mb": 3334.36,
+          "wall": 89.669
+        },
+        "page": 2,
+        "proof_count": 1302,
+        "read": {
+          "cpu": 0.264,
+          "exit": 0,
+          "footprint_mb": 16.43,
+          "rss_mb": 17.19,
+          "wall": 0.334
+        },
+        "rechecked": [
+          "AbsoluteValue.isAbsoluteValue",
+          "DivisionRing.toNontrivial",
+          "GroupWithZero.noZeroDivisors",
+          "GroupWithZero.toNontrivial",
+          "IsAbsoluteValue.abs_isAbsoluteValue",
+          "IsCancelMulZero.toIsRightCancelMulZero",
+          "IsDomain.toIsCancelMulZero",
+          "IsDomain.to_noZeroDivisors",
+          "IsRightCancelMulZero.to_noZeroDivisors",
+          "Nat.instAtLeastTwoHAddOfNat",
+          "Nat.instLawfulBEq",
+          "Nat.instNeZeroSucc",
+          "Rat.instIsOrderedAddMonoid",
+          "Rat.instIsStrictOrderedRing",
+          "Rat.instZeroLEOneClass",
+          "Rat.isDomain",
+          "Rat.nontrivial",
+          "instLawfulBEq"
+        ],
+        "sha256": "adfa5d5a14bea6cd73bed799b272cf552a9a0f7e7b69dd99c7ebaa076b580532",
+        "size": 10117163
+      },
+      {
+        "axioms": [
+          "Classical.choice"
+        ],
+        "declarations": 2989,
+        "depends": [
+          0,
+          9
+        ],
+        "imported": 514,
+        "index": 10,
+        "nanoda": {
+          "cpu": 7.455,
+          "exit": 0,
+          "footprint_mb": 582.93,
+          "rss_mb": 633.8,
+          "wall": 7.535
+        },
+        "page": 2,
+        "proof_count": 160,
+        "read": {
+          "cpu": 0.241,
+          "exit": 0,
+          "footprint_mb": 15.3,
+          "rss_mb": 16.07,
+          "wall": 0.317
+        },
+        "rechecked": [
+          "AbsoluteValue.isAbsoluteValue",
+          "DivisionRing.toNontrivial",
+          "GroupWithZero.noZeroDivisors",
+          "GroupWithZero.toNontrivial",
+          "IsAbsoluteValue.abs_isAbsoluteValue",
+          "IsCancelMulZero.toIsRightCancelMulZero",
+          "IsDomain.toIsCancelMulZero",
+          "IsDomain.to_noZeroDivisors",
+          "IsRightCancelMulZero.to_noZeroDivisors",
+          "Nat.instAtLeastTwoHAddOfNat",
+          "Nat.instNeZeroSucc",
+          "Rat.instIsOrderedAddMonoid",
+          "Rat.instIsStrictOrderedRing",
+          "Rat.instZeroLEOneClass",
+          "Rat.isDomain",
+          "Rat.nontrivial"
+        ],
+        "sha256": "2c03dc74535ac48f572dc175bdd0d3552755f8566185ebda418802c7f8270d33",
+        "size": 12325777
+      },
+      {
+        "axioms": [
+          "Classical.choice"
+        ],
+        "declarations": 3557,
+        "depends": [
+          0,
+          4
+        ],
+        "imported": 549,
+        "index": 11,
+        "nanoda": {
+          "cpu": 19.592,
+          "exit": 0,
+          "footprint_mb": 810.5,
+          "rss_mb": 983.2,
+          "wall": 19.654
+        },
+        "page": 2,
+        "proof_count": 578,
+        "read": {
+          "cpu": 0.34,
+          "exit": 0,
+          "footprint_mb": 15.5,
+          "rss_mb": 16.27,
+          "wall": 0.444
+        },
+        "rechecked": [
+          "AbsoluteValue.isAbsoluteValue",
+          "DivisionRing.toNontrivial",
+          "GroupWithZero.noZeroDivisors",
+          "GroupWithZero.toNontrivial",
+          "IsAbsoluteValue.abs_isAbsoluteValue",
+          "IsCancelMulZero.toIsRightCancelMulZero",
+          "IsDomain.toIsCancelMulZero",
+          "IsDomain.to_noZeroDivisors",
+          "IsRightCancelMulZero.to_noZeroDivisors",
+          "Nat.instAtLeastTwoHAddOfNat",
+          "Nat.instNeZeroSucc",
+          "Rat.instIsOrderedAddMonoid",
+          "Rat.instIsStrictOrderedRing",
+          "Rat.instZeroLEOneClass",
+          "Rat.isDomain",
+          "Rat.nontrivial"
+        ],
+        "sha256": "ca005e6ad5e20e2728e2a98b5b8145e786bc9828753b07d74949655d587b2f68",
+        "size": 23923048
+      },
+      {
+        "axioms": [
+          "Classical.choice"
+        ],
+        "declarations": 3225,
+        "depends": [
+          0,
+          9
+        ],
+        "imported": 519,
+        "index": 12,
+        "nanoda": {
+          "cpu": 18.759,
+          "exit": 0,
+          "footprint_mb": 1269.84,
+          "rss_mb": 1270.12,
+          "wall": 18.852
+        },
+        "page": 2,
+        "proof_count": 380,
+        "read": {
+          "cpu": 0.324,
+          "exit": 0,
+          "footprint_mb": 15.66,
+          "rss_mb": 16.43,
+          "wall": 0.423
+        },
+        "rechecked": [
+          "AbsoluteValue.isAbsoluteValue",
+          "DivisionRing.toNontrivial",
+          "GroupWithZero.noZeroDivisors",
+          "GroupWithZero.toNontrivial",
+          "IsAbsoluteValue.abs_isAbsoluteValue",
+          "IsCancelMulZero.toIsRightCancelMulZero",
+          "IsDomain.toIsCancelMulZero",
+          "IsDomain.to_noZeroDivisors",
+          "IsRightCancelMulZero.to_noZeroDivisors",
+          "Nat.instAtLeastTwoHAddOfNat",
+          "Nat.instNeZeroSucc",
+          "Rat.instIsOrderedAddMonoid",
+          "Rat.instIsStrictOrderedRing",
+          "Rat.instZeroLEOneClass",
+          "Rat.isDomain",
+          "Rat.nontrivial"
+        ],
+        "sha256": "844474c7a916e0848adaa2466b485e5b08f12bc422359060e87c316c21befab0",
+        "size": 22416659
+      },
+      {
+        "axioms": [
+          "Classical.choice"
+        ],
+        "declarations": 2751,
+        "depends": [
+          0,
+          9,
+          12
+        ],
+        "imported": 451,
+        "index": 13,
+        "nanoda": {
+          "cpu": 0.297,
+          "exit": 0,
+          "footprint_mb": 32.85,
+          "rss_mb": 34.05,
+          "wall": 0.334
+        },
+        "page": 2,
+        "proof_count": 4,
+        "read": {
+          "cpu": 0.525,
+          "exit": 0,
+          "footprint_mb": 18.37,
+          "rss_mb": 19.14,
+          "wall": 0.553
+        },
+        "rechecked": [
+          "AbsoluteValue.isAbsoluteValue",
+          "DivisionRing.toNontrivial",
+          "GroupWithZero.noZeroDivisors",
+          "GroupWithZero.toNontrivial",
+          "IsAbsoluteValue.abs_isAbsoluteValue",
+          "IsCancelMulZero.toIsRightCancelMulZero",
+          "IsDomain.toIsCancelMulZero",
+          "IsDomain.to_noZeroDivisors",
+          "IsRightCancelMulZero.to_noZeroDivisors",
+          "Nat.instAtLeastTwoHAddOfNat",
+          "Nat.instNeZeroSucc",
+          "Rat.instIsOrderedAddMonoid",
+          "Rat.instIsStrictOrderedRing",
+          "Rat.instZeroLEOneClass",
+          "Rat.isDomain",
+          "Rat.nontrivial"
+        ],
+        "sha256": "638619ee2e108d6f307ce32a7f76657da1b8b1841be0bac55430977f08f4541d",
+        "size": 25673452
+      },
+      {
+        "axioms": [
+          "Classical.choice",
+          "propext"
+        ],
+        "declarations": 2671,
+        "depends": [
+          0
+        ],
+        "imported": 499,
+        "index": 14,
+        "nanoda": {
+          "cpu": 73.028,
+          "exit": 0,
+          "footprint_mb": 7672.14,
+          "rss_mb": 7669.69,
+          "wall": 73.115
+        },
+        "page": 2,
+        "proof_count": 464,
+        "read": {
+          "cpu": 0.204,
+          "exit": 0,
+          "footprint_mb": 13.73,
+          "rss_mb": 14.5,
+          "wall": 0.219
+        },
+        "rechecked": [
+          "AbsoluteValue.isAbsoluteValue",
+          "GroupWithZero.noZeroDivisors",
+          "GroupWithZero.toNontrivial",
+          "IsAbsoluteValue.abs_isAbsoluteValue",
+          "IsCancelMulZero.toIsRightCancelMulZero",
+          "IsDomain.toIsCancelMulZero",
+          "IsDomain.to_noZeroDivisors",
+          "IsRightCancelMulZero.to_noZeroDivisors",
+          "Nat.instAtLeastTwoHAddOfNat",
+          "Nat.instNeZeroSucc",
+          "Rat.instIsOrderedAddMonoid",
+          "Rat.instIsStrictOrderedRing",
+          "Rat.instZeroLEOneClass",
+          "Rat.isDomain",
+          "Rat.nontrivial"
+        ],
+        "sha256": "0ce4bcafb6561b145c896078bf87f45b8fee3fca06786463813555d4c35edbe2",
+        "size": 6487473
+      },
+      {
+        "axioms": [
+          "Classical.choice"
+        ],
+        "declarations": 4334,
+        "depends": [
+          0,
+          14
+        ],
+        "imported": 478,
+        "index": 15,
+        "nanoda": {
+          "cpu": 217.92,
+          "exit": 0,
+          "footprint_mb": 4499.41,
+          "rss_mb": 4501.88,
+          "wall": 219.109
+        },
+        "page": 2,
+        "proof_count": 1799,
+        "read": {
+          "cpu": 0.281,
+          "exit": 0,
+          "footprint_mb": 15.19,
+          "rss_mb": 15.96,
+          "wall": 0.331
+        },
+        "rechecked": [
+          "AbsoluteValue.isAbsoluteValue",
+          "DivisionRing.toNontrivial",
+          "GroupWithZero.noZeroDivisors",
+          "GroupWithZero.toNontrivial",
+          "IsAbsoluteValue.abs_isAbsoluteValue",
+          "IsCancelMulZero.toIsRightCancelMulZero",
+          "IsDomain.toIsCancelMulZero",
+          "IsDomain.to_noZeroDivisors",
+          "IsRightCancelMulZero.to_noZeroDivisors",
+          "Nat.instAtLeastTwoHAddOfNat",
+          "Nat.instNeZeroSucc",
+          "Rat.instIsOrderedAddMonoid",
+          "Rat.instIsStrictOrderedRing",
+          "Rat.instZeroLEOneClass",
+          "Rat.isDomain",
+          "Rat.nontrivial"
+        ],
+        "sha256": "50768b66edc4c6cd15e541999daec917b16bfe34a7fa8ef5cc42cfc855a8aa2a",
+        "size": 10432740
+      }
+    ],
+    "reference": "b7a7131d9d3048dfa1e9869fc4b50961351be8869eb4453b447ca69e2d285f7d",
+    "reference_read": {
+      "cpu": 4.441,
+      "exit": 0,
+      "footprint_mb": 83.72,
+      "rss_mb": 84.41,
+      "wall": 4.557
+    },
+    "root_owners": {
+      "Erdos1020.Slice.SignWitness.Replay.MediumK10R3.sign": 15,
+      "Erdos1020.Slice.SignWitness.Replay.R7d8378de7.sign": 3,
+      "Erdos1020.Slice.SignWitness.Replay.R9f8321f82.sign": 7,
+      "Erdos1020.Slice.SignWitness.Replay.S011398040.sign": 2,
+      "Erdos1020.Slice.SignWitness.Replay.S41eb9d65b.sign": 10,
+      "Erdos1020.Slice.SignWitness.Replay.S9ed18a7dd.sign": 12,
+      "Erdos1020.Slice.SignWitness.Replay.Sa210aeb5a.sign": 6,
+      "Erdos1020.Slice.SignWitness.Replay.W04b486774.sign": 8,
+      "Erdos1020.Slice.SignWitness.Replay.W4x5Far.sign": 1,
+      "Erdos1020.Slice.SignWitness.Replay.W5x7Small.sign": 5,
+      "Erdos1020.Slice.SignWitness.Replay.Wc0f517c4e.sign": 11,
+      "Erdos1020.Stamp.Dispatch.StampSlots4148.held": 13
+    },
+    "roots": [
+      "Erdos1020.Slice.SignWitness.Replay.W4x5Far.sign",
+      "Erdos1020.Slice.SignWitness.Replay.S011398040.sign",
+      "Erdos1020.Slice.SignWitness.Replay.R7d8378de7.sign",
+      "Erdos1020.Slice.SignWitness.Replay.W5x7Small.sign",
+      "Erdos1020.Slice.SignWitness.Replay.Sa210aeb5a.sign",
+      "Erdos1020.Slice.SignWitness.Replay.R9f8321f82.sign",
+      "Erdos1020.Slice.SignWitness.Replay.W04b486774.sign",
+      "Erdos1020.Slice.SignWitness.Replay.S41eb9d65b.sign",
+      "Erdos1020.Slice.SignWitness.Replay.Wc0f517c4e.sign",
+      "Erdos1020.Slice.SignWitness.Replay.S9ed18a7dd.sign",
+      "Erdos1020.Stamp.Dispatch.StampSlots4148.held",
+      "Erdos1020.Slice.SignWitness.Replay.MediumK10R3.sign"
+    ],
+    "status": "PASS",
+    "tools": {
+      "catalog": "fce768bef9884a5e20ac229bb47cbf06398c6cec9f8a57400c6866cf35d0abdf",
+      "nanoda_bin": "cd46b91a3273d56e0c65e447e672a97f3fd9568c117ff6606d5602f1f14eaf91"
+    }
+  },
+  "audit_file_sha256": "f51d1bb98c199f26325ebbf8f08ac9f6c1a7ab24dac753e629ba1efe62a9904a",
+  "census": {
+    "cases": {
+      "Rect-R": {
+        "bucket_mb": {
+          "36": 37,
+          "48": 53,
+          "49": 88
+        },
+        "bytes": 8255748472,
+        "count": 178,
+        "largest": [
+          49046096,
+          712
+        ],
+        "median": [
+          48999896,
+          690
+        ],
+        "min": [
+          36446720,
+          942
+        ],
+        "p95": [
+          49041136,
+          662
+        ],
+        "samples": {
+          "653": 49021768,
+          "712": 49046096
+        }
+      },
+      "Rect-W": {
+        "bucket_mb": {
+          "36": 34,
+          "48": 18,
+          "49": 12
+        },
+        "bytes": 2709566624,
+        "count": 64,
+        "largest": [
+          49123488,
+          950
+        ],
+        "median": [
+          36572768,
+          883
+        ],
+        "min": [
+          36438856,
+          908
+        ],
+        "p95": [
+          49120824,
+          954
+        ],
+        "samples": {
+          "908": 36438856,
+          "950": 49123488
+        }
+      },
+      "Strip": {
+        "bucket_mb": {
+          "14": 70,
+          "15": 202,
+          "25": 300,
+          "32": 17
+        },
+        "bytes": 12407435792,
+        "count": 589,
+        "largest": [
+          32754056,
+          1732
+        ],
+        "median": [
+          25549880,
+          3374
+        ],
+        "min": [
+          14545320,
+          1030
+        ],
+        "p95": [
+          25787232,
+          4140
+        ],
+        "samples": {
+          "1030": 14545320,
+          "1732": 32754056,
+          "274": 25587336,
+          "4148": 25821464
+        }
+      },
+      "Word": {
+        "bucket_mb": {
+          "1": 58,
+          "2": 481,
+          "4": 1334
+        },
+        "bytes": 7346811728,
+        "count": 1873,
+        "largest": [
+          4661144,
+          2958
+        ],
+        "median": [
+          4638352,
+          2024
+        ],
+        "min": [
+          1946568,
+          1114
+        ],
+        "p95": [
+          4660816,
+          192
+        ],
+        "samples": {
+          "1069": 1946720,
+          "2958": 4661144
+        }
+      }
+    },
+    "closure": "489ecd369052494534820555b9bd17c089bac376c4a4db6ecf8bcf8ce6354df6",
+    "leaves": 372,
+    "legacy": {
+      "bytes": 392068248,
+      "count": 65,
+      "maximum": 59953672,
+      "minimum": 2993816,
+      "sample": 8739032
+    },
+    "objects": 34238985584,
+    "other": 3519422968,
+    "sign_objects": 30719562616,
+    "slots": 2704
+  },
+  "closure": "489ecd369052494534820555b9bd17c089bac376c4a4db6ecf8bcf8ce6354df6",
+  "conditional": {
+    "closure": "489ecd369052494534820555b9bd17c089bac376c4a4db6ecf8bcf8ce6354df6",
+    "declarations": 10375,
+    "export": {
+      "cpu": 33.049,
+      "exit": 0,
+      "footprint_mb": 2753.82,
+      "rss_mb": 5991.06,
+      "wall": 33.304
+    },
+    "missing": 376,
+    "nanoda": {
+      "cpu": 2.501,
+      "exit": 0,
+      "footprint_mb": 210.7,
+      "rss_mb": 211.7,
+      "wall": 2.553
+    },
+    "problem_signature": "f077a17fe7af735516659abf580e0f3ac05223b9685dc049b27db504c19ab4bc",
+    "read": {
+      "cpu": 1.829,
+      "exit": 0,
+      "footprint_mb": 48.99,
+      "rss_mb": 49.71,
+      "wall": 1.9
+    },
+    "sha256": "9fb5174de079cb190ba65e79cebfab5113f02f46825a77a112692d75bfd4ae66",
+    "size": 57897660,
+    "standalone_rejected": true,
+    "status": "CONDITIONAL ONLY",
+    "stock_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targets": [
+      "Erdos1020.Stamp.Dispatch.StampTheorem.erdos_1020",
+      "Erdos1020.Stamp.Dispatch.StampTheorem.exact_problem",
+      "Erdos1020.Stamp.Dispatch.StampTheorem.all_sizes",
+      "Erdos1020.Stamp.Dispatch.StampTheorem.extremizers"
+    ],
+    "used": 3710
+  },
+  "controls": {
+    "cycle_halves_accepted": true,
+    "instance_replays": 2,
+    "paged": true,
+    "positive": 4,
+    "recheck": true,
+    "rejected": {
+      "bad-page-import": "unresolved or changed reference assumption SplitExample.first",
+      "changed-declaration_names_sha256": "coverage mismatch declaration_names_sha256",
+      "changed-def": "changed def",
+      "changed-theorem_names_sha256": "coverage mismatch theorem_names_sha256",
+      "cycle": "forward import or cycle",
+      "duplicate-decl": "duplicate declaration",
+      "extra-axiom": "extra real axiom",
+      "ill-typed": "assertion failed: self.def_eq",
+      "instance-stub": "instance proof cut",
+      "internal-cycle": "missing or forward constant",
+      "missing": "missing theorem owners",
+      "orphan-reference": "unresolved or changed reference assumption SplitExample.first",
+      "redefined-axiom": "changed Lean primitive or standard axiom propext",
+      "reordered": "forward import or cycle",
+      "repeated": "duplicate theorem owner",
+      "unbound": "missing or forward constant",
+      "wrong-proof": "changed thm",
+      "wrong-type": "changed assumption type",
+      "wrong-universes": "changed assumption type"
+    }
+  },
+  "estimate": {
+    "batch_measured": true,
+    "bins": [
+      [
+        "point-small",
+        539,
+        [
+          1
+        ]
+      ],
+      [
+        "point-large",
+        1334,
+        [
+          5
+        ]
+      ],
+      [
+        "strip-small",
+        272,
+        [
+          10
+        ]
+      ],
+      [
+        "strip-medium",
+        300,
+        [
+          2,
+          12
+        ]
+      ],
+      [
+        "strip-large",
+        17,
+        [
+          6
+        ]
+      ],
+      [
+        "rectangle-small",
+        71,
+        [
+          11
+        ]
+      ],
+      [
+        "rectangle-large",
+        171,
+        [
+          3,
+          7,
+          8
+        ]
+      ]
+    ],
+    "eight": {
+      "inventory_s": 0.502,
+      "metadata_bytes": 609364,
+      "nanoda_s": 0.281,
+      "projected_bytes": 23839194,
+      "proofs": 11
+    },
+    "note": "Measured classes with modeled schedules and leaf joins. Static analytic base, clean build, queue waits and retries excluded.",
+    "one": {
+      "inventory_s": 0.53,
+      "metadata_bytes": 609608,
+      "nanoda_s": 0.3,
+      "projected_bytes": 25673452,
+      "proofs": 4
+    },
+    "overhead": [
+      {
+        "cpu_s_per_mb": 0.9142153035782712,
+        "raw_per_projected": 0.8085469831925557
+      },
+      {
+        "cpu_s_per_mb": 0.730505423810406,
+        "raw_per_projected": 0.6959651707627023
+      }
+    ],
+    "scenarios": [
+      {
+        "earlier_sign_equivalents": 44.86,
+        "joins_nanoda_h": 0.029,
+        "leaves": 372,
+        "metadata_gb": 2.33,
+        "nanoda_h": 12.9,
+        "processing_h": 9.2,
+        "projected_gb": 44.13,
+        "raw_gb": 30.71,
+        "subtotal_h": 22.12
+      },
+      {
+        "earlier_sign_equivalents": 65,
+        "joins_nanoda_h": 0.031,
+        "leaves": 372,
+        "metadata_gb": 2.35,
+        "nanoda_h": 14.12,
+        "processing_h": 11.69,
+        "projected_gb": 45.02,
+        "raw_gb": 36.4,
+        "subtotal_h": 25.82
+      }
+    ],
+    "shared_assumptions": [
+      [
+        "initial",
+        1,
+        [
+          0
+        ]
+      ],
+      [
+        "more-words",
+        10,
+        [
+          4
+        ]
+      ],
+      [
+        "strip-agreements",
+        13,
+        [
+          9
+        ]
+      ],
+      [
+        "earlier-support",
+        13,
+        [
+          14
+        ]
+      ]
+    ],
+    "shared_cost": {
+      "inventory_s": 12.27,
+      "metadata_bytes": 29498682,
+      "nanoda_s": 2909.05,
+      "projected_bytes": 412765150,
+      "proofs": 42035
+    },
+    "signs": {
+      "inventory_s": 681.27,
+      "metadata_bytes": 2029377383.0,
+      "nanoda_s": 33658.12,
+      "projected_bytes": 34381146618.0,
+      "proofs": 1282662.0
+    }
+  },
+  "exports": [
+    {
+      "cost": {
+        "cpu": 102.465,
+        "exit": 0,
+        "footprint_mb": 2894.73,
+        "rss_mb": 5676.43,
+        "wall": 103.696
+      },
+      "objects": "7bec07cfe4802ef8f986f1e62a9b53b3767314eba8de58cb5f744eb22d5bb89f",
+      "roots": [
+        "Erdos1020.Slice.SignWitness.Replay.W4x5Far.sign",
+        "Erdos1020.Slice.SignWitness.Replay.S011398040.sign",
+        "Erdos1020.Slice.SignWitness.Replay.R7d8378de7.sign"
+      ],
+      "sha256": "b7a7131d9d3048dfa1e9869fc4b50961351be8869eb4453b447ca69e2d285f7d",
+      "size": 169153449,
+      "used": 624,
+      "writer": "2e839d4ac1ef1992cfe09c489a97928ad8f8eaea3925bc76b511c6bf85e1b8aa"
+    },
+    {
+      "cost": {
+        "cpu": 112.593,
+        "exit": 0,
+        "footprint_mb": 2573.34,
+        "rss_mb": 5347.41,
+        "wall": 113.683
+      },
+      "driver": "372dc9ce57e4c1a13834076b04bdca8a7e6a30988cf099d2f611e1f2271e7085",
+      "proposed_cuts": 15362,
+      "roots": [
+        "Erdos1020.Slice.SignWitness.Replay.W5x7Small.sign",
+        "Erdos1020.Slice.SignWitness.Replay.Sa210aeb5a.sign",
+        "Erdos1020.Slice.SignWitness.Replay.R9f8321f82.sign",
+        "Erdos1020.Slice.SignWitness.Replay.W04b486774.sign"
+      ],
+      "sha256": "c9d214d9845edbe3f6270644f6d1d69dd539e1092f5a9331a3b78a9d5e8f4271",
+      "size": 101992665,
+      "used": 630,
+      "writer": "a2d6e93dd9b63133dd24d415471c888d01ec9ab8b530caf927de50615cf8f445"
+    },
+    {
+      "cost": {
+        "cpu": 78.305,
+        "exit": 0,
+        "footprint_mb": 2621.96,
+        "rss_mb": 5465.44,
+        "wall": 78.738
+      },
+      "driver": "372dc9ce57e4c1a13834076b04bdca8a7e6a30988cf099d2f611e1f2271e7085",
+      "proposed_cuts": 18838,
+      "roots": [
+        "Erdos1020.Slice.SignWitness.Replay.S41eb9d65b.sign",
+        "Erdos1020.Slice.SignWitness.Replay.Wc0f517c4e.sign",
+        "Erdos1020.Slice.SignWitness.Replay.S9ed18a7dd.sign",
+        "Erdos1020.Stamp.Dispatch.StampSlots4148.held",
+        "Erdos1020.Slice.SignWitness.Replay.MediumK10R3.sign"
+      ],
+      "sha256": "2f53ca8b98b585249b75bca3c2bc8cca50cf9ed8280fccfd02721537c192a2d0",
+      "size": 77514034,
+      "used": 918,
+      "writer": "a2d6e93dd9b63133dd24d415471c888d01ec9ab8b530caf927de50615cf8f445"
+    }
+  ],
+  "independent_batch": {
+    "audit": {
+      "additional": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration_names_sha256": "776be722240f9ac38a163e35611d0d686ec96e67fb83497ecb91581c2963fade",
+      "declarations": 23210,
+      "instance_theorems": 473,
+      "inventory": "c13c4b2a5c873aac20b26fae394b60064f7c527735ab2603109b2007101731a7",
+      "kinds": {
+        "axiom": 3,
+        "def": 6149,
+        "inductive": 1871,
+        "opaque": 14,
+        "quot": 4,
+        "thm": 15169
+      },
+      "owners": 15169,
+      "pieces": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "declarations": 20153,
+          "depends": [],
+          "imported": 0,
+          "index": 0,
+          "nanoda": {
+            "cpu": 43.982,
+            "exit": 0,
+            "footprint_mb": 4712.16,
+            "rss_mb": 4712.28,
+            "wall": 44.28
+          },
+          "page": 0,
+          "proof_count": 12966,
+          "read": {
+            "cpu": 3.651,
+            "exit": 0,
+            "footprint_mb": 105.2,
+            "rss_mb": 105.89,
+            "wall": 3.74
+          },
+          "rechecked": [],
+          "sha256": "6e047f104a1396ba1f67bcfcee032f9a6ad04194aa1917c34c5253bdf61b6af7",
+          "size": 96759337
+        },
+        {
+          "axioms": [
+            "Classical.choice"
+          ],
+          "declarations": 2940,
+          "depends": [
+            0
+          ],
+          "imported": 488,
+          "index": 1,
+          "nanoda": {
+            "cpu": 3.518,
+            "exit": 0,
+            "footprint_mb": 341.26,
+            "rss_mb": 342.11,
+            "wall": 3.701
+          },
+          "page": 0,
+          "proof_count": 274,
+          "read": {
+            "cpu": 0.192,
+            "exit": 0,
+            "footprint_mb": 14.35,
+            "rss_mb": 15.11,
+            "wall": 0.218
+          },
+          "rechecked": [
+            "AbsoluteValue.isAbsoluteValue",
+            "DivisionRing.toNontrivial",
+            "GroupWithZero.noZeroDivisors",
+            "GroupWithZero.toNontrivial",
+            "IsAbsoluteValue.abs_isAbsoluteValue",
+            "IsCancelMulZero.toIsRightCancelMulZero",
+            "IsDomain.toIsCancelMulZero",
+            "IsDomain.to_noZeroDivisors",
+            "IsRightCancelMulZero.to_noZeroDivisors",
+            "Nat.instAtLeastTwoHAddOfNat",
+            "Nat.instNeZeroSucc",
+            "Rat.instIsOrderedAddMonoid",
+            "Rat.instIsStrictOrderedRing",
+            "Rat.instZeroLEOneClass",
+            "Rat.isDomain",
+            "Rat.nontrivial"
+          ],
+          "sha256": "a4ec5d06e6142327e4491aaacafea5ca970ab5cecd22843106d03fceec89d939",
+          "size": 6135866
+        },
+        {
+          "axioms": [
+            "Classical.choice"
+          ],
+          "declarations": 2940,
+          "depends": [
+            0
+          ],
+          "imported": 488,
+          "index": 2,
+          "nanoda": {
+            "cpu": 3.469,
+            "exit": 0,
+            "footprint_mb": 333.91,
+            "rss_mb": 334.76,
+            "wall": 3.507
+          },
+          "page": 0,
+          "proof_count": 274,
+          "read": {
+            "cpu": 0.195,
+            "exit": 0,
+            "footprint_mb": 12.62,
+            "rss_mb": 13.39,
+            "wall": 0.223
+          },
+          "rechecked": [
+            "AbsoluteValue.isAbsoluteValue",
+            "DivisionRing.toNontrivial",
+            "GroupWithZero.noZeroDivisors",
+            "GroupWithZero.toNontrivial",
+            "IsAbsoluteValue.abs_isAbsoluteValue",
+            "IsCancelMulZero.toIsRightCancelMulZero",
+            "IsDomain.toIsCancelMulZero",
+            "IsDomain.to_noZeroDivisors",
+            "IsRightCancelMulZero.to_noZeroDivisors",
+            "Nat.instAtLeastTwoHAddOfNat",
+            "Nat.instNeZeroSucc",
+            "Rat.instIsOrderedAddMonoid",
+            "Rat.instIsStrictOrderedRing",
+            "Rat.instZeroLEOneClass",
+            "Rat.isDomain",
+            "Rat.nontrivial"
+          ],
+          "sha256": "ffe83a4104d4dbed945d9766a04f2237fe5a9a0e930b79442d4e9852d6f14991",
+          "size": 6136378
+        },
+        {
+          "axioms": [
+            "Classical.choice"
+          ],
+          "declarations": 2940,
+          "depends": [
+            0
+          ],
+          "imported": 488,
+          "index": 3,
+          "nanoda": {
+            "cpu": 3.467,
+            "exit": 0,
+            "footprint_mb": 339.87,
+            "rss_mb": 340.72,
+            "wall": 3.485
+          },
+          "page": 0,
+          "proof_count": 274,
+          "read": {
+            "cpu": 0.196,
+            "exit": 0,
+            "footprint_mb": 12.94,
+            "rss_mb": 13.7,
+            "wall": 0.217
+          },
+          "rechecked": [
+            "AbsoluteValue.isAbsoluteValue",
+            "DivisionRing.toNontrivial",
+            "GroupWithZero.noZeroDivisors",
+            "GroupWithZero.toNontrivial",
+            "IsAbsoluteValue.abs_isAbsoluteValue",
+            "IsCancelMulZero.toIsRightCancelMulZero",
+            "IsDomain.toIsCancelMulZero",
+            "IsDomain.to_noZeroDivisors",
+            "IsRightCancelMulZero.to_noZeroDivisors",
+            "Nat.instAtLeastTwoHAddOfNat",
+            "Nat.instNeZeroSucc",
+            "Rat.instIsOrderedAddMonoid",
+            "Rat.instIsStrictOrderedRing",
+            "Rat.instZeroLEOneClass",
+            "Rat.isDomain",
+            "Rat.nontrivial"
+          ],
+          "sha256": "93d695ca365744d4e723dcf2381e55d808c1ec3c5d716a82413be91363e282d7",
+          "size": 6136286
+        },
+        {
+          "axioms": [
+            "Classical.choice"
+          ],
+          "declarations": 2940,
+          "depends": [
+            0
+          ],
+          "imported": 488,
+          "index": 4,
+          "nanoda": {
+            "cpu": 3.469,
+            "exit": 0,
+            "footprint_mb": 337.76,
+            "rss_mb": 338.61,
+            "wall": 3.569
+          },
+          "page": 0,
+          "proof_count": 274,
+          "read": {
+            "cpu": 0.194,
+            "exit": 0,
+            "footprint_mb": 12.89,
+            "rss_mb": 13.65,
+            "wall": 0.223
+          },
+          "rechecked": [
+            "AbsoluteValue.isAbsoluteValue",
+            "DivisionRing.toNontrivial",
+            "GroupWithZero.noZeroDivisors",
+            "GroupWithZero.toNontrivial",
+            "IsAbsoluteValue.abs_isAbsoluteValue",
+            "IsCancelMulZero.toIsRightCancelMulZero",
+            "IsDomain.toIsCancelMulZero",
+            "IsDomain.to_noZeroDivisors",
+            "IsRightCancelMulZero.to_noZeroDivisors",
+            "Nat.instAtLeastTwoHAddOfNat",
+            "Nat.instNeZeroSucc",
+            "Rat.instIsOrderedAddMonoid",
+            "Rat.instIsStrictOrderedRing",
+            "Rat.instZeroLEOneClass",
+            "Rat.isDomain",
+            "Rat.nontrivial"
+          ],
+          "sha256": "53ac9d7246563452d6fde76fbf13244ce8c31b085ad0449c5e8c914b6fc4eb4e",
+          "size": 6136250
+        },
+        {
+          "axioms": [
+            "Classical.choice"
+          ],
+          "declarations": 2940,
+          "depends": [
+            0
+          ],
+          "imported": 488,
+          "index": 5,
+          "nanoda": {
+            "cpu": 3.516,
+            "exit": 0,
+            "footprint_mb": 343.54,
+            "rss_mb": 344.39,
+            "wall": 3.62
+          },
+          "page": 0,
+          "proof_count": 274,
+          "read": {
+            "cpu": 0.195,
+            "exit": 0,
+            "footprint_mb": 13.7,
+            "rss_mb": 14.45,
+            "wall": 0.221
+          },
+          "rechecked": [
+            "AbsoluteValue.isAbsoluteValue",
+            "DivisionRing.toNontrivial",
+            "GroupWithZero.noZeroDivisors",
+            "GroupWithZero.toNontrivial",
+            "IsAbsoluteValue.abs_isAbsoluteValue",
+            "IsCancelMulZero.toIsRightCancelMulZero",
+            "IsDomain.toIsCancelMulZero",
+            "IsDomain.to_noZeroDivisors",
+            "IsRightCancelMulZero.to_noZeroDivisors",
+            "Nat.instAtLeastTwoHAddOfNat",
+            "Nat.instNeZeroSucc",
+            "Rat.instIsOrderedAddMonoid",
+            "Rat.instIsStrictOrderedRing",
+            "Rat.instZeroLEOneClass",
+            "Rat.isDomain",
+            "Rat.nontrivial"
+          ],
+          "sha256": "7751c3e3d2d17d32ae56308c4351e9371537e37840f84dd6ecf6c7c21bac6b45",
+          "size": 6136173
+        },
+        {
+          "axioms": [
+            "Classical.choice"
+          ],
+          "declarations": 2940,
+          "depends": [
+            0
+          ],
+          "imported": 488,
+          "index": 6,
+          "nanoda": {
+            "cpu": 3.477,
+            "exit": 0,
+            "footprint_mb": 329.16,
+            "rss_mb": 330.01,
+            "wall": 3.591
+          },
+          "page": 0,
+          "proof_count": 274,
+          "read": {
+            "cpu": 0.197,
+            "exit": 0,
+            "footprint_mb": 13.5,
+            "rss_mb": 14.25,
+            "wall": 0.223
+          },
+          "rechecked": [
+            "AbsoluteValue.isAbsoluteValue",
+            "DivisionRing.toNontrivial",
+            "GroupWithZero.noZeroDivisors",
+            "GroupWithZero.toNontrivial",
+            "IsAbsoluteValue.abs_isAbsoluteValue",
+            "IsCancelMulZero.toIsRightCancelMulZero",
+            "IsDomain.toIsCancelMulZero",
+            "IsDomain.to_noZeroDivisors",
+            "IsRightCancelMulZero.to_noZeroDivisors",
+            "Nat.instAtLeastTwoHAddOfNat",
+            "Nat.instNeZeroSucc",
+            "Rat.instIsOrderedAddMonoid",
+            "Rat.instIsStrictOrderedRing",
+            "Rat.instZeroLEOneClass",
+            "Rat.isDomain",
+            "Rat.nontrivial"
+          ],
+          "sha256": "e437041e0859c68b6757cebe8f138d9cc953682c47dbcfdbde0f9a93161b9142",
+          "size": 6136216
+        },
+        {
+          "axioms": [
+            "Classical.choice"
+          ],
+          "declarations": 2940,
+          "depends": [
+            0
+          ],
+          "imported": 488,
+          "index": 7,
+          "nanoda": {
+            "cpu": 3.49,
+            "exit": 0,
+            "footprint_mb": 333.87,
+            "rss_mb": 334.73,
+            "wall": 3.566
+          },
+          "page": 0,
+          "proof_count": 274,
+          "read": {
+            "cpu": 0.196,
+            "exit": 0,
+            "footprint_mb": 12.26,
+            "rss_mb": 13.03,
+            "wall": 0.223
+          },
+          "rechecked": [
+            "AbsoluteValue.isAbsoluteValue",
+            "DivisionRing.toNontrivial",
+            "GroupWithZero.noZeroDivisors",
+            "GroupWithZero.toNontrivial",
+            "IsAbsoluteValue.abs_isAbsoluteValue",
+            "IsCancelMulZero.toIsRightCancelMulZero",
+            "IsDomain.toIsCancelMulZero",
+            "IsDomain.to_noZeroDivisors",
+            "IsRightCancelMulZero.to_noZeroDivisors",
+            "Nat.instAtLeastTwoHAddOfNat",
+            "Nat.instNeZeroSucc",
+            "Rat.instIsOrderedAddMonoid",
+            "Rat.instIsStrictOrderedRing",
+            "Rat.instZeroLEOneClass",
+            "Rat.isDomain",
+            "Rat.nontrivial"
+          ],
+          "sha256": "71b33d65a012d998698deaa110dbe71e6fd9d146af70997f7de6c50335f70205",
+          "size": 6136198
+        },
+        {
+          "axioms": [
+            "Classical.choice"
+          ],
+          "declarations": 2940,
+          "depends": [
+            0
+          ],
+          "imported": 488,
+          "index": 8,
+          "nanoda": {
+            "cpu": 3.455,
+            "exit": 0,
+            "footprint_mb": 356.22,
+            "rss_mb": 357.07,
+            "wall": 3.472
+          },
+          "page": 0,
+          "proof_count": 274,
+          "read": {
+            "cpu": 0.195,
+            "exit": 0,
+            "footprint_mb": 12.78,
+            "rss_mb": 13.55,
+            "wall": 0.223
+          },
+          "rechecked": [
+            "AbsoluteValue.isAbsoluteValue",
+            "DivisionRing.toNontrivial",
+            "GroupWithZero.noZeroDivisors",
+            "GroupWithZero.toNontrivial",
+            "IsAbsoluteValue.abs_isAbsoluteValue",
+            "IsCancelMulZero.toIsRightCancelMulZero",
+            "IsDomain.toIsCancelMulZero",
+            "IsDomain.to_noZeroDivisors",
+            "IsRightCancelMulZero.to_noZeroDivisors",
+            "Nat.instAtLeastTwoHAddOfNat",
+            "Nat.instNeZeroSucc",
+            "Rat.instIsOrderedAddMonoid",
+            "Rat.instIsStrictOrderedRing",
+            "Rat.instZeroLEOneClass",
+            "Rat.isDomain",
+            "Rat.nontrivial"
+          ],
+          "sha256": "1c45bde296c15cdff41a88eabfa31d582720f49a890d4269f492e3f596df8c7c",
+          "size": 6136317
+        },
+        {
+          "axioms": [
+            "Classical.choice"
+          ],
+          "declarations": 2742,
+          "depends": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "imported": 455,
+          "index": 9,
+          "nanoda": {
+            "cpu": 0.281,
+            "exit": 0,
+            "footprint_mb": 30.74,
+            "rss_mb": 31.92,
+            "wall": 0.333
+          },
+          "page": 0,
+          "proof_count": 11,
+          "read": {
+            "cpu": 0.502,
+            "exit": 0,
+            "footprint_mb": 17.12,
+            "rss_mb": 17.89,
+            "wall": 0.552
+          },
+          "rechecked": [
+            "AbsoluteValue.isAbsoluteValue",
+            "DivisionRing.toNontrivial",
+            "GroupWithZero.noZeroDivisors",
+            "GroupWithZero.toNontrivial",
+            "IsAbsoluteValue.abs_isAbsoluteValue",
+            "IsCancelMulZero.toIsRightCancelMulZero",
+            "IsDomain.toIsCancelMulZero",
+            "IsDomain.to_noZeroDivisors",
+            "IsRightCancelMulZero.to_noZeroDivisors",
+            "Nat.instAtLeastTwoHAddOfNat",
+            "Nat.instNeZeroSucc",
+            "Rat.instIsOrderedAddMonoid",
+            "Rat.instIsStrictOrderedRing",
+            "Rat.instZeroLEOneClass",
+            "Rat.isDomain",
+            "Rat.nontrivial"
+          ],
+          "sha256": "0bb2270e5a877d710957efbf5e4a7c71c508e762811e6e81554e7569ad7a5ddd",
+          "size": 23839194
+        }
+      ],
+      "reference": "9b86ac8996ae064177707dc730c4bca2542179c23172528e13761a80650dfa39",
+      "reference_read": {
+        "cpu": 3.917,
+        "exit": 0,
+        "footprint_mb": 77.28,
+        "rss_mb": 78.02,
+        "wall": 4.011
+      },
+      "root_owners": {
+        "Erdos1020.Stamp.Dispatch.StampSlots1069.held": 9
+      },
+      "roots": [
+        "Erdos1020.Stamp.Dispatch.StampSlots1069.held"
+      ],
+      "status": "PASS",
+      "theorem_names_sha256": "5f08bac3fb1f934e894a37578538934022261b72ded5eba9a2cc90edddd3c56b",
+      "tools": {
+        "catalog": "fce768bef9884a5e20ac229bb47cbf06398c6cec9f8a57400c6866cf35d0abdf",
+        "nanoda_bin": "cd46b91a3273d56e0c65e447e672a97f3fd9568c117ff6606d5602f1f14eaf91"
+      }
+    },
+    "input": {
+      "bytes": 125530052,
+      "closure": "489ecd369052494534820555b9bd17c089bac376c4a4db6ecf8bcf8ce6354df6",
+      "export": {
+        "cpu": 56.427,
+        "exit": 0,
+        "footprint_mb": 2919.02,
+        "rss_mb": 5749.13,
+        "wall": 56.8
+      },
+      "instances": "35204b9501e0807b359ecb73f727b6054e528f092b3733d55b5e38bc133ae880",
+      "sha256": "9b86ac8996ae064177707dc730c4bca2542179c23172528e13761a80650dfa39",
+      "used": 879,
+      "writer": "2e839d4ac1ef1992cfe09c489a97928ad8f8eaea3925bc76b511c6bf85e1b8aa"
+    },
+    "policy": {
+      "closure": "489ecd369052494534820555b9bd17c089bac376c4a4db6ecf8bcf8ce6354df6",
+      "cost": {
+        "cpu": 4.607,
+        "exit": 0,
+        "footprint_mb": 609.9,
+        "rss_mb": 3712.37,
+        "wall": 4.693
+      },
+      "modules": 879,
+      "query": "fe9038d854ec80a22b7a00fd37dfa206ee209acc9f935151d9a91940e7c021d0",
+      "registrations": 8525,
+      "sha256": "35204b9501e0807b359ecb73f727b6054e528f092b3733d55b5e38bc133ae880"
+    },
+    "projection": {
+      "cpu": 2.706,
+      "exit": 0,
+      "footprint_mb": 393.07,
+      "rss_mb": 393.61,
+      "wall": 2.802
+    },
+    "scan": {
+      "cpu": 4.118,
+      "exit": 0,
+      "footprint_mb": 108.64,
+      "rss_mb": 109.33,
+      "wall": 4.236
+    },
+    "signature": "036ee7017704a0263d1ff0cd610fbc216b9c31ee174c962adc1068c0ad91373f",
+    "slots": [
+      1069,
+      1070,
+      1071,
+      1072,
+      1073,
+      1074,
+      1075,
+      1076
+    ]
+  },
+  "leaf": {
+    "bridge": "2f53ca8b98b585249b75bca3c2bc8cca50cf9ed8280fccfd02721537c192a2d0",
+    "interface": "cba1a68f22b4735214a5a06c087954f49c2acf10430c8d76e7112f345c2ec430",
+    "inventory": "905aa71bf7b05d50bfc96136e7bf538ee2b1168fe8bca18d7e68805bb5c029b7",
+    "name": "Erdos1020.Stamp.Dispatch.StampSlots4148.held",
+    "owner": 13,
+    "top": "9fb5174de079cb190ba65e79cebfab5113f02f46825a77a112692d75bfd4ae66"
+  },
+  "object_walk": {
+    "auxiliary_references": {
+      "indices.def": 831,
+      "interval.thm": 831,
+      "layout.def": 2704,
+      "spot.def": 831
+    },
+    "base_proofs": 157058,
+    "builtin_roots": [
+      "Char.ofNat",
+      "Nat",
+      "Quot",
+      "Quot.ind",
+      "Quot.lift",
+      "Quot.mk",
+      "String.ofList"
+    ],
+    "closure": "489ecd369052494534820555b9bd17c089bac376c4a4db6ecf8bcf8ce6354df6",
+    "declaration_names_sha256": "0e72ada5ccca45f8183bce132e4d1363e0cb7155c8dffc549f1132620d164429",
+    "declarations": 1652912,
+    "driver": "0e34907a04482b456a743bb3d51348fc43f8227d5040d236adf865bf1a65a5db",
+    "helper_copies": 702,
+    "helper_names": [
+      "Erdos1020.Dyad.Make.lineX.eq_1",
+      "Erdos1020.Dyad.Make.lineY.eq_1",
+      "Erdos1020.Dyad.Make.vertical.eq_1"
+    ],
+    "kinds": {
+      "axiom": 3,
+      "def": 188107,
+      "inductive": 3391,
+      "opaque": 18,
+      "quot": 4,
+      "thm": 1461389
+    },
+    "local_cpu": 45.981,
+    "max_rss_mb": 5685.12,
+    "modules": 11179,
+    "real_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "root": "Erdos1020.Stamp.Dispatch.StampTheorem.erdos_1020",
+    "sample": {
+      "inventory": "905aa71bf7b05d50bfc96136e7bf538ee2b1168fe8bca18d7e68805bb5c029b7",
+      "matched": 33573,
+      "traversal": {
+        "cost": {
+          "cpu": 6.607,
+          "exit": 0,
+          "footprint_mb": 2590.91,
+          "rss_mb": 5326.62,
+          "wall": 6.946
+        },
+        "cuts": 0,
+        "dependencies": 0,
+        "kinds": {
+          "axiom": 3,
+          "def": 7653,
+          "inductive": 1901,
+          "opaque": 14,
+          "quot": 4,
+          "thm": 23998
+        },
+        "modules": 962,
+        "output": "99aba4197e939e270184260f42095230f52f8d65f506d78656e5bba6afa16d95",
+        "providers": 0,
+        "unused_duplicates": 0
+      }
+    },
+    "sign_proofs": 1304331,
+    "slots": 2704,
+    "status": "INVENTORY ONLY",
+    "stored_bytes": 199008256,
+    "subprocess_cpu": 109.583,
+    "theorem_names_sha256": "90ea217fe44cd589205f28f06d29a15572f82be0f40d51f542114af5ef33398e",
+    "unused_duplicates": 0,
+    "walks": 34,
+    "wall": 185.329
+  },
+  "overlap": {
+    "common_declarations": 21063,
+    "matching_interfaces": [
+      "Erdos1020.Stamp.Dispatch.StampSlots1069.held",
+      "Erdos1020.Stamp.Dispatch.StampSlots4148.held"
+    ],
+    "names_in_target": 35720
+  },
+  "policy": {
+    "closure": "489ecd369052494534820555b9bd17c089bac376c4a4db6ecf8bcf8ce6354df6",
+    "cost": {
+      "cpu": 4.529,
+      "exit": 0,
+      "footprint_mb": 620.08,
+      "rss_mb": 3770.86,
+      "wall": 4.749
+    },
+    "modules": 962,
+    "query": "ed41f7623a119252d49b18ecd253889a4e4d94b3ee75763e959f7a679224f8e9",
+    "registrations": 8525,
+    "sha256": "35204b9501e0807b359ecb73f727b6054e528f092b3733d55b5e38bc133ae880"
+  },
+  "slots": [
+    {
+      "archive": "7dffc280c0369df0db6780762e74a97f1079b3b6b7f17aa47841df30841fe77a",
+      "digest": "1c63c74ba02cca6209a4fe12273d012d84090c3a96e32e6bb95758f094ab8e7f",
+      "index": "f9fd8d3c142d541db1fa678b7cededf7a7e4bc53590208ec2439242aa914b4f1",
+      "module": "Erdos1020General.SignWitnessWordW4x5FarConclusion",
+      "root": "Erdos1020.Slice.SignWitness.Replay.W4x5Far.sign",
+      "slot": 1069,
+      "source": "5717574563dcc43cc39bd9c82e9895e443e999ca4a5c76193efc50a94f88b566"
+    },
+    {
+      "archive": "a3df512fb5ea57cb97d0ef6494fdcbc630c1c068aa8272db2a7c6f733e14cb6b",
+      "digest": "01139804089ba019bc3a8c062298e6ba75bd71118b17bc745d1bbaf6b45b3683",
+      "index": "32fb8f0b7e640ea2bb3c9ead0e325bc7fd463bc47327634a5581ef94f51740d0",
+      "module": "Erdos1020General.SignWitnessStripS011398040Conclusion",
+      "root": "Erdos1020.Slice.SignWitness.Replay.S011398040.sign",
+      "slot": 274,
+      "source": "bb71b7e39f2c9ef5e673df354f09d868ca629bed78de78b55f86393d47a502df"
+    },
+    {
+      "archive": "15fbc53c4c890a4500eccfe5f178a09b105bbf70eba090c1a5d8949e349a2fd8",
+      "digest": "7d8378de79b45ee739d49b8884ebc7ab2fe2dab0aa350feb2c248b81f4bab4fb",
+      "index": "4e1b931fac84f26d0f59a426847150bf94bf0a792b65f8d64b0f6d539e8fb0c2",
+      "module": "Erdos1020General.SignWitnessRectR7d8378de7Conclusion",
+      "root": "Erdos1020.Slice.SignWitness.Replay.R7d8378de7.sign",
+      "slot": 653,
+      "source": "fc63d44a4a6bb7dc2bb6020217c10a846dc6668e6180e15781558e440b84bad1"
+    },
+    {
+      "archive": "9a70dfe3b8f15e7bcd2d562003b31e05ff180c0772b3db03b6ee3596e06b5fcc",
+      "digest": "bcd67bbfca21f1461dff16a57c66777b42c096d0fdecaaf9e5b6459912db7b01",
+      "index": "e23a6dce911f2fb325c0c9859cab9d22904b3edeaaafef6501dd163b2eba0035",
+      "module": "Erdos1020General.SignWitnessWordW5x7SmallConclusion",
+      "root": "Erdos1020.Slice.SignWitness.Replay.W5x7Small.sign",
+      "slot": 2958,
+      "source": "01676be66c27f6d58e207424d1d30d8dd45f30b56cc1f671b0cea2b38ea5ba32"
+    },
+    {
+      "archive": "1c3e4ba85c938d588c25da0bf42297d9eb7b098501b2bbf0ba246ddf744e36cd",
+      "digest": "a210aeb5a0629a5f3970d9b791a2a0c7eecb3792df10b6205b5afee134b21a14",
+      "index": "90a9438dc3e93a2015636489df74e117d655895445cbfc99c3809351c5bd1b25",
+      "module": "Erdos1020General.SignWitnessStripSa210aeb5aConclusion",
+      "root": "Erdos1020.Slice.SignWitness.Replay.Sa210aeb5a.sign",
+      "slot": 1732,
+      "source": "65632dff6de379792bf9d677633d112502c2779b8ec78c21dfc91a6b3a4632a1"
+    },
+    {
+      "archive": "13e6cdfc0aa39bf31dabc948d7d77379afcc3abd54e5dcacbf808955f9ba043a",
+      "digest": "9f8321f8288a92ba0f6ce76f74d6dd5012a137ec28ad805701cd8fba699c4122",
+      "index": "bce3ba9d77c3e03592657ca9b96bacee34ee8a1b7db6fa9fffa8ff98e49e3eb4",
+      "module": "Erdos1020General.SignWitnessRectR9f8321f82Conclusion",
+      "root": "Erdos1020.Slice.SignWitness.Replay.R9f8321f82.sign",
+      "slot": 712,
+      "source": "184f4ae4bf44164df2523333ca1d3839f06dff4b1f9bb39824bd12c8dd856811"
+    },
+    {
+      "archive": "ec0dc7dc880bc22d04a15f6719acbdcfd765b115b3f291e562dcd6a6b9d5e89b",
+      "digest": "04b486774678dc27b5fdd2eb500f71961150e45ff50787193394c6d1aa79fdf6",
+      "index": "2b6307c12dc16dc149d787d4e4940615fa9cc8154d456deaddff36be3abbb51b",
+      "module": "Erdos1020General.SignWitnessRectW04b486774Conclusion",
+      "root": "Erdos1020.Slice.SignWitness.Replay.W04b486774.sign",
+      "slot": 950,
+      "source": "bdaba106bdeaa7ee56ece9fd77516e8babc98160b98950fe73082e4ab299558c"
+    },
+    {
+      "archive": "0dac01f4a0731614d381f5d41a92f21c32363f1d86a35ca7d00252d53b606604",
+      "digest": "41eb9d65b0feb90e515972cfd09a3f74a776794032ae0370684b68530499fade",
+      "index": "239c605204e5ac54f0f08ed59611404c1de95415919afc57592bc766b102b197",
+      "module": "Erdos1020General.SignWitnessStripS41eb9d65bConclusion",
+      "root": "Erdos1020.Slice.SignWitness.Replay.S41eb9d65b.sign",
+      "slot": 1030,
+      "source": "dcf07b3314b5fff79fc84582da94dfb12da68a1d1d3b1a82f6dcd45c4450ebb3"
+    },
+    {
+      "archive": "5d41f0fa8a738a3781af8d0bf3e5b417c5c386000edbc851bb14a5da7eed57fb",
+      "digest": "c0f517c4e91ee276e97f86a65fc7498beabef14df2051133b2ddd7b152030d4f",
+      "index": "dce65772b1fede57911bde23369d34b0dce4a853d6261c20fe45883b3e3d7b8c",
+      "module": "Erdos1020General.SignWitnessRectWc0f517c4eConclusion",
+      "root": "Erdos1020.Slice.SignWitness.Replay.Wc0f517c4e.sign",
+      "slot": 908,
+      "source": "78eb246faccf769d2883f191e6366f44ab7cfdfa603b3212a048ca7d5b426a12"
+    },
+    {
+      "archive": "ec0dc7dc880bc22d04a15f6719acbdcfd765b115b3f291e562dcd6a6b9d5e89b",
+      "digest": "9ed18a7dd505869acfa58d689ebda62bd9bcfe4caae44db4d23be66960f958ba",
+      "index": "1b747942e5d2bf1b78bd00e8dbadc33fc1899d98354e0067142712536b61a4a7",
+      "module": "Erdos1020General.SignWitnessStripS9ed18a7ddConclusion",
+      "root": "Erdos1020.Slice.SignWitness.Replay.S9ed18a7dd.sign",
+      "slot": 4148,
+      "source": "6e7d2ae7186e8e0ed74621c95b8038be7d6080e32bf70c9529821a110e671357"
+    }
+  ],
+  "stock": {
+    "bytes": 330334691,
+    "closure": "489ecd369052494534820555b9bd17c089bac376c4a4db6ecf8bcf8ce6354df6",
+    "declarations": 33573,
+    "diff": 0,
+    "export": {
+      "cpu": 269.159,
+      "exit": 0,
+      "footprint_mb": 2961.98,
+      "rss_mb": 5938.74,
+      "wall": 271.058
+    },
+    "inventory": "905aa71bf7b05d50bfc96136e7bf538ee2b1168fe8bca18d7e68805bb5c029b7",
+    "modules_with_theorems": 821,
+    "origins": {
+      "cpu": 6.358,
+      "exit": 0,
+      "footprint_mb": 2575.08,
+      "rss_mb": 5401.21,
+      "wall": 6.425
+    },
+    "read": {
+      "cpu": 6.352,
+      "exit": 0,
+      "footprint_mb": 128.16,
+      "rss_mb": 128.81,
+      "wall": 6.388
+    },
+    "sha256": "c582b2ec17b8671394008e858ddfbf693fa00bf566d59166ebbc58d9344968dd",
+    "theorem_sources": {
+      "Batteries": 53,
+      "Erdos1020General": 12136,
+      "Init": 3560,
+      "Mathlib": 8249
+    },
+    "used": 962,
+    "writer": "2e839d4ac1ef1992cfe09c489a97928ad8f8eaea3925bc76b511c6bf85e1b8aa"
+  },
+  "summary": {
+    "database_bytes": 7950336,
+    "largest_staged_page": 355978370,
+    "matching_upper_entries": 9615,
+    "max_footprint_mb": 9248.01,
+    "max_rss_mb": 9243.79,
+    "nanoda_cpu": 717.652,
+    "pages": [
+      {
+        "projected": 186824921,
+        "reference": 169153449,
+        "split": {
+          "plan_read": {
+            "cpu": 4.508,
+            "exit": 0,
+            "footprint_mb": 84.15,
+            "rss_mb": 84.84,
+            "wall": 4.578
+          },
+          "projection": {
+            "cpu": 2.652,
+            "exit": 0,
+            "footprint_mb": 448.91,
+            "rss_mb": 449.4,
+            "wall": 2.746
+          }
+        },
+        "staged": 355978370
+      },
+      {
+        "projected": 126143152,
+        "reference": 101992665,
+        "split": {
+          "plan_read": {
+            "cpu": 1.001,
+            "exit": 0,
+            "footprint_mb": 18.45,
+            "rss_mb": 19.22,
+            "wall": 1.101
+          },
+          "projection": {
+            "cpu": 0.729,
+            "exit": 0,
+            "footprint_mb": 145.88,
+            "rss_mb": 146.54,
+            "wall": 0.873
+          }
+        },
+        "staged": 228135817
+      },
+      {
+        "projected": 111376312,
+        "reference": 77514034,
+        "split": {
+          "plan_read": {
+            "cpu": 1.089,
+            "exit": 0,
+            "footprint_mb": 22.23,
+            "rss_mb": 23.0,
+            "wall": 1.102
+          },
+          "projection": {
+            "cpu": 0.888,
+            "exit": 0,
+            "footprint_mb": 129.91,
+            "rss_mb": 130.58,
+            "wall": 0.978
+          }
+        },
+        "staged": 188890346
+      }
+    ],
+    "repeated": 247,
+    "supplied_upper_premises": [
+      "Erdos1020.Stamp.Dispatch.StampSlots4148.held"
+    ]
+  }
+}

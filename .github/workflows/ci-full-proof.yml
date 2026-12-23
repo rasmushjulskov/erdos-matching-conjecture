@@ -1,0 +1,189 @@
+name: Check the full proof of the finite matching theorem in Lean
+
+# Compiles every project module of the unconditional proof from source and replays
+# each one in the Lean kernel. The proof is too long for one job of six hours:
+#
+#   plan      checks the pinned plan and its sources without Lean
+#   core      the modules that several parts share, at most two jobs in a row
+#   part      independent parts, in parallel, over the core objects of this run
+#   join      the last joins, all receipts together, the axioms and the official statement
+#
+# Project objects are never cached between runs. They move between the jobs of one
+# run as artifacts, and every job compares their SHA-256 with the receipt that made
+# them. Mathlib and the toolchain are pinned as in ci-verify.yml.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release that holds the source archives named in meta/full/plan.json
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full-proof-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  plan:
+    name: Check the plan and the sources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      cores: ${{ steps.plan.outputs.cores }}
+      parts: ${{ steps.plan.outputs.parts }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Test the checks with altered input
+        run: python3 -B tests/test_full_proof.py
+
+      - id: plan
+        name: Check the plan, the sources in Git and the release texts
+        run: python3 -B ci/full/plan.py --release
+
+  core-1:
+    name: Shared modules (1)
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/full-job
+        with:
+          job: core-1
+          tag: ${{ env.TAG }}
+          token: ${{ github.token }}
+
+      - name: Hand the objects to the later jobs of this run
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: full-core-1
+          path: ${{ runner.temp }}/objects/full-core-1
+          if-no-files-found: error
+          retention-days: 3
+
+  core-2:
+    name: Shared modules (2)
+    needs: [plan, core-1]
+    if: contains(fromJson(needs.plan.outputs.cores), 'core-2')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/full-job
+        with:
+          job: core-2
+          tag: ${{ env.TAG }}
+          token: ${{ github.token }}
+          needs: full-core-*
+
+      - name: Hand the objects to the later jobs of this run
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: full-core-2
+          path: ${{ runner.temp }}/objects/full-core-2
+          if-no-files-found: error
+          retention-days: 3
+
+  part:
+    name: ${{ matrix.part }}
+    needs: [plan, core-1, core-2]
+    # core-2 is skipped when the plan has one core job.
+    if: >-
+      !cancelled() && needs.core-1.result == 'success' &&
+      (needs.core-2.result == 'success' ||
+      (needs.core-2.result == 'skipped' && !contains(fromJson(needs.plan.outputs.cores), 'core-2')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    strategy:
+      fail-fast: false      # a repeat needs only the failed parts
+      matrix:
+        part: ${{ fromJson(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/full-job
+        with:
+          job: ${{ matrix.part }}
+          tag: ${{ env.TAG }}
+          token: ${{ github.token }}
+          needs: full-core-*
+
+      - name: Hand the objects to the later jobs of this run
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: full-${{ matrix.part }}
+          path: ${{ runner.temp }}/objects/full-${{ matrix.part }}
+          if-no-files-found: error
+          retention-days: 3
+
+  join:
+    name: The theorem, its axioms and the official statement
+    needs: [plan, part]
+    if: ${{ !cancelled() && needs.part.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/full-job
+        with:
+          job: join
+          tag: ${{ env.TAG }}
+          token: ${{ github.token }}
+          needs: full-*
+          disk: compressed
+
+      - name: Compare all receipts, walk every declaration and link the official statement
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          ulimit -s 65536
+          REV=9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git init -q "$RUNNER_TEMP/formal-conjectures"
+          git -C "$RUNNER_TEMP/formal-conjectures" fetch -q --depth 1 \
+            https://github.com/google-deepmind/formal-conjectures.git "$REV"
+          git -C "$RUNNER_TEMP/formal-conjectures" checkout -q FETCH_HEAD
+          python3 -u -B ci/full/finish.py \
+            --mathlib "$RUNNER_TEMP/mathlib4" \
+            --objects "$RUNNER_TEMP/objects" \
+            --formal-conjectures "$RUNNER_TEMP/formal-conjectures" \
+            --out "$RUNNER_TEMP/full-proof.json"
+          {
+            echo "## The unconditional proof was checked"
+            echo '```json'
+            cat "$RUNNER_TEMP/full-proof.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the result
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: full-proof-result
+          path: ${{ runner.temp }}/full-proof.json
+          if-no-files-found: error
+          retention-days: 90

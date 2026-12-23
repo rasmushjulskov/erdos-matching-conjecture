@@ -1,6 +1,6 @@
 # A finite two-layer approach to the Erdős matching conjecture
 
-The [paper](FiniteMatching.pdf) presents a computer-assisted proof that has not been independently reviewed. Start with the [review guide](../../REVIEW.md) or go directly to the [theorem index](../../THEOREMS.md).
+The [paper](FiniteMatching.pdf) presents a computer-assisted proof. No human has refereed it. Start with the [review guide](../../REVIEW.md) or go directly to the [theorem index](../../THEOREMS.md).
 
 ## Statement
 
@@ -61,16 +61,18 @@ and [Ling](https://arxiv.org/abs/2612.27190).
 * Sections 7 to 9 record necessary moment inequalities. In the region
   containing the star parameters we also condition on hitting zero, one
   or at least two of the first $m$ labels. Four rows use modified constants.
-* Section 10 gives a contradiction on every region. A witness is a list of
+* Sections 10 and 11 give a contradiction on every region. A witness is a list of
   factors for sums of squares and multipliers for equalities. Their sum
   must be nonnegative for a family. Exact upper bounds on all residual
   coefficients make the sum strictly negative. Reciprocal coordinates
   let a finite number of certificates cover the infinite tails.
 
-## The route used in Lean
+## The two routes in Lean
 
-[Appendix D](paper/tristep.tex) starts the three-row induction at rank two. [Appendix E](paper/pencil.tex) removes the high region at every matching size. The remaining six regions include three subdivisions near the star. [Appendix F](paper/sections.tex) gives a separate estimate in the far region. All far entries are still tested.
+The complete proof has no computational premise. General arguments exclude more than half of the numerical cases, including all of $k=3$, and Lean's kernel checks 2,769 remaining signs. Section 11 and [Appendix G](paper/shortlist.tex) describe it. The statements are in [`proof/Statements.lean`](../../proof/Statements.lean) and the check is in [proof/README.md](../../proof/README.md).
+
+The earlier route of v2.0.0 is kept as a separate check. There [Appendix D](paper/tristep.tex) starts the three-row induction at rank two. The complete proof keeps this induction but excludes the regions by a separate theorem. [Appendix E](paper/pencil.tex) removes the high region at every matching size. The remaining six regions include three subdivisions near the star. [Appendix F](paper/sections.tex) gives a separate estimate in the far region. That route still tests all far entries.
 
 From [`Dyad.verify`](../../src/Erdos1020General/DyadRoster.lean#L86) returning true, [`Dyad.problem`](../../src/Erdos1020General/DyadStatement.lean#L56) gives the conjecture. The equivalence [`Rigidity.classified`](../../src/Erdos1020General/PairAll.lean#L105) includes ties and the complementary pairs at $k=2,n=2r$. Lean names here omit `Erdos1020.`.
 
-The numerical premise is supported by [two earlier direct runs](../../meta/observed-runs.json) over 6,061 entries. It still requires compiled execution. The kernel-only evaluation is incomplete. Follow [VERIFYING.md](../../VERIFYING.md) to reproduce the result and [REPLAY.md](REPLAY.md) for additional arithmetic checks.
+The numerical premise of this route is supported by [two earlier direct runs](../../meta/observed-runs.json) over 6,061 entries, which rely on compiled execution. Follow [VERIFYING.md](../../VERIFYING.md) to repeat them and [REPLAY.md](REPLAY.md) for additional arithmetic checks.

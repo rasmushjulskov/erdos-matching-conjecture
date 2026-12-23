@@ -8,8 +8,8 @@
 \hypersetup{linkcolor=teal,urlcolor=teal,citecolor=teal,
  pdfauthor={Rasmus Hjulskov},
  pdftitle={A finite two-layer approach to the Erdos matching conjecture},
- pdfsubject={v2.0.0. Computer-assisted proof, computational certificates and a conditional Lean theorem}}
-\newcommand{\versionstamp}{v2.0.0}
+ pdfsubject={v3.0.0. Computer-assisted proof checked by the Lean kernel}}
+\newcommand{\versionstamp}{v3.0.0}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{slate}The Erd\H{o}s matching conjecture}
 \fancyhead[R]{\small\color{slate}Preprint}
@@ -66,11 +66,11 @@
 \noindent\textbf{Abstract.}
 We give a computer-assisted proof that the largest family of
 \(r\)-sets on \(n\ge kr\) points with no \(k\) pairwise disjoint members has size
-\(\max\{\binom{kr-1}r,\binom nr-\binom{n-k+1}r\}\).
+\(\max\{\binom{kr-1}r,\binom nr-\binom{n-k+1}r\}\), and we classify the
+families that attain it.
 We study a stronger inequality involving only the two layers of ranks
 \(r\) and \(r-1\) on \(kr-1\) points. An induction starts from
-graphs and intersecting families. We also give a separate three-row
-proof using six coordinates in each positive degree of the slice.
+graphs and intersecting families.
 In the induction step a reassignment of deleted labels, disjoint
 averaging, and a positive measure on the boundary of the lower layer
 put quantitative restrictions on the first projection of a weighted
@@ -78,13 +78,20 @@ indicator. They lead to a finite system of polynomial matrix
 inequalities. Strict sums-of-squares certificates exclude the parameter
 regions of this system. Taylor estimates on reciprocal parameters allow
 a finite certificate to cover unbounded sets of integers.
+General arguments exclude large ranges of the parameters without such
+a certificate. The Lean kernel checks the whole proof, including
+2,769 separate strict signs.
 
-\par\vspace{3mm}
+\par\vspace{1.8mm}
 \noindent\textcolor{navy}{\textbf{Status.}}
-This computer-assisted proof has not been independently reviewed.
-Lean checks the implication from \code{verify w = true} to the matching
-bound and classification. The executable returned true on all 6,061
-entries. A kernel proof of that result for the supplied data is still in progress.
+This proof is computer-assisted, and no human has refereed it.
+The Lean kernel checks the bound and the classification without a
+numerical premise. A second kernel, NanoDa, checks the bound for
+\(r\ge3\) (Section~\ref{sec:kernel}). The earlier version 2.0.0 had the premise
+\code{verify w = true}, which a compiled program evaluated to true on
+6,061 entries (Section~\ref{sec:verification}). AI referees at
+\href{https://erdosproblemaday.com/submission/cfk54v}{Erd\H{o}s Problem a Day}
+reviewed that version, not this one.
 
 \par\vspace{1.8mm}
 \noindent\textcolor{navy}{\textbf{Use of AI tools.}}
@@ -98,7 +105,7 @@ manuscript text.
 \vspace{-1.5mm}
 \makeatletter
 \renewcommand*{\l@section}[2]{%
-  \addvspace{.31em}\@dottedtocline{1}{0em}{2em}{\bfseries #1}{#2}}
+  \addvspace{.04em}\@dottedtocline{1}{0em}{2em}{\bfseries #1}{#2}}
 \makeatother
 \renewcommand{\contentsname}{Contents}
 \tableofcontents
@@ -114,6 +121,7 @@ manuscript text.
 \input{marked}
 \input{four}
 \input{verification}
+\input{kernel}
 \appendix
 \input{three}
 \input{equality}
@@ -122,5 +130,6 @@ manuscript text.
 \input{eight}
 \input{pencil}
 \input{sections}
+\input{shortlist}
 \input{references}
 \end{document}

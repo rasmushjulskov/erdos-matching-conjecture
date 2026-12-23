@@ -208,8 +208,8 @@ For \(m,r\ge24\), \code{PencilCorner} uses the logarithm and
 divided logarithm truncated at summation index eight, the exponential through
 degree eighteen, and the relative exponential through degree four.
 Each of the four errors is at most \(2^{-31}\), independently.
-Indeed the logarithms use the tails from Appendix~\ref{sec:integer}
-starting at index nine, and the exponential errors are bounded by
+Indeed the logarithms use the tails of \eqref{eq:series} in
+Section~\ref{sec:verification} starting at index nine, and the exponential errors are bounded by
 \(2\cdot2^{19}/19!\) and \(200^{-5}/(1-1/200)\), respectively.
 Here \(|\log D|\le2\) by \(1/D\le3+1/(r-1)\) and \(D\le1\).
 
@@ -225,5 +225,6 @@ in these units. The kernel checks the 31 signs on all seven
 rectangles and the inclusion of the entire square.
 Thus \code{PencilComplete} proves Proposition~\ref{prop:pencil}
 with no numerical assumptions. Combined with Appendix~\ref{sec:tri},
-this removes the 810 high-variance pieces and leaves 6,061 pieces
-in the other six regions.
+this removes the 810 high-variance pieces from the compiled check and leaves 6,061 pieces
+in the other six regions. The kernel proof of Section~\ref{sec:kernel}
+uses the same theorem for the high region in Table~\ref{tab:exclusions}.
