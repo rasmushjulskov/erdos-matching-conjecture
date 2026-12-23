@@ -2,6 +2,8 @@
 
 **This computer-assisted proof has not been independently reviewed.** The Lean kernel checks the implication from a Boolean verifier result to the conjecture. Two executions of the verifier returned `true` on all 6,061 entries. A complete kernel proof of that result for the witness data is still in progress.
 
+**Update, 23 December 2026.** Erdős Problem a Day [reviewed v2.0.0](https://erdosproblemaday.com/submission/cfk54v) and lists it as VERIFIED (computer-assisted). The reviewers were AI models; no human has refereed the proof.
+
 [Two-page review guide](ReviewGuide.pdf) · [Guide with source links](REVIEW.md) · [Paper](notes/chord/FiniteMatching.pdf) · [Theorem index](THEOREMS.md) · [Reproduce the check](VERIFYING.md)
 
 ## Statement
