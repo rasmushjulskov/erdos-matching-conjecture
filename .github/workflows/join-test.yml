@@ -1,0 +1,71 @@
+name: Temporary test of the last proof job (not a check of a release)
+
+# Reuses the results of the 19 earlier jobs of run 51451413982. Only this branch has this file.
+
+on:
+  push:
+    branches: [join-test]
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  TAG: v3.0.0-rc2
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  join:
+    name: The theorem, its axioms and the official statement
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Log memory and disk every five minutes
+        run: nohup bash -c 'while sleep 300; do { date -u; free -m; df -h /; vmstat 1 2 | tail -1; ps -eo rss,etime,args --sort=-rss | head -3 | cut -c1-160; } >> "$RUNNER_TEMP/load.txt"; done' >/dev/null 2>&1 &
+
+      - uses: ./.github/actions/full-job
+        with:
+          job: join
+          tag: ${{ env.TAG }}
+          token: ${{ github.token }}
+          needs: full-*
+
+      - name: Compare all receipts, walk every declaration and link the official statement
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          ulimit -s 65536
+          REV=9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git init -q "$RUNNER_TEMP/formal-conjectures"
+          git -C "$RUNNER_TEMP/formal-conjectures" fetch -q --depth 1 \
+            https://github.com/google-deepmind/formal-conjectures.git "$REV"
+          git -C "$RUNNER_TEMP/formal-conjectures" checkout -q FETCH_HEAD
+          python3 -u -B ci/full/finish.py \
+            --mathlib "$RUNNER_TEMP/mathlib4" \
+            --objects "$RUNNER_TEMP/objects" \
+            --formal-conjectures "$RUNNER_TEMP/formal-conjectures" \
+            --out "$RUNNER_TEMP/full-proof.json"
+          {
+            echo "## The unconditional proof was checked"
+            echo '```json'
+            cat "$RUNNER_TEMP/full-proof.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the result
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: full-proof-result
+          path: ${{ runner.temp }}/full-proof.json
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Show the memory log
+        if: always()
+        run: cat "$RUNNER_TEMP/load.txt"
