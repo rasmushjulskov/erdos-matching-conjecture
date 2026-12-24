@@ -1,0 +1,72 @@
+import Erdos1020General.StampMedBase
+
+/-! Generated row data for the medium region in the two-parameter corner. -/
+namespace Erdos1020.Stamp.CornerMedium
+open Erdos1020.Domains Symbolic Print
+set_option Elab.async false
+set_option maxRecDepth 16384
+set_option maxHeartbeats 30000000
+set_option synthInstance.maxSize 512
+
+-- 64 rows, 64 entries and 238 terms before sharing.
+def u4677 : Pocket.Fast.Batch := [line [16568],line [3758162979],line [13352],line [14327784484],line [3758102198],line [16395],line [3758102199],line [4287],line [4109],line [8372],line [3758215323],line [5557],line [14327760308],line [3758098104],line [4108],line [3758097475],line [186],line [4278],line [4241],line [9913],line [3758248092],line [5818],line [14327752379],line [3758098108],line [4826],line [3758098109],line [1726],line [5823],line [5824],line [26],line [187],line [3758098113],line [1730],line [14327744195],line [3758098116],line [25],line [3758098117],line [193],line [190],line [1734],line [196],line [160],line [1735],line [3758098120],line [1737],line [14327744202],line [3758098123],line [731],line [3758098124],line [1741],line [1742],line [1743],line [1744],line [1745],line [16429],line [12299],line [3758129291],line [17447],line [14327772194],line [3758098103],line [4293],line [3758098130],line [199],line [24]]
+
+theorem a4677 : Numbered s 4677 64 64 u4677 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+
+theorem b4677 : Interval .corner .medium pal s 4677 64 64 u4677 :=
+  Interval.direct (w := markedFrame) (by decide +kernel) a4677
+
+-- 64 rows, 64 entries and 180 terms before sharing.
+def u4741 : Pocket.Fast.Batch := [line [1747],line [198],line [1748],line [227],line [28844],line [8393],line [3758114224],line [14037],line [14327760565],line [3758098134],line [12472],line [3758098102],line [200],line [208],line [1751],line [211],line [1752],line [191],line [222],line [24638],line [36937],line [3758288971],line [12397],line [14327873643],line [3758142551],line [24647],line [3758146602],line [21549],line [5558],line [5849],line [1754],line [1755],line [13356],line [17497],line [20548],line [16447],line [28753],line [3758334035],line [16511],line [14327931005],line [3758179084],line [20557],line [3758158601],line [17166],line [4921],line [4922],line [832],line [833],line [8971],line [13071],line [24645],line [20550],line [8192],line [12334],line [12333],line [20484],line [24579],line [24748],line [3758497844],line [3758309435],line [3758432343],line [14327865399],line [8250],line [12434]]
+
+theorem a4741 : Numbered s 4741 64 64 u4741 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+
+theorem b4741 : Interval .corner .medium pal s 4741 64 64 u4741 :=
+  Interval.direct (w := markedFrame) (by decide +kernel) a4741
+
+-- 64 rows, 105 entries and 543 terms before sharing.
+def u4805 : Pocket.Fast.Batch := [line [12461],line [3758399635],line [4270],line [14327861303],line [14327849854],line [14327890077],line [58485469332],line [14327857310],line [58518991007],line [16388,4127612983,3792035898],line [20483,4127396734,3791814802],line [20652,4127641757,3791978669],line [3758428247,19730063508,3926212755],line [8365,4127670430,3791847598],line [14327885981,81436860575,4026982558],line [16556,18924916893,81470521517,18958463135,18992025758,174],line [4150],line [8335],line [16525],line [3758137447],line [4240],line [14327779477],line [12429,4127240341,3791663248],line [4153],line [20542],line [20551],line [32841],line [3758284875],line [8301],line [14327869547],line [28745,4127416427,3791802477],line [14044],line [16452],line [12351],line [16461],line [24657],line [3758329939],line [12415],line [14327926909],line [20561,4127490173,3791888511],line [9949],line [20549],line [16454],line [4395696190,4429242431],line [4395712583,4429262925],line [4395716681,4429267025],line [12314628171,12348231763],line [4395675757,4429234303],line [81503948907,81537601661],line [4395712585,4429262929,19964960875,19998556285,10402046061,10435686527],line [4395665116,4429227741],line [4395679812,4429258821],line [4395692101,4429234246],line [12448862276,12482510917,12549562438],line [4149],line [4157],line [8290],line [3758108732],line [178],line [14327754931],line [4194,4127195315,3791659186],line [5854],line [4195],line [4196]]
+
+theorem a4805 : Numbered s 4805 64 105 u4805 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+
+theorem b4805 : Interval .corner .medium pal s 4805 64 105 u4805 :=
+  Interval.direct (w := markedFrame) (by decide +kernel) a4805
+
+-- 64 rows, 78 entries and 698 terms before sharing.
+def u4869 : Pocket.Fast.Batch := [line [4395638883,4429193316],line [56],line [145],line [730],line [5817],line [3758243996],line [1722],line [14327748283],line [1721,4127196859,3791660730],line [151],line [1753],line [826],line [4395640537,4429202234],line [769],line [1728],line [13],line [12],line [4276],line [3758211227],line [1461],line [14327756212],line [180,4127204788,3791660469],line [150],line [1462],line [825],line [4395648438,4429210425],line [1759],line [1727],line [182],line [3758493748],line [14327857207],line [58485465236],line [3758424151],line [14327881885],line [3758110128],line [3758133351],line [14327775381],line [3758112920],line [3758106336],line [3758280779],line [14327865451],line [3758138455],line [3758112873],line [3758109790],line [3758325843],line [14327922813],line [3758174988],line [3758112891],line [3758162709],line [3758134043],line [3758305339],line [14327845758],line [3758158883],line [3758110433],line [3758142506],line [3758154505],line [3758125195],line [11510022144,3926335540],line [4294971444,4026912823],line [81571258423,65733300372],line [11509702660,3926270039],line [4294975575,4026962077],line [11509559468,3925910960],line [3925938279,11509243958]]
+
+theorem a4869 : Numbered s 4869 64 78 u4869 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+
+theorem b4869 : Interval .corner .medium pal s 4869 64 78 u4869 :=
+  Interval.direct (w := markedFrame) (by decide +kernel) a4869
+
+-- 64 rows, 100 entries and 1266 terms before sharing.
+def u4933 : Pocket.Fast.Batch := [line [4026556565,4294971495],line [3925905560,11509260429],line [3925894880,11509215289],line [3926126667,11509583934],line [4026732651,4294971467],line [3925943383,11509358665],line [3925901417,11509229276],line [3925902430,11509293124],line [3926155347,11509555263],line [4026798205,4294971475],line [3925996300,11509465169],line [3925909627,11509229277],line [3925971733,11509342277],line [3925934875,11509305414],line [11509461038,3926147131],line [4294975547,4026712958],line [11509575683,3925967907],line [3925903073,11509223567],line [3925947434,11509317703],line [3925963529,11509350477],line [11509526573,3925930123],line [3825664052],line [81604378679],line [81637933204],line [3825594455],line [81604378781],line [3825235376],line [3825250407],line [81604378773],line [3825225880],line [3825219296],line [3825455179],line [81604378731],line [3825267799],line [3825225833],line [3825230942],line [3825483859],line [81604378749],line [3825308428],line [3825229947],line [3825296149],line [3825263387],line [3825463355],line [81604379518],line [3825292323],line [3825223393],line [3825271850],line [3825287945],line [3825250443],line [4060598324,54],line [18488578103,3758129255],line [19696492692,14327771285],line [4060520535,8333],line [18488606877,3758108824],line [4060136880,9954],line [4060164199,57],line [18488500373,3758102240],line [4060131480,9955],line [4060116704,1764],line [4060381259,9948],line [18488594539,3758108777],line [4060169303,18149],line [4060127337,9958],line [4060132446,9959]]
+
+theorem a4933 : Numbered s 4933 64 100 u4933 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+
+theorem b4933 : Interval .corner .medium pal s 4933 64 100 u4933 :=
+  Interval.direct (w := markedFrame) (by decide +kernel) a4933
+
+-- 42 rows, 89 entries and 899 terms before sharing.
+def u4997 : Pocket.Fast.Batch := [line [4060418131,5853],line [18488631421,3758108795],line [4060242700,14056],line [4060131451,5865],line [4060222229,14058],line [4060181275,5867],line [4060381243,4239],line [18488578942,3758106337],line [4060193827,14060],line [4060124897,5869],line [4060177450,14062],line [4060214025,9967],line [4060160139,4238],line [53,3791671350],line [3758104636,3925934183],line [14327750835,4026552469],line [98,3791708301],line [3758100655,3925901464],line [1776,3791673058],line [1758,3791663161],line [3758102257,3925890784],line [1778,3791673059],line [1779,3791660772],line [99,3791673052],line [3758102260,3925897321],line [1781,3791681253],line [1782,3791668966],line [1783,3791668967],line [100,3791673053],line [3758102264,3925905531],line [1785,3791681256],line [1786,3791668969],line [1787,3791677162],line [1788,3791668971],line [61,3791671439],line [3758101245,3925898977],line [1789,3791681260],line [1790,3791668973],line [1791,3791677166],line [1792,3791677167],line [140,3791667342],line [16778723328,3892727854,3791667254,16810926144,16844505153,16877961282,16911515715]]
+
+theorem a4997 : Numbered s 4997 42 89 u4997 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+
+theorem b4997 : Interval .corner .medium pal s 4997 42 89 u4997 :=
+  Interval.direct (w := markedFrame) (by decide +kernel) a4997
+
+def block312 : Pocket.Fast.Batch :=
+  ((u4677 ++ (u4741 ++ u4805)) ++ (u4869 ++ (u4933 ++ u4997)))
+
+theorem proof312 : Interval .corner .medium pal s 4677 362 500 block312 :=
+  (Interval.join (Interval.join b4677 (Interval.join b4741 b4805 rfl) rfl) (Interval.join b4869 (Interval.join b4933 b4997 rfl) rfl) rfl)
+
+#print axioms proof312
+end Erdos1020.Stamp.CornerMedium

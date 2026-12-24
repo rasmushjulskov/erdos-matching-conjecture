@@ -1,0 +1,26 @@
+import Erdos1020General.StampHeld64To72
+import Erdos1020General.StampHeld72To80
+import Erdos1020General.StampHeld80To88
+import Erdos1020General.StampHeld88To96
+import Erdos1020General.StampHeld96To104
+import Erdos1020General.StampHeld104To112
+import Erdos1020General.StampHeld112To120
+import Erdos1020General.StampHeld120To128
+
+namespace Erdos1020.Stamp.Dispatch.StampHeld64To128
+set_option Elab.async false
+set_option maxHeartbeats 60000000
+set_option maxRecDepth 32768
+
+theorem held : Collect.Held Atlas.declared issued 0x3fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc00000000000000000000000000000000000000000000000000000000000000000000000000000001f800000000000000000000000000000000000000000000000003e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003ffffffffff800000000000000de7ffffffffffffffe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a000000000200007ffffc0000000000000000000000000000000000 :=
+  Collect.Held.cast (((StampHeld64To72.held.join
+    StampHeld72To80.held).join
+    (StampHeld80To88.held.join
+    StampHeld88To96.held)).join
+    ((StampHeld96To104.held.join
+    StampHeld104To112.held).join
+    (StampHeld112To120.held.join
+    StampHeld120To128.held))) (by decide +kernel)
+
+#print axioms held
+end Erdos1020.Stamp.Dispatch.StampHeld64To128

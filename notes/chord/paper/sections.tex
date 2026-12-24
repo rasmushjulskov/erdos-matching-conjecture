@@ -1,9 +1,11 @@
 \section{A scalar proof for the far region}\label{sec:farshort}
 
-The comparison below applies to 758 entries of the full numerical
-list. If the three points \(r=3,\ m=4,5,6\) are counted separately,
-the remaining number is 755.
-The direct computation still checks all 6,061 entries. We compare two
+The comparison below applies to 758 entries of the list of 6,061
+in Section~\ref{sec:verification}. Three of them are the points
+\(r=3,\ m=4,5,6\), which also have small certificates of their own. If they
+are counted separately, the remaining number is 755.
+The compiled check of Section~\ref{sec:verification} still tests these entries.
+The kernel proof of Section~\ref{sec:kernel} uses the comparison instead. We compare two
 estimates for the same mixed moment. We keep the entire link through
 the last label in the lower estimate. In the upper estimate we
 complete a square on the missing rows so that the first variance
@@ -23,6 +25,10 @@ m&4&5&6&7&\ge8\\ \hline
 \end{proposition}
 
 \begin{proof}
+Several letters are local to this proof, among them
+\(\pi,w,\beta,s,s_0,f,d_0,p_0,G_0,H_0\). A hat denotes the
+deletion average on any layer, so \(\widehat F(X)\) is the mean of
+\(F(X-i)\) over \(i\in X\).
 Use \eqref{eq:T} and \eqref{eq:UJ}, and abbreviate
 \[
  R=1-y,\quad d=1-xy,\quad n_0=1+xR,\quad c=\frac{xR}{1-2xy},
@@ -107,7 +113,9 @@ In particular \(\E Z^2\le A^4K_e/(4b^4(C+K_e))\).
 
 \paragraph{The full link.}
 Work off the largest ordinary label \(N\).
-Write primes on the averaging operators in this population.
+For a function on \(b\)-sets of \([N-1]\) let \(K'_{a,b}\) be its average
+over the \(b\)-sets disjoint from a given \(a\)-set. Below \(Y\) is a
+\(t\)-set and \(D\) a \((t-1)\)-set of \([N-1]\).
 Let \(G_0,H_0\) be the restrictions avoiding \(N\), let
 \(M_N(Y)=G(Y+N)\), \(F_1(D)=H(D+N)\), and put
 \[

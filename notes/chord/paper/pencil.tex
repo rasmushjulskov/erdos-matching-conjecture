@@ -71,9 +71,9 @@ respectively. This yields
 \begin{table}[htbp]\centering
 \caption{Each row specifies \((a_0+2xa_1+3ya_2+ea_3)/2000\).
 A blank coefficient is zero.}\label{tab:pencil}
-\begin{tabular}{crrrr@{\quad\quad}crrrr}
+\begin{tabular}{c>{$}r<{$}>{$}r<{$}>{$}r<{$}>{$}r<{$}@{\quad\quad}c>{$}r<{$}>{$}r<{$}>{$}r<{$}>{$}r<{$}}
 \toprule
- & \(a_0\)&\(a_1\)&\(a_2\)&\(a_3\)& &\(a_0\)&\(a_1\)&\(a_2\)&\(a_3\)\\
+ & \multicolumn{1}{r}{\(a_0\)}&\multicolumn{1}{r}{\(a_1\)}&\multicolumn{1}{r}{\(a_2\)}&\multicolumn{1}{r@{\quad\quad}}{\(a_3\)}& &\multicolumn{1}{r}{\(a_0\)}&\multicolumn{1}{r}{\(a_1\)}&\multicolumn{1}{r}{\(a_2\)}&\multicolumn{1}{r}{\(a_3\)}\\
 \midrule
 \(l\)&735&202&-1105&6284 & \(g_0\)&1349&230&100&330\\
 \(t_1\)&271&173&1078&-6365 & \(g_1\)&25&-741&116&-10\\
@@ -208,8 +208,8 @@ For \(m,r\ge24\), \code{PencilCorner} uses the logarithm and
 divided logarithm truncated at summation index eight, the exponential through
 degree eighteen, and the relative exponential through degree four.
 Each of the four errors is at most \(2^{-31}\), independently.
-Indeed the logarithms use the tails from Appendix~\ref{sec:integer}
-starting at index nine, and the exponential errors are bounded by
+Indeed the logarithms use the tails of \eqref{eq:series} in
+Section~\ref{sec:verification} starting at index nine, and the exponential errors are bounded by
 \(2\cdot2^{19}/19!\) and \(200^{-5}/(1-1/200)\), respectively.
 Here \(|\log D|\le2\) by \(1/D\le3+1/(r-1)\) and \(D\le1\).
 
@@ -225,5 +225,6 @@ in these units. The kernel checks the 31 signs on all seven
 rectangles and the inclusion of the entire square.
 Thus \code{PencilComplete} proves Proposition~\ref{prop:pencil}
 with no numerical assumptions. Combined with Appendix~\ref{sec:tri},
-this removes the 810 high-variance pieces and leaves 6,061 pieces
-in the other six regions.
+this removes the 810 high-variance pieces from the compiled check and leaves 6,061 pieces
+in the other six regions. The kernel proof of Section~\ref{sec:kernel}
+uses the same theorem for the high region in Table~\ref{tab:exclusions}.

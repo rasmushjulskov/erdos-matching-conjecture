@@ -1,10 +1,11 @@
 # License Scope and Third-Party Notices
 
 Original software in this repository — including the original Lean 4 proof
-modules under `src/Erdos1020General/`, the standalone verification harness under
+modules under `src/Erdos1020General/`, `proof/` and in the release archives
+`erdos-1020-proof-*.tar.xz`, the standalone verification harness under
 `verification/`, Python generators and exact verifiers under `notes/` and
 `tools/`, scanning and CI scripts (`scripts/`, `tests/`, `ci/`,
-`.github/workflows/`) — is licensed under the [MIT License](LICENSE).
+`.github/`) — is licensed under the [MIT License](LICENSE).
 
 Original manuscript sources (`notes/chord/paper/*.tex` and compiled
 `FiniteMatching.pdf`), original explanatory documentation, and original
@@ -27,7 +28,8 @@ at commit `028de0c3269198abdcb8d6b70db9da5092fbee82`, licensed under the
 SHA-256 provenance manifest are preserved in [src/EMC/LICENSE](src/EMC/LICENSE)
 and [src/EMC/origin.json](src/EMC/origin.json) (the manifest records the full
 upstream module table; only the 13 modules listed above and pinned in
-`meta/lean-closure.json` are shipped here).
+`meta/lean-closure.json` are shipped here). The complete proof in `proof/` uses
+the same 13 modules and no others from that project.
 
 ## 2. Formal Conjectures statement definitions (`verification/MatchingSpec.lean`, `src/Erdos1020General/Definitions.lean`)
 
@@ -76,7 +78,14 @@ and parameter ranges. No claim of priority is made.
   (2019, 2022), Bence-Muk (`arXiv:2612.17085`, `arXiv:2612.18564`), and prior
   finite-rank formalizations.
 
-## 5. External toolchains & libraries (fetched separately)
+## 5. Compression argument in `src/Erdos1020General/TwinShift.lean`
+
+The proof that repeated shifts terminate follows the compression argument in
+Mathlib's `Mathlib/Combinatorics/SetFamily/KruskalKatona.lean` by Bhavik Mehta
+and Yaël Dillies, licensed under the **Apache License 2.0** (text in
+[verification/licenses/Apache-2.0.txt](verification/licenses/Apache-2.0.txt)).
+
+## 6. External toolchains & libraries (fetched separately)
 
 Lean 4, Mathlib, `leanchecker`, `lake comparator`, `con-ron`, `nanoda_bin`,
 Python, `python-flint` (FLINT/Arb), NumPy, SciPy, and Clarabel are obtained
