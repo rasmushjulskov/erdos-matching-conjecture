@@ -1,9 +1,10 @@
 # Contents of the review materials
 
-The [repository README](../../README.md) records the current scope. This computer-assisted proof has not been independently reviewed.
+The [repository README](../../README.md) records the current scope. The proof is computer-assisted, and no human has refereed it.
 
 - Read the [paper](FiniteMatching.pdf) with the [two-page guide](../../ReviewGuide.pdf) and the [concordance](../../THEOREMS.md).
-- To reproduce the main result use a Git clone and the compact witness ZIP, following [VERIFYING.md](../../VERIFYING.md). The kernel verifies an implication. Compiled execution checks its premise. The proof of the complete numerical result in the kernel remains in progress.
-- A [source inventory](../../meta/sources.sha256) and [input manifest](../../meta/verification-assets.json) distinguish the Git files from the three external archives. Either the compact ZIP or the pair of original ZIPs is sufficient.
+- To check the complete proof, which has no computational premise, follow [proof/README.md](../../proof/README.md). It needs a Git clone and the `erdos-1020-proof-*.tar.xz` archives of the release.
+- To repeat the earlier compiled check of v2.0.0, use a Git clone and the compact witness ZIP and follow [VERIFYING.md](../../VERIFYING.md). There the kernel verifies an implication and compiled execution checks its premise.
+- A [source inventory](../../meta/sources.sha256) and [input manifest](../../meta/verification-assets.json) distinguish the Git files from the three external archives of that earlier check. Either the compact ZIP or the pair of original ZIPs is sufficient.
 - An optional source-only ZIP contains the project files under `finite-matching/`. It supports reading, running the arithmetic tools and rebuilding the mathematical implication. Use a Git clone for a transcript tied to a revision. The archives contain no Lean build cache.
 - See [REPLAY.md](REPLAY.md) for the separate calculations behind the appendices and the original seven-region cover.

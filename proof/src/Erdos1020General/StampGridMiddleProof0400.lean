@@ -1,0 +1,32 @@
+import Erdos1020General.StampGridMiddleBase
+
+/-! Generated row data for grid-middle. -/
+namespace Erdos1020.Stamp.GridMiddle
+open Erdos1020.Domains Symbolic Print
+set_option Elab.async false
+set_option maxRecDepth 16384
+set_option maxHeartbeats 30000000
+set_option synthInstance.maxSize 512
+
+-- 36 rows, 84 entries and 150 terms before sharing.
+
+def u2156 : Pocket.Fast.Batch := [line [36944003072,46],line [36943626286,45],line [36943622189,70],line [36943806468,4099],line [36943851523,4107],line [36943851572,4153],line [36977405952,3791814702],line [36977090606,3791818797],line [36977090605,3791704134],line [36977213444,3791990787],line [36977258499,3791892491],line [36977246260,3791958073],line [37011283968,37044125742,3791814701],line [37010772014,37044121645,3791700038],line [37010772013,37044109382,3791671396],line [37011034116,37044158467,3791888395],line [37011083267,37044133899,3791708232],line [37011038260,37044142137,3791757376],line [37078138880,4],line [3,37077807150],line [11,37077807149],line [37077942276,52],line [57,37077975043],line [37077938228,74],line [37111435264,3791949828],line [3791986691,37111291950],line [3791884299,37111279661],line [37111377924,3791982644],line [3791953977,37111406595],line [37111410740,3791810634],line [37145341952,37178437636,3791978548],line [3791949881,37178466307,37144969262],line [3791753280,37178400779,37144965165],line [37145153540,37178462260,3791806538],line [3791716425,37178454073,37145219075],line [37145202740,37178372170,3791720543]]
+
+theorem a2156 : Numbered s 2156 36 84 u2156 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+
+theorem r2156 : check bulk .grid .middle pal 2156 u2156 = true :=
+  by decide +kernel
+
+theorem b2156 : Interval .grid .middle pal s 2156 36 84 u2156 :=
+  Interval.direct r2156 a2156
+
+def block0400 : Pocket.Fast.Batch :=
+  u2156
+
+theorem proof0400 : Interval .grid .middle pal s 2156 36 84 block0400 := by
+  unfold block0400
+  with_reducible_and_instances exact b2156
+
+#print axioms proof0400
+end Erdos1020.Stamp.GridMiddle

@@ -1,0 +1,32 @@
+import Erdos1020General.StampGridFarBase
+
+/-! Generated row data for grid-far. -/
+namespace Erdos1020.Stamp.GridFar
+open Erdos1020.Domains Symbolic Print
+set_option Elab.async false
+set_option maxRecDepth 16384
+set_option maxHeartbeats 30000000
+set_option synthInstance.maxSize 512
+
+-- 36 rows, 84 entries and 120 terms before sharing.
+
+def u2156 : Pocket.Fast.Batch := [line [36843208704,46],line [36842864686,45],line [36842840109,70],line [36843008004,4099],line [36842995715,4107],line [36842930228,4153],line [36877012992,3791802414],line [36876525614,3791790125],line [36876521517,3791695942],line [36876754948,3791978499],line [36876824579,3791855627],line [36876771380,3791888441],line [36910125056,36943613998,3791786029],line [36909924398,36943593517,3791691846],line [36909924397,36943487046,3791659108],line [36910014468,36943822851,3791851531],line [36910010371,36943679499,3791671368],line [36909969460,36943724601,3791720512],line [36977451008,4],line [3,36977106990],line [11,36977074221],line [36977258500,52],line [57,36977254403],line [36977205300,74],line [37011283968,3791974404],line [3791974403,37010780206],line [3791847435,37010772013],line [37011062788,3791941684],line [3791884345,37011120131],line [37011046452,3791810634],line [37044133888,37077962756,3791937588],line [3791880249,37077962755,37044117550],line [3791716416,37077835787,37044117549],line [37044142084,37077930036,3791806538],line [3791695945,37077872697,37044146179],line [37044133940,37077782602,3791704159]]
+
+theorem a2156 : Numbered s 2156 36 84 u2156 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+
+theorem r2156 : check bulk .grid .far pal 2156 u2156 = true :=
+  by decide +kernel
+
+theorem b2156 : Interval .grid .far pal s 2156 36 84 u2156 :=
+  Interval.direct r2156 a2156
+
+def block0400 : Pocket.Fast.Batch :=
+  u2156
+
+theorem proof0400 : Interval .grid .far pal s 2156 36 84 block0400 := by
+  unfold block0400
+  with_reducible_and_instances exact b2156
+
+#print axioms proof0400
+end Erdos1020.Stamp.GridFar

@@ -1,5 +1,9 @@
+Mathlib.Algebra.Module.Basic
 Mathlib.Algebra.Order.Chebyshev
 Mathlib.Algebra.Order.Field.Basic
+Mathlib.Algebra.Polynomial.Eval.Coeff
+Mathlib.Algebra.Polynomial.Eval.Degree
+Mathlib.Algebra.Polynomial.Inductions
 Mathlib.Analysis.Real.Sqrt
 Mathlib.Analysis.SpecialFunctions.Log.Basic
 Mathlib.Basic.Real.Basic
@@ -22,3 +26,6 @@ Mathlib.Order.Interval.Finset.Fin
 Mathlib.Tactic
 Mathlib.Tactic.FieldSimp
 Mathlib.Tactic.Linarith
+Mathlib.Tactic.LinearCombination
+Mathlib.Tactic.Positivity
+Mathlib.Tactic.Ring

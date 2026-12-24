@@ -1,0 +1,282 @@
+\section{General exclusions used by the kernel proof}\label{sec:short}
+
+This appendix concerns Proposition~\ref{prop:exclusions}. We prove
+two lemmas used in the low region and outline the other
+arguments. Write \(m=k-1,\ x=1/m,\ y=1/r\). In each outline we
+suppose that an obstruction exists in the indicated range and use the
+two-layer inequality only for smaller \(k+r\).
+
+\subsection{A polygonal price}
+
+The letters in this subsection are local to it, except for the regions
+and the final paragraph.
+Let \(0<\lambda\le1\), \(M,C,H>0\), \(z\ge0\) and
+\(0\le g\le1-\lambda\). If \(H>1\), assume also that \(g=0\) and
+\(M(H-1)\le C^2\). Let \(z=a_0<a_1<\dots<a_n\), \(n\ge1\), satisfy
+\(a_{i+1}=C+Ha_i\). Let \(P\) be continuous on \(\R\), linear with
+slope \(-q_i\) on \([a_i,a_{i+1}]\) for \(i<n\), constant on
+\([a_n,\infty)\), and extended to the left of \(z\) by its first
+line. Assume
+\[
+ q_0\ge q_1\ge\dots\ge q_{n-1}\ge q_n=0 .
+\]
+For \(w\ge z\) let \(L(w)\) be \(-1\) times the slope of the chord of
+\(P\) from \(w\) to \(C+Hw\) if \(w<a_n\), and put \(L(w)=0\) if
+\(w\ge a_n\). Write \(p=P(z)\) and \(q=q_0=L(z)\).
+
+\begin{lemma}\label{lem:polygon}
+Suppose
+\begin{equation}\label{eq:knots}
+ a_iP(a_i)+(M+ga_i^2)q_i\ge1\qquad(0\le i\le n).
+\end{equation}
+Then, for every \(w\ge z\),
+\begin{equation}\label{eq:pricefloor}
+ wP(w)+(M+gw^2)L(w)\ge1 .
+\end{equation}
+Let further \(0\le\alpha\le z\) and \(0\le\gamma\le\alpha p\), with
+\(\gamma=0\) or \(\gamma+Mq\le1\). For \(0\le\nu\le M\) put
+\[
+ s=\gamma+(1-\gamma)\nu/M,\qquad t=\alpha+(z-\alpha)\nu/M .
+\]
+Then every \(w\ge0\) satisfies
+\begin{equation}\label{eq:pricecover}
+ s\le wP(w)+(\nu+(1-\lambda)w^2)L(\max(z,w))+(p+zq)\max(t-w,0) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let \(J(w)\) denote the left side of \eqref{eq:pricefloor}. For
+\(i=n\) condition \eqref{eq:knots} reads \(a_nP(a_n)\ge1\), so
+\(P(a_n)>0\). For \(w\ge a_n\) we get
+\(J(w)=wP(a_n)\ge a_nP(a_n)\ge1\).
+
+Now let \(w\in[a,b]\) with \(a=a_i,\ b=a_{i+1},\ i<n\). Write
+\(q'=q_i,\ t'=q_{i+1}\) and \(A=b-w,\ B=w-a\). Since
+\(C+Hw-b=HB\), the chord covers a length \(A\) of slope \(-q'\)
+and a length \(HB\) of slope \(-t'\). On the last segment
+\(t'=0\), in agreement with the constant tail. Hence
+\[
+ L(w)=\frac{Aq'+HBt'}{A+HB},\qquad
+ (b-a)L(w)-Aq'-Bt'=\frac{(1-H)AB(q'-t')}{A+HB} .
+\]
+Use \(P(w)=P(b)+q'A,\ P(a)=P(b)+q'(b-a)\) and
+\(Aa+Bb=(b-a)w\) to obtain
+\[
+\begin{aligned}
+ (b-a)J(w)-AJ(a)-BJ(b)={}&(1-g)(b-a)q'AB+gB(b^2-w^2)(q'-t')\\
+  &+(M+gw^2)\frac{(1-H)AB(q'-t')}{A+HB} .
+\end{aligned}
+\]
+The first two terms are nonnegative. So is the third if \(H\le1\).
+If \(H>1\), then \(g=0\) and \(A+HB\ge b-a\), so the third term is
+at least \(-M(H-1)ABq'/(b-a)\). Also \(b-a=C+(H-1)a\ge C\), and
+\(M(H-1)\le C^2\le(b-a)^2\) shows that the first term pays for it.
+By \eqref{eq:knots}, \(J(a),J(b)\ge1\). Thus \(J(w)\ge1\).
+
+We turn to \eqref{eq:pricecover}. Each \(L(w)\) is an average of
+slopes, so \(0\le L(w)\le q\). Also \(P\ge P(a_n)\ge0\).
+
+Suppose first that \(w\ge z\). Then \(t\le z\le w\), and both sides
+are affine in \(\nu\). At \(\nu=M\) the right side is at least
+\(J(w)\ge1=s\), as \(g\le1-\lambda\). At \(\nu=0\) we have \(s=\gamma\).
+If \(\gamma=0\) the right side is nonnegative. Otherwise it is at least
+\(J(w)-ML(w)\ge1-Mq\ge\gamma\).
+
+Suppose next that \(0\le w\le z\). Here \(P(w)=p+q(z-w)\) and
+\(L(\max(z,w))=q\), so the first two terms on the right are
+\[
+ \Phi(w,\nu)=w(p+zq)+(\nu-\lambda w^2)q .
+\]
+This is concave in \(w\). We know \(\Phi(z,\nu)\ge s\) from the
+first case. On the line \(w=t(\nu)\) the function
+\(\Phi(t(\nu),\nu)\) is concave in \(\nu\), while \(s\) is affine. At
+\(\nu=M\) it equals \(\Phi(z,M)\ge1\). At \(\nu=0\) it equals
+\(\alpha p+\alpha q(z-\lambda\alpha)\ge\alpha p\ge\gamma\). Therefore
+\(\Phi(t,\nu)\ge s\) for every \(\nu\), and concavity in \(w\) gives
+\(\Phi(w,\nu)\ge s\) on \([t,z]\). If \(w<t\), then
+\[
+ \Phi(w,\nu)+(p+zq)(t-w)=t(p+zq)+(\nu-\lambda w^2)q
+   \ge\Phi(t,\nu)\ge s .\qedhere
+\]
+\end{proof}
+
+\paragraph{The low region for \(m\ge96\).}
+Apply the lemma with \(\nu=v\) and with \(w\) equal to the mean slack
+of the upper extensions of a lower row in the support of \(H\),
+divided by \(\lambda=(1-y)(1-xy)\). The induction hypothesis gives \(w\ge0\),
+and insertion bounds the slack of each extension by \(C+Hw\).
+Use \(P(w)\) and \(L(\max(z,w))\) as multipliers in the insertion
+inequalities at this row. The lemma bounds their total from below by
+an affine function of \(v\). The errors are the variance above degree one, the
+threshold term in \eqref{eq:pricecover} and the rows through the last
+label. The exterior gap of Lemma~\ref{lem:gap}, also called \(w\) there,
+controls the second of these. This gap exceeds \(13/50\) here. The
+argument given below for the medium region bounds the gap itself and
+does not use the lower bound for \(v\). After the common upper-layer terms cancel, the comparison is
+affine in \(v\), so it is enough to check it at the ends of an interval of
+\(v\). The Lean proof uses 554 cells in 27 ranges of \(r\), each with
+eight finite segments. The last range is \(r\ge160\). The theorem is
+\code{Slice.Traces.Low.proved} in \code{RankEnd}.
+
+\subsection{One certificate for a line of parameters}
+
+For fixed \(m\le23\) the low region was originally covered by single
+pairs and short intervals in \(1/r\). One certificate suffices for all
+\(r\ge3\) if its weights may grow with \(r\). In the same way one
+certificate suffices for each fixed \(r\le23\), over the range of \(m\)
+given below. Put
+\[
+ \sigma=\frac{r-3}3\quad(m\text{ fixed}),\qquad
+ \sigma=\frac{33(m-24)}{8(99-m)}\quad(4\le r\le23\text{ fixed},\ 24\le m\le98) .
+\]
+For fixed \(r=3\) put \(\sigma=m-4\). That certificate holds for every
+\(m\ge4\). In all cases \(\sigma\) is a nonnegative real number. For
+polynomials in \(\sigma\) write \(Q\preceq Q'\) if every coefficient
+of \(Q'-Q\) is nonnegative. Then \(Q(\sigma)\le Q'(\sigma)\) for all
+\(\sigma\ge0\).
+
+Fix integers \(\ell,N\ge0\) and set \(\Theta=2^\ell(1+\sigma)^N\).
+A polynomial \(Q\) represents a real function \(\xi\) with error
+\(\epsilon\ge0\) if
+\(\abs{\xi\Theta-Q}\le\epsilon(1+\sigma)^N\) for all
+\(\sigma\ge0\).
+
+\begin{lemma}\label{lem:line}
+\begin{enumerate}
+\item Let \(Q,Q'\) represent \(\xi,\xi'\) with errors
+\(\epsilon,\epsilon'\), and let \(\abs\xi\le X,\ \abs{\xi'}\le X'\).
+If \(\eta\ge0\) and a polynomial \(Q''\) satisfies
+\[
+ -\eta\Theta(1+\sigma)^N\preceq QQ'-\Theta Q''
+   \preceq\eta\Theta(1+\sigma)^N ,
+\]
+then \(Q''\) represents \(\xi\xi'\) with error
+\(\epsilon X'+\epsilon'X+2^{-\ell}\epsilon\epsilon'+\eta\).
+\item Let \(d_0,\dots,d_n\) be represented by \(Q_0,\dots,Q_n\) with
+errors \(\epsilon_0,\dots,\epsilon_n\). Let \(B_j,\beta_j\ge0\)
+satisfy \(-\beta_j(1+\sigma)^N\preceq Q_j\preceq
+\beta_j(1+\sigma)^N\) for \(j\ge1\). If
+\begin{equation}\label{eq:linelast}
+ Q_0+\Big(1+\epsilon_0+\sum_{j\ge1}B_j(\beta_j+\epsilon_j)\Big)
+     (1+\sigma)^N\preceq0 ,
+\end{equation}
+then \(d_0+\sum_{j\ge1}d_jy_j<0\) for all \(\sigma\ge0\) and all real
+\(y_j\) with \(\abs{y_j}\le B_j\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the first claim write
+\[
+ \xi\xi'\Theta-Q''=\frac{\xi\Theta(\xi'\Theta-Q')
+   +\xi'\Theta(\xi\Theta-Q)-(\xi\Theta-Q)(\xi'\Theta-Q')}{\Theta}
+   +\frac{QQ'-\Theta Q''}{\Theta} .
+\]
+The terms in the first numerator are at most
+\(X\Theta\epsilon'(1+\sigma)^N\), \(X'\Theta\epsilon(1+\sigma)^N\) and
+\(\epsilon\epsilon'(1+\sigma)^{2N}\) in absolute value. The last
+fraction is at most \(\eta(1+\sigma)^N\) in absolute value. Divide by
+\(\Theta\) and use \((1+\sigma)^N/\Theta=2^{-\ell}\).
+
+For the second claim, \(\abs{d_j\Theta}\le(\beta_j+\epsilon_j)
+(1+\sigma)^N\) for \(j\ge1\), and
+\(d_0\Theta\le Q_0+\epsilon_0(1+\sigma)^N\). Hence
+\eqref{eq:linelast} gives
+\((d_0+\sum d_jy_j)\Theta\le-(1+\sigma)^N<0\).
+\end{proof}
+
+\paragraph{The low region for \(m\le98\).}
+The five basic parameters \(x,y,b,B\) and \((B-b)/x\) are ratios of
+explicit polynomials on a line, or differences of such ratios. Their
+representations follow by clearing the positive denominators and comparing
+coefficients. The first part of the lemma then represents all entries of the system. Take
+each Gram factor linear in \(\sigma\). The weights in \eqref{eq:sos} then have degree two, and
+the Gram form shows that they are nonnegative for every
+\(\sigma\ge0\). The second part of the lemma is the final sign, where
+\(d_0\) is the constant coefficient and the \(B_j\) bound the
+monomials. These certificates do not use the lower bound for \(v\).
+
+The case of fixed \(r=3\) needs no error terms and does not use
+Lemma~\ref{lem:line}. There every entry used is an exact quotient of polynomials in
+\(\sigma=m-4\) with one common positive denominator. The Gram factors are
+quadratic and the weights have degree four. The last comparison is an
+exact identity between polynomials with nonnegative coefficients.
+
+A polynomial is stored as one natural number whose digits are its
+coefficients, as in Section~\ref{sec:kernel}. For \(m=3\) the matrices
+are those of Section~\ref{sec:four}. There are 42 certificates, one for
+each \(3\le m\le23\) and one for each \(3\le r\le23\). The theorems are
+\code{LowLine.Y3.certificate} to \code{LowLine.Y23.certificate} and
+\code{LowLine.X3.certificate} to \code{LowLine.X23.certificate}.
+Together with the range \(m\ge96\), they leave
+only pairs with \(24\le m\le95\) and \(r\ge24\) in the low region.
+
+\subsection{Outlines of the other arguments}
+
+Three words are used below. The \emph{slack} of an upper row \(X\) is the
+field \(U(X)\) of \eqref{eq:UJ}. The mean slack at a lower row \(Y\) is
+the average of \(U\) over the one-point extensions of \(Y\). The
+normalized level of a label \(i\) is \(c_i/f\), the coefficient \(c_i\) of
+Section~\ref{sec:restrictions} without its factor \(f\).
+
+\paragraph{Three rows, \(m=2\).}
+This argument is close to Appendix~\ref{sec:three}, in a form that
+Lean proves for every \(r\) at once. It does not use
+Appendix~\ref{sec:tri}.
+Decompose the two indicators into harmonic parts of
+degree \(d\). Place three disjoint rows of size \(r-1\) and the two
+remaining points at random. The expected products of the
+indicators on these blocks split into the degrees, and in each degree they depend
+only on the intersection sizes. Two exchange inequalities express
+that the families are shifted. The three rows have one of fifteen score types, and
+the part of degree zero is an inequality on these types. Four of them
+remain at equality. In each positive degree the claim is that
+one quadratic form is nonnegative. Degrees one to four are treated separately, and
+a cover by 8 boxes, each checked for two matrices, handles all \(5\le d\le r\). The theorem is
+\code{Tri.excludes\_three} in \code{TriJoin}. It also gives the
+equality cases.
+
+\paragraph{Middle region.}
+Consider the lower rows that contain the last label. A direct lower
+bound for their mean slack excludes \(r=3\), and also \(e\ge27/100\).
+For \(r\ge4\) and \(e<27/100\) we remove the last label and apply the
+argument for the low region to these rows, with a polygon of five
+segments and a shifted origin. The only case of the induction
+hypothesis used is \(\LS(m,r)\). The polygon is constructed backwards
+from its last knot, with equality in \eqref{eq:knots} at each knot.
+The theorem is \code{Slice.LinkPrice.proved} in \code{LinkPriceMiddle}.
+
+\paragraph{Small and medium regions.}
+Call the first \(m\) labels marks. Apply the induction
+hypothesis \(\LS(m,r)\) off an exterior row, and also off a row whose
+only mark is chosen uniformly at random. In the difference of the two
+estimates one coefficient vanishes because the mark is random. A
+covariance on the exterior labels controls the remaining mixed term.
+The result is a cubic inequality in which the exterior gap
+\(w>1/25\) of Lemma~\ref{lem:gap} is used. That lemma also needs
+\(\LS(k,r-1)\). The cubic inequality has no solution with
+\(\pi\le7/50\) in the stated ranges. So the small region is empty.
+For \(m\ge96\) the same argument gives \(w>13001/50000\). There
+\(w\le(13001/13000)\pi\), so \(\pi>13/50\) and the medium region is
+empty as well. For smaller \(m\) a sharper last step gives
+\(\pi>13/50\). There the full variance in one estimate is replaced by its part of
+degree at least two. The final inequality is checked on finitely many
+boxes. For \(m\ge58\) there are 581 boxes for \(4\le r\le48\) and
+680 for the larger ranks, one of which is empty. The theorems are
+\code{small\_empty} in the namespaces \code{Outer.Test.From48} and
+\code{Outer.Test.From33} under \code{Slice.Traces}, and
+\code{Stamp.Trim.mid\_low\_proved}.
+
+\paragraph{Large region.}
+Two estimates of the linear variance \(v\) are compared. If the
+normalized levels of all labels are small, a direct upper bound for
+\(v\) contradicts a price with two nodes. Such a price is an explicit
+finite sum of products of reciprocals of linear functions of the slack.
+Its interpolation at one negative and one positive value, the two nodes, gives the
+lower bound. Otherwise an inequality for
+the rows through the first label bounds \(v/(1-e)\) from above. For the
+larger values of \(e\) in the region the argument at the last label
+contradicts this bound, with a price of five segments if \(r\ge4\) and
+directly if \(r=3\). For the other values the price with two nodes does
+so. The proof reduces to rational inequalities in 32 ranges of \(r\).
+The theorem is \code{Slice.Traces.Peak.proved} in \code{PeakProof}.
