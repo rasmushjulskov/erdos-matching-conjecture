@@ -1,5 +1,7 @@
 # Erdős 1020 verification status · 20 December 2026
 
+> **This page is about v3.0.0 and its earlier versions, not about the current proof.** The recommended proof is v4.0.0. Start with the [README](../README.md). Use the commands on this page in a clone of the [tag v3.0.0](https://github.com/rasmushjulskov/erdos-matching-conjecture/tree/v3.0.0).
+
 **Two special cases passed locally and in CI. The full unconditional target is open.**
 Nothing here has been submitted to or endorsed by the Palomar Registry, and no independent peer review has taken place.
 

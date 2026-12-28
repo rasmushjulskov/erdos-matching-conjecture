@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.pdf binary
+*.cert binary
 *.png binary
 *.tar.gz binary
 *.zip binary

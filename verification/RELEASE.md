@@ -1,5 +1,7 @@
 # Palomar Registry compatibility & submission status
 
+> **This page is about v3.0.0 and its earlier versions, not about the current proof.** The recommended proof is v4.0.0. Start with the [README](../README.md). Use the commands on this page in a clone of the [tag v3.0.0](https://github.com/rasmushjulskov/erdos-matching-conjecture/tree/v3.0.0).
+
 **Not submitted to or endorsed by the Palomar Registry.** The two elementary
 special cases in [Solution.lean](Solution.lean) (`k = 1` and `n = r*k - 1`)
 exercise Palomar's multi-kernel Comparator harness locally and in GitHub

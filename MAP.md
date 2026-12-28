@@ -1,5 +1,7 @@
 # Source map
 
+> **This page is about v3.0.0 and its earlier versions, not about the current proof.** The recommended proof is v4.0.0. Start with the [README](README.md). Use the commands on this page in a clone of the [tag v3.0.0](https://github.com/rasmushjulskov/erdos-matching-conjecture/tree/v3.0.0).
+
 For a reading order use the [two-page review guide](REVIEW.md). The [concordance](THEOREMS.md) ties the numbered results to declarations. We omit the `Erdos1020.` prefix from names in that namespace. `CheckSigns` is a separate namespace.
 
 | Question | Starting point |

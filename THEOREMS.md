@@ -1,5 +1,7 @@
 # Paper and Lean concordance
 
+> **This page is about v3.0.0 and its earlier versions, not about the current proof.** The recommended proof is v4.0.0. Start with the [README](README.md). Use the commands on this page in a clone of the [tag v3.0.0](https://github.com/rasmushjulskov/erdos-matching-conjecture/tree/v3.0.0).
+
 This index covers the 22 numbered results in the [manuscript](notes/chord/FiniteMatching.pdf). Each heading links to its statement. We omit the `Erdos1020.` prefix from names in that namespace. `FC9097` is a separate namespace. Links go to declarations, so the hypotheses are visible in context. The [axiom report](notes/spectra/chord-axioms.txt) records the names checked in the project environment. It says nothing about the truth of a theorem's premises.
 
 **Conditional** means that the proof needs `Dyad.verify w = true` for a function

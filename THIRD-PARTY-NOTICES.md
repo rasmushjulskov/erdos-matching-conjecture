@@ -1,5 +1,21 @@
 # License Scope and Third-Party Notices
 
+**Version 4.0.0.** The program in `erdos-1020/` is original and under the
+[MIT License](LICENSE). The paper in `paper/`, the certificates and the texts in
+`erdos-1020/` are original and under [CC BY 4.0](LICENSE-DATA). Neither contains
+third-party code.
+The Lean package has [its own repository](https://github.com/rasmushjulskov/erdos-1020-lean/tree/84f691a8784686f5f7766953cb24e7b17d12a8f7), under
+the **Apache License 2.0**. Its
+[NOTICE.md](https://github.com/rasmushjulskov/erdos-1020-lean/blob/84f691a8784686f5f7766953cb24e7b17d12a8f7/NOTICE.md) lists every part with another
+origin. Among them are the statement and definitions of
+[Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63)
+at commit `d3dbc6f0a6e87ee69238d653b045db30ca5a6c63` and the 13 unchanged
+modules by wispiANt named in section 1.
+The mathematical credits of v4.0.0 are under [related work](README.md#related-work)
+and in the paper.
+
+**Version 3.0.0 and earlier.** The rest of this page is about the other folders.
+
 Original software in this repository — including the original Lean 4 proof
 modules under `src/Erdos1020General/`, `proof/` and in the release archives
 `erdos-1020-proof-*.tar.xz`, the standalone verification harness under

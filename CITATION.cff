@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use these proofs, certificates, or manuscript, please cite this work and the upstream dependencies listed in THIRD-PARTY-NOTICES.md."
+message: "If you use this proof, its certificates or the paper, please cite this work and the sources listed in THIRD-PARTY-NOTICES.md."
 type: software
-version: "3.0.0"
-url: "https://github.com/rasmushjulskov/erdos-matching-conjecture/releases/tag/v3.0.0"
-title: "A finite two-layer approach to the Erdős Matching Conjecture (Erdős Problem #1020)"
+version: "4.0.0"
+url: "https://github.com/rasmushjulskov/erdos-matching-conjecture/releases/tag/v4.0.0"
+title: "Two deletions and the Erdős matching conjecture (Erdős Problem #1020)"
 authors:
   - family-names: Hjulskov
     given-names: Rasmus
@@ -11,6 +11,7 @@ repository-code: "https://github.com/rasmushjulskov/erdos-matching-conjecture"
 license:
   - MIT
   - CC-BY-4.0
+  - Apache-2.0
 keywords:
   - erdos-matching-conjecture
   - erdos-1020
@@ -20,18 +21,14 @@ keywords:
   - formal-verification
   - computer-assisted-proof
 abstract: >-
-  A computer-assisted proof of the Erdős Matching Conjecture, checked in
-  full by the Lean 4.34.1 kernel. The matching bound and its equality
-  cases have no computational premise and use only the axioms propext,
-  Classical.choice and Quot.sound. A second kernel, NanoDa, has checked the
-  bound for r at least 3, but not ranks 1 and 2, the equality
-  cases or the comparison with Formal Conjectures. No human has refereed
-  the proof.
-  The package includes a paper, a two-page guide, the Lean sources and
-  instructions for comparing the statement with Formal Conjectures and
-  rerunning the computation. The original paper and documentation are
-  licensed under CC BY 4.0. The original code and Lean proofs are licensed
-  under MIT. AI coding and reasoning
-  assistants (Claude, GPT, and Gemini families) were used extensively under
-  the author's direction across proof exploration, witness search, Lean
-  formalization, verification tooling, and manuscript drafting.
+  A computer-assisted proof of the Erdős matching conjecture for all
+  parameters, with the extremal families. The proof is by induction. A
+  counterexample would give a solution of a system of polynomial matrix
+  inequalities, and 229 sums of squares with integer coefficients show that
+  there is none. A complete Lean 4.37.1 proof of about 23.5 MB uses only the
+  axioms propext, Classical.choice and Quot.sound. No human expert has
+  reviewed the proof yet. The reviews so far were done by AI systems. AI
+  coding and reasoning assistants (including models from the Claude, GPT, and
+  Gemini families) found and wrote the proof, the certificates, the Lean proof
+  and the paper under the author's direction. The author did not check the
+  mathematics.

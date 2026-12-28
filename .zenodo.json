@@ -1,66 +1,93 @@
 {
-  "upload_type": "software",
-  "version": "3.0.0",
-  "title": "A finite two-layer approach to the Erdős Matching Conjecture (Erdős Problem #1020)",
-  "creators": [
-    {
-      "name": "Hjulskov, Rasmus"
-    }
-  ],
-  "description": "<p>A computer-assisted proof of the Erdős Matching Conjecture (Problem 1020), checked in full by the Lean 4 kernel. No human has refereed it. The paper gives the matching bound and classifies the families attaining it.</p><p>In Lean 4.34.1, <code>proof/Statements.lean</code> states the value and the extremal families without a computational premise. The 11,179 project modules use only the axioms propext, Classical.choice and Quot.sound. A public workflow compiles and replays all of them. A second kernel, NanoDa, has checked the value for ranks at least 3, the range of the public formulation, but not ranks 1 and 2, the classification or the comparison with Formal Conjectures. The project includes a comparison with the pinned Formal Conjectures statement, a two-page reviewer guide and an index linking the paper to Lean.</p><p>The compiled check of v2.0.0 remains as a separate route with other data. The separate Lean 4.37.1 harness checks two special cases.</p><p>The <a href=\"https://github.com/rasmushjulskov/erdos-matching-conjecture/releases/tag/v3.0.0\">v3.0.0 release</a> provides the source archives, Git bundle and checksums. See <code>proof/README.md</code> for the full check.</p><p><strong>Use of AI tools.</strong> AI coding and reasoning assistants (including models from the Claude, GPT, and Gemini families) were used extensively under the author's direction to explore proof strategies, search for and generate certificate witnesses, draft the Lean 4 formalization, build verification tooling, and draft the manuscript text.</p>",
-  "license": "mit",
-  "keywords": [
-    "Erdős Matching Conjecture",
-    "Erdős Problem 1020",
-    "extremal set theory",
-    "hypergraphs",
-    "Lean 4",
-    "Mathlib",
-    "formal verification",
-    "computer-assisted proof"
-  ],
-  "related_identifiers": [
-    {
-      "identifier": "https://www.erdosproblems.com/1020",
-      "relation": "references",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://github.com/rasmushjulskov/erdos-matching-conjecture",
-      "relation": "isSupplementTo",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://github.com/wispiANt/lean-proofs/tree/028de0c3269198abdcb8d6b70db9da5092fbee82/erdos-matching-three",
-      "relation": "isDerivedFrom",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53",
-      "relation": "references",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://github.com/google-deepmind/formal-conjectures/tree/eba4bb653e77d345ced35adab1a25d20ca460701",
-      "relation": "references",
-      "scheme": "url"
-    },
-    {
-      "identifier": "arXiv:2612.23446",
-      "relation": "references",
-      "scheme": "arxiv"
-    },
-    {
-      "identifier": "arXiv:2612.27190",
-      "relation": "references",
-      "scheme": "arxiv"
-    },
-    {
-      "identifier": "10.5281/zenodo.25443111",
-      "relation": "references",
-      "scheme": "doi"
-    }
-  ],
-  "language": "eng",
-  "notes": "Original software, Lean 4 proofs, verification scripts, and CI workflows are licensed under MIT (LICENSE). Original manuscripts, documentation, and certificate records are licensed under CC BY 4.0 (LICENSE-DATA). Third-party notices are preserved in THIRD-PARTY-NOTICES.md. MSC 2020: 05D05 (primary); 05C65, 68V20 (secondary)."
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "version": "4.0.0",
+ "title": "Two deletions and the Erdős matching conjecture (Erdős Problem #1020)",
+ "creators": [
+  {
+   "name": "Hjulskov, Rasmus"
+  }
+ ],
+ "description": "<p>A computer-assisted proof of the Erdős matching conjecture (Problem 1020) for all parameters, with the extremal families. No human expert has reviewed it yet. The reviews so far were done by AI systems.</p><p>The proof is by induction. A counterexample would give a solution of a system of polynomial matrix inequalities in averages over disjoint sets. 229 sums of squares with integer coefficients show that there is none, for all k and r from 3 on at once. The smaller cases are proved directly. A Python program using only the standard library checks the scalar comparisons and all 229 certificates in exact arithmetic.</p><p>A complete Lean 4.37.1 proof of about 23.5 MB contains the 229 certificates. It uses only the axioms propext, Classical.choice and Quot.sound. <code>Solution.lean</code> proves the statement of Google DeepMind's Formal Conjectures. <code>Equality.lean</code> proves the value for all ranks and determines the extremal families.</p><p>This version replaces v3.0.0 as the recommended proof. v3.0.0 used another route with about 15 GB of Lean sources. It remains available, and we know of no error in it.</p><p>The two-layer inequality and its use for the conjecture are due to Open Math Agents and Javi Lopez. Iarovikova et al. prove its analogue for random sets, and several other steps have counterparts there and in the work of Ling, wispiANt and Yang. The proof was developed with knowledge of the methods of Yang and of Iarovikova et al., and we claim no independent origin for the shared steps. The Lean proof contains modules by wispiANt. We make no claim of priority.</p><p><strong>Use of AI tools.</strong> AI coding and reasoning assistants (including models from the Claude, GPT, and Gemini families) found and wrote the proof, the certificates, the Lean proof and the paper under the author's direction. The author did not check the mathematics.</p>",
+ "license": "cc-by-4.0",
+ "keywords": [
+  "Erdős Matching Conjecture",
+  "Erdős Problem 1020",
+  "extremal set theory",
+  "hypergraphs",
+  "Lean 4",
+  "Mathlib",
+  "formal verification",
+  "computer-assisted proof",
+  "sums of squares"
+ ],
+ "related_identifiers": [
+  {
+   "identifier": "https://www.erdosproblems.com/1020",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://github.com/rasmushjulskov/erdos-matching-conjecture",
+   "relation": "isSupplementedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://github.com/wispiANt/lean-proofs/tree/028de0c3269198abdcb8d6b70db9da5092fbee82/erdos-matching-three",
+   "relation": "isDerivedFrom",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://github.com/google-deepmind/formal-conjectures/tree/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.5281/zenodo.25622631",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:2612.23446",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2612.27190",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "10.5281/zenodo.25443111",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "https://github.com/lefttosolve2/open-math-agents/pull/242718",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://github.com/lefttosolve2/open-math-agents/pull/247813",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://github.com/Javilop/erdos-1020-five-sets",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://github.com/Javilop/erdos-1020-six-sets",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://github.com/lingium/EMC-full/tree/4339dc10a54421164e6c893487cf028e838d2120",
+   "relation": "references",
+   "scheme": "url"
+  }
+ ],
+ "language": "eng",
+ "notes": "The licence of this record, CC BY 4.0, covers the paper, the texts and the certificates. The Python program in erdos-1020.zip is under the MIT licence. The Lean package erdos-1020-lean.tar.gz is under the Apache License 2.0, and its NOTICE.md lists the parts with another origin. MSC 2020: 05D05 (primary); 05C65, 68V20 (secondary)."
 }

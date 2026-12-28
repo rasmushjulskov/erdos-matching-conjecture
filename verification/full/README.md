@@ -1,5 +1,7 @@
 # Full target · open (not unconditionally formalized)
 
+> **This page is about v3.0.0 and its earlier versions, not about the current proof.** The recommended proof is v4.0.0. Start with the [README](../../README.md). Use the commands on this page in a clone of the [tag v3.0.0](https://github.com/rasmushjulskov/erdos-matching-conjecture/tree/v3.0.0).
+
 [The header](statement.lean.in) is the verbatim theorem declaration through
 `:= by` at [DeepMind commit eba4bb65](https://github.com/google-deepmind/formal-conjectures/blob/eba4bb653e77d345ced35adab1a25d20ca460701/FormalConjectures/ErdosProblems/1020.lean#L73-L76).
 It uses `r ≥ 3`, `k > 0` and `n ≥ r * k - 1`. Here `k` counts the forbidden

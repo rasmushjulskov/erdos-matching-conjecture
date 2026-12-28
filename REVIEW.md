@@ -1,5 +1,7 @@
 # Reviewing the Erdős matching conjecture
 
+> **This page is about v3.0.0 and its earlier versions, not about the current proof.** The recommended proof is v4.0.0. Start with the [README](README.md). Use the commands on this page in a clone of the [tag v3.0.0](https://github.com/rasmushjulskov/erdos-matching-conjecture/tree/v3.0.0).
+
 The Lean kernel checks the complete proof [without a hypothesis](proof/Statements.lean). It is computer-assisted, and no human has refereed it. Read those statements first, then the [paper](notes/chord/FiniteMatching.pdf) for the argument. We omit the `Erdos1020.` prefix from names in that namespace.
 
 ## The claim

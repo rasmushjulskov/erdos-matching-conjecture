@@ -50,7 +50,7 @@ PRIVATE_PATTERNS = [
     ("private-key-header", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
 ]
 
-TEXT_SKIP_SUFFIXES = {".pdf", ".png", ".jpg", ".jpeg", ".gif", ".ico"}
+TEXT_SKIP_SUFFIXES = {".cert", ".pdf", ".png", ".jpg", ".jpeg", ".gif", ".ico"}
 
 
 def redact(label: str, matched: str) -> str:

@@ -1,4 +1,4 @@
-name: Check the full proof of the finite matching theorem in Lean
+name: "v3.0.0: check the full proof of the finite matching theorem in Lean"
 
 # Compiles every project module of the unconditional proof from source and replays
 # each one in the Lean kernel. The proof is too long for one job of six hours:
@@ -12,9 +12,8 @@ name: Check the full proof of the finite matching theorem in Lean
 # run as artifacts, and every job compares their SHA-256 with the receipt that made
 # them. Mathlib and the toolchain are pinned as in ci-verify.yml.
 
+# v3.0.0 and earlier. It starts only by hand, because v4.0.0 has its own checks.
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       release_tag:
@@ -30,7 +29,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
+  TAG: ${{ inputs.release_tag }}
 
 defaults:
   run:

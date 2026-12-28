@@ -1,4 +1,4 @@
-name: Recheck the original 6,383 external witnesses (8 shards)
+name: "v1.0.0: recheck the original 6,383 external witnesses (8 shards)"
 
 # Downloads the 3 split witness archives (witnesses-four.tar.gz, witnesses-bulk.tar.gz,
 # witnesses-star.tar.gz) from GitHub Releases or a mirrored HTTPS URL, verifies archive
@@ -8,9 +8,8 @@ name: Recheck the original 6,383 external witnesses (8 shards)
 # (python-flint/Arb ball arithmetic AND pure-stdlib exact integer arithmetic), and
 # validates exact per-shard and global coverage of all 6,383 witnesses in assembly.
 
+# v3.0.0 and earlier. It starts only by hand, because v4.0.0 has its own checks.
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       release_tag:

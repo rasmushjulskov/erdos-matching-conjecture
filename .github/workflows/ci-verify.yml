@@ -1,4 +1,4 @@
-name: Verify Lean core, Palomar harness, integrity & exact arithmetic
+name: "v3.0.0: verify Lean core, Palomar harness, integrity & exact arithmetic"
 
 # All jobs run strictly on GitHub-hosted ubuntu-24.04 runners (never attach
 # self-hosted runners to a public repository). Project .olean files (`EMC.*`,
@@ -8,10 +8,8 @@ name: Verify Lean core, Palomar harness, integrity & exact arithmetic
 # Mathlib's official `lake exe cache` (cached via actions/cache keyed on the
 # pinned toolchain, module list, and closure manifest).
 
+# v3.0.0 and earlier. It starts only by hand, because v4.0.0 has its own checks.
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:

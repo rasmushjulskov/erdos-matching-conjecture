@@ -1,0 +1,1744 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{array,longtable,amsmath,amssymb,mathtools,amsthm,booktabs,xcolor,microtype,fancyhdr,enumitem}
+\usepackage{newunicodechar}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{navy}{HTML}{14314E}
+\definecolor{teal}{HTML}{006862}
+\definecolor{slate}{HTML}{40566C}
+\hypersetup{linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdfauthor={Rasmus Hjulskov},
+ pdftitle={Two deletions and the Erdős matching conjecture},
+ pdfsubject={v4.0.0. Computer-assisted proof with a formal proof in Lean}}
+\newcommand{\versionstamp}{v4.0.0}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Two deletions and the Erd\H{o}s matching conjecture}
+\fancyhead[R]{\small\color{slate}Preprint}
+\fancyfoot[L]{\small\color{slate}\versionstamp}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.6em}
+\allowdisplaybreaks[2]
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\av}[1]{\widehat{#1}}
+\newcommand{\sg}[1]{\mathbf1_{\{#1\}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\LS}{\mathrm{LS}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{computation}[theorem]{Computation}
+\newcommand{\labelnote}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\newunicodechar{ℕ}{\ensuremath{\mathbb N}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{¬}{\ensuremath{\neg}}
+\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\sffamily\color{teal}\bfseries
+  EXTREMAL SET THEORY \hfill PREPRINT \quad \textbar \quad \versionstamp}
+\par\vspace{3mm}
+{\noindent\color{navy}\LARGE\bfseries
+ Two deletions and the Erd\H{o}s matching conjecture\par}
+\par\vspace{1.5mm}
+{\noindent\large\color{slate}Rasmus Hjulskov \hfill
+ \small\href{https://github.com/rasmushjulskov/erdos-matching-conjecture}{\texttt{github.com/rasmushjulskov/erdos-matching-conjecture}}\par}
+\vspace{1mm}
+\noindent\textcolor{teal}{\rule{\linewidth}{0.8pt}}
+\par\vspace{1.5mm}
+{\small
+\noindent\textbf{Abstract.}
+We prove the Erd\H{o}s matching conjecture (Erd\H{o}s problem 1020) for all
+parameters and determine the extremal families. The proof is by induction.
+A counterexample would give a solution of a system of polynomial matrix inequalities, and
+229 sums of squares with integer coefficients show that there is none.
+There is a complete Lean proof of the theorem.
+
+\par\vspace{1mm}
+\noindent\textcolor{navy}{\textbf{Status and use of AI tools.}}
+The proof is computer-assisted. No human expert has reviewed it yet. The
+reviews so far were done by AI systems. The author directed the work and
+did not check the mathematics. AI coding and reasoning
+assistants (including models from the Claude, GPT, and Gemini families)
+found and wrote the proof, the certificates, the Lean proof and this text
+under the author's direction.
+\par}
+
+\section{The theorem and the idea}\label{sec:intro}
+
+\begin{theorem}\label{thm:main}
+Let $r,k\ge1$ and $n\ge kr-1$, and let $\cF\subseteq\binom{[n]}r$ have no $k$
+pairwise disjoint members. Then
+\begin{equation}\label{eq:emc}
+  |\cF|\le\max\left\{\binom{kr-1}r,\ \binom nr-\binom{n-k+1}r\right\}.
+\end{equation}
+A \emph{clique} consists of all $r$-sets in a fixed set of $kr-1$ points, and a \emph{star} of all $r$-sets that
+meet a fixed set of $k-1$ points. Let $n\ge kr$. For $k\ge3$ equality holds exactly for either construction attaining
+the maximum, including both at a tie. For $k=2$ it holds exactly
+for the stars if $n>2r$, and for the
+families with one set from each complementary pair if $n=2r$.
+\end{theorem}
+For $n<kr$ every family is allowed and the whole layer is the
+only maximizer. Each member of a star contains one of $k-1$ points, and $k$ disjoint $r$-sets need $kr$ points, so both
+constructions are allowed. Their sizes are the two terms in \eqref{eq:emc}. For $k=1$ only the empty family is allowed. A tie occurs for $k=4$, $r=2$, $n=9$, where both
+constructions have $21$ members.
+
+\labelnote{Idea.}
+We may assume that the family is shifted, which means closed under replacing a point by a smaller one. Restrict it to
+the first $kr$ points and split it at the point $kr$. This gives families $G$ of $r$-sets and $H$ of
+$(r-1)$-sets on $kr-1$ points, and it is enough to prove one linear inequality between their densities.
+Suppose that it fails for some pair. Take a set $X$ in $G$. The sets disjoint
+from $X$ contain no $k-1$ disjoint ones, so by induction they have small
+density. Let $U(X)\ge0$ be the slack.
+
+Now delete one of two points of $X$. If one of the two remaining sets is in $H$ and the other is
+not, then $X$ is in $G$, so $U(X)\ge0$ here as well.
+We average $U$ over such $X$, with a weight that measures how much the
+two points differ in influence. The resulting inequality, a \emph{test}, depends on which
+points are influential, and it can be computed. Once the remaining set and
+a set disjoint from $X$ are fixed, the deleted point is uniform on all other
+points, so only averages over two disjoint sets are needed.
+
+The star passes all these tests. For a putative counterexample scaled to equality, a separate counting argument
+bounds the average score of the first $k-1$ points away from one in the two cases where we need this bound. With it
+the tests form a finite system of matrix
+inequalities whose coefficients are functions of $1/(k-1)$ and $1/r$ that
+stay bounded when $k$ or $r$ tends to infinity. This is why finitely many sums of squares exclude
+a solution for all $k,r\ge3$ at once.
+
+\subsection*{What was known}
+Erd\H{o}s \cite{erdos} proved in 1965 that the star is best for \(n\ge c_rk\),
+where \(c_r\) depends only on \(r\), and suggested \eqref{eq:emc}, which is
+Problem 1020 in \cite{problem}. The case \(k=2\) is due to
+Erd\H{o}s, Ko and Rado \cite{ekr}, and \(r=2\) to Erd\H{o}s and
+Gallai \cite{eg}. The case \(n=kr\) is implicit in Kleitman \cite{kleitman}.
+Explicit thresholds were given in \cite{bde,hls,flmi}. Frankl \cite{franklstar} proved the star bound for \(n\ge(2k-1)r-k+1\), and
+Frankl and Kupavskii \cite{fk} for
+\(n\ge(5r-2)(k-1)/3\) and all \(k\) above an absolute constant. For \(n\)
+slightly above \(kr\) see \cite{franklnear,kk}. Rank three was settled in
+\cite{frr,lm,franklthree}.
+
+There was much progress in 2026. We cite the following preprints and
+repositories as stated and have not verified them. For fixed rank and
+large \(k\) see \cite{hhl} for rank four and \cite{csw} for every rank, and with a threshold
+independent of the rank \cite{wl}. Earlier partial ranges are in \cite{flmw,clz}.
+Iarovikova et al.\ \cite{ikt} treat all sufficiently large \(n\).
+Ling \cite{ling} proves the rainbow version whenever
+the rank plus the number of colours exceeds an absolute constant.
+For \(k=3\) see \cite{bmfinite,bmlarge}, and \cite{wispi} for a Lean proof for all ranks and all \(n\) with the extremal families.
+For \(4\le k\le7\) and some ranks from five to seven see \cite{lopez,lopezsix,jung}. Yang
+\cite{yang} claims a computer-assisted proof for \(3\le k\le15\) and all ranks.
+
+Version 3.0.0 of this work \cite{earlier} proves Theorem~\ref{thm:main} by another route.
+We know of no error in it. The present proof uses neither its numerical part nor its final theorem. It shares
+preliminary lemmas with it, and the equality argument in Appendix~\ref{sec:equality}. Ling has also published
+a Lean proof of the bound for all parameters \cite{lingfull}, adapted
+from an earlier version of this work with credit. We rebuilt the proof files of the cited commit. In this run all 375 modules
+passed a separate kernel replay.
+
+There is a parallel question for random sets, where each point is taken
+independently with probability $p\le1/k$. The star bound for this measure is due to Bence-Muk
+\cite[Theorem~1.4]{bmlarge} for $k=3$ and to Cui \cite[Theorem~1.1]{cui} for all $k$. Iarovikova et al.\ \cite[Proposition~72]{ikt}
+prove a two-layer form at $p=1/k$ for all $k$. We do not use these results, and we claim nothing new about random sets.
+
+\subsection*{Credits}
+The two-layer inequality \eqref{eq:LS} and its use for the conjecture are due to Open Math Agents
+\cite{omaladder,oma} (contributor jaredsaintaubin, 10 December 2026) and Lopez \cite{lopezsix,lopez}
+(15 and 16 December). Iarovikova et al.\ \cite[App.~E]{ikt} (14 December) prove its analogue for random sets, for
+pairs with the same two properties, by induction on the size of the matching and by scaling a counterexample to equality.
+Several other steps of our proof have a counterpart in that appendix. They are the slack estimate of Lemma~\ref{lem:offrow} and
+the inequality \eqref{eq:vol} that follows from it, the squares on successes and failures, the reassignment of labels in
+Section~\ref{sec:marks}, the control of the point degrees of the exterior family, and the bound for the loss on the first points.
+Averages over disjoint sets are also central in Ling \cite{ling}, who controls the point degrees of an exterior family as well.
+Swaps of two points, weighted by the difference of their influences, are in Yang \cite[Chapter~2]{yang} for $k\ge3$, together with
+a finite reassignment of labels. Such swaps also occur in the informal proof of wispiANt \cite{wispi} for $k=3$.
+Our proof was developed with knowledge of the methods of Yang and of Iarovikova et al., through our own notes on them.
+We claim no independent origin for the shared steps.
+The reversal of a shift in Appendix~\ref{sec:equality} is also in \cite[Lemma~3]{ikt} and, for $k=3$ and the star, in \cite{wispi}. The Lean proof contains 13
+unchanged modules from \cite{wispi}. We make no claim of priority.
+
+\subsection*{How to read this paper}
+Everything is proved in the text except two finite calculations.
+One is a list of comparisons between
+explicit functions of $k$ and $r$ (Section~\ref{sec:calculation}). The other is
+Computation~\ref{comp:separation}, which rests on the 229 certificates.
+Both are done in exact integer arithmetic by a program of about 2,000
+lines, and again in Lean. Section~\ref{sec:lean} says what Lean proves
+and Section~\ref{sec:repeat} how to repeat the checks. Appendix~\ref{sec:notation} is an index of notation.
+
+\section{The reduction to two layers}\label{sec:reduction}
+If $k=1$ then $\cF$ is empty, and if $r=1$ it has at most $k-1$ members. So let $k,r\ge2$.
+A family is \emph{shifted} if replacing any point of a member by
+a smaller unused point gives a member. We may shift a family by
+a fixed pair, moving a set only when its replacement is absent.
+If the new family has $k$ disjoint members, one of them was moved, and
+transposing the pair in all of them gives $k$ disjoint members of the old family.
+Indeed any other member containing the larger
+point had its replacement present. Every effective shift decreases the
+total sum of labels, so the procedure ends with a shifted family of the same size.
+
+Write $m=k-1,\ t=r-1,\ N=kr-1$, and put
+\[
+ E=E(k,r)=\frac{\binom{kt}t}{\binom Nt},\qquad
+ b=b(k,r)=\frac{tE}{r-E},\qquad a=1-b .
+\]
+Here $E$ is a number, while $\E$ always denotes an expectation.
+Let $G$ and $H$ be shifted families of $r$-sets and of $t$-sets on $[N]$.
+We call the sets \emph{rows}, and we use the same
+letters for the indicator functions. A row in the family is a
+\emph{success}, any other row a \emph{failure}. We assume
+\begin{enumerate}
+\item every $r$-set containing a success of $H$ is a success of $G$ (\emph{insertion}),
+\item $[N]$ has no partition into $m$ successes of $G$ and one success of $H$.
+\end{enumerate}
+Expectations are uniform on each layer.
+\begin{theorem}[Two layers]\label{thm:ls}
+Let $k,r\ge2$. Under these assumptions
+\begin{equation}\label{eq:LS}
+ \LS(k,r)\qquad a\,\E G+b\,\E H\le a .
+\end{equation}
+For $k\ge3$ equality holds only for the following two pairs.
+\end{theorem}
+The first pair, the clique, has $G=1,\ H=0$. The second, the star, consists of
+all rows that meet the \emph{marks} $1,\ldots,m$. Its failure
+probabilities are $(1-1/r)E$ above and $E$ below, by counting the rows that avoid $[m]$.
+It also gives equality, since $a(1-1/r)E=b(1-E)$.
+
+\labelnote{Shadow estimate.}
+Write $S(l,j)=\binom lj-\binom{l-m}j$. Take two layers on $l$ points of sizes $j$ and $j-1$, with
+insertion and $l-m\ge j\ge1$. Let $0\le p\le1$. If the upper family has at most
+$p\,S(l,j)$ members, then the lower one has at most $p\,S(l,j-1)$.
+
+First, a nonempty family of $\binom zj$ sets of size $j$, with $z\ge j$ real,
+has at least $\binom z{j-1}$ distinct subsets of size $j-1$, which we call deletions. This is
+Lov\'asz's form of the Kruskal--Katona theorem \cite{lovasz}. Induct from $j=1$. At each used label $i$, let the link have size
+$d_i=\binom{z_i}{j-1}$. If some $z_i\ge z-1$, count the link and
+the deletions of the link with $i$ adjoined, and use Pascal's identity. These are different deletions, since only the second kind contains $i$.
+Otherwise the link has at least $(j-1)d_i/(z-j+1)$ deletions by
+induction. Sum over $i$, counting each original deletion $j-1$ times.
+This proves the assertion. For $j\ge2$ the function taking
+$\binom zj$ to $\binom z{j-1}$ is increasing and concave, since its slope is
+\[
+ j\left(z-j+1+\left(\sum_{i=0}^{j-2}1/(z-i)\right)^{-1}\right)^{-1}.
+\]
+Apply it to the failures above, whose deletions are failures below,
+and use the chord from $z=l-m$ to $z=l$. For $j=1$ the estimate is immediate.
+
+\labelnote{Passage to all $n$.}
+We deduce \eqref{eq:emc} from \eqref{eq:LS}. The case $n=N$ is immediate. Otherwise let $\cF$ be shifted, let $G$ consist of
+its members inside $[N]$ and let $H$ be the link of $N+1$ on $[N]$, that is, all $t$-sets $T\subseteq[N]$ with $T\cup\{N+1\}\in\cF$.
+The two assumptions hold by shifting.
+The shadow estimate if $\E G\le S(N,r)/\binom Nr$, and \eqref{eq:LS}
+otherwise, give $\E H\le 1-E$. With $p=\E H/(1-E)$, equation
+\eqref{eq:LS} says
+\[
+ |\cF\cap\tbinom{[N]}r|\le (1-p)\binom Nr+p\, S(N,r),
+\]
+and the link of $N+1$ has $p\,S(N,t)$ members.
+We claim that for $l=N,\ldots,n-1$ the link of $l+1$ on $[l]$ has at most
+$p\, S(l,t)$ members. This holds at $l=N$. Consider the next link, that of $l+2$ on $[l+1]$. Its members omitting
+$l+1$ belong to the preceding link by shifting. Its members using $l+1$ give, after removing $l+1$,
+a family with insertion into the first part. Apply the shadow
+estimate on $l$ points to these two parts, of sizes $t$ and $t-1$, with the same $p$, and then Pascal's identity. Summation over $l$ gives
+\begin{equation}\label{eq:tower}
+ |\cF|\le(1-p)\binom Nr+p\, S(n,r),
+\end{equation}
+which is at most the maximum in \eqref{eq:emc}. Equality is treated in Appendix~\ref{sec:equality}.
+
+\labelnote{Start of the induction.}
+We prove Theorem~\ref{thm:ls} by induction on $k+r$. At $k=2$ a row of $H$ and its complement are not both successes,
+which is $\E G+\E H\le1$, and $a=b=1/2$. At $r=2$, number the
+points from $0$ to $2k-2$. If the lower family is nonempty
+it contains $\{0\}$. Thus one of the pairs $\{i,2k-1-i\}$, $1\le i<k$, is
+missing. Fix this $i$. By shifting, all pairs on $[i,2k-2]$ with a point among the last $i$ points are
+missing. Every label in this interval occurs in such a pair, so the
+lower count is at most $i$. Twice the missing upper count is at
+least $i(4k-3-3i)\ge ki$, as required by \eqref{eq:LS}. If $k\ge3$, equality
+needs $i=k-1$ and no other missing pair. Then all pairs outside the first $k-1$ points are missing, and
+the pair is the star. If the lower family is empty, equality means $G=1$.
+
+From now on let $k,r\ge3$, assume \eqref{eq:LS} for all smaller values of $k+r$, and suppose that
+some pair other than the clique and the star has $a\,\E G+b\,\E H\ge a$.
+We will reach a contradiction. This proves the inequality and its equality cases together. We have
+$G\not\equiv1$, as otherwise $H$ is empty by assumption 2. Multiply $H$ by a constant in $(0,1]$ so that equality holds in \eqref{eq:LS}. From
+now on $H$ denotes this scaled function. Insertion and assumption 2 refer to its support. The induction
+hypothesis still applies to it, since a scaled indicator is an average of the indicator and zero. The scaled pair is not
+the star, since that would require the constant one.
+
+\section{What induction gives on a disjoint row}\label{sec:offrow}
+This section turns the induction hypothesis into inequalities for averages. We use the following notation throughout the induction step.
+\[
+ \begin{gathered}
+ x=1/m,\quad y=1/r,\quad R=1-y,\quad n_0=N/(mr)=1+xR,\quad d=1-xy,\\
+ F=E(m,r),\quad B=b(m,r),\quad A=1-B,\quad \delta=B-b,\quad
+ \rho=r/(N-r)=x/d .
+ \end{gathered}
+\]
+Thus $F,B,A$ are the values of $E,b,a$ for matchings of size $m$ in place of $k$.
+Let $X$ be a uniform $r$-set, $i$ a uniform point in $X$, and $Y=X-i$.
+For a function $f$ on $t$-sets let $\av f(X)=\E[f(Y)\mid X]$.
+Write $P=1-G,\ Q=1-H$ for the failures. Thus $P(X)\le Q(Y)$ by insertion.
+By equality in \eqref{eq:LS},
+\begin{equation}\label{eq:masses}
+ e=\E[Q-P]=yE+u,\quad p=\E P=b(1-e),\quad s=\E Q=b+ae,\qquad u\ge0 .
+\end{equation}
+Indeed, if $p>RE$, the shadow estimate gives $s\ge E$, contradicting
+equality in \eqref{eq:LS}. Also $e<1$ since $p>0$. For a function $f$ on $r$-sets let $Kf(X)$ be its average over the $r$-sets
+disjoint from $X$, and put
+\[
+  T=AP+B\av Q,\qquad U=(KT-B)/\rho,\qquad
+  \mu=\E T=b+\delta e,\quad \tau=(B-\mu)/\rho .
+\]
+\begin{lemma}\label{lem:offrow}
+If $G(X)=1$ then $U(X)\ge0$ and $K\av Q(X)\ge F$. If $H(Y)>0$ then
+\begin{equation}\label{eq:low}
+ \E[U(X)\mid Y]\ge d\,\E[K\av Q(X)-B\mid Y].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $G(X)=1$. On the remaining $mr-1$ points the two families satisfy the assumptions
+for $(m,r)$. So $\LS(m,r)$ gives $A(1-KP)+B(1-K\av Q)\le A$ at $X$, that is $KT\ge B$. The bound $\E H\le1-E$ from
+Section~\ref{sec:reduction}, for $(m,r)$, gives $K\av Q\ge F$.
+
+Let $H(Y)>0$. The upper family on the remaining $mr$ points
+has no $m$ disjoint members. Write $g',h'$ for the upper and lower
+success means there and $l$ for the link density of the upper family
+at the last point. We have $l\ge h'$ by insertion. Indeed, replace
+the last point in a lower row, if present, by a uniform unused point.
+The result is uniform off the last point and belongs to the link
+whenever the original row succeeded.
+
+Also $B\ge x$. In a partition for the smaller problem at most $m-1$
+rows meet the $m-1$ marks of its star, so $1-F\le(m-1)RF$.
+Splitting the upper family at the last point now gives
+\[
+ g'\le (1-x)(1-Bl/A)+xl\le 1-x-(B-x)h'/A .
+\]
+Hence $Ag'+Bh'\le A-x(A-h')$. An $r$-set drawn off a random
+extension of $Y$ is uniform off $Y$. Divide by $\rho$ and use $x/\rho=d$. This proves \eqref{eq:low}.
+\end{proof}
+
+\labelnote{Averages on layers.}
+The next facts are well known \cite{delsarte,filmus}. We include a proof.
+Functions on the $h$-subsets of an $l$-point set split into orthogonal degrees $j=0,1,\ldots$. On passing between sizes $a,b\le l/2$, the average over
+disjoint sets and the average over contained sets multiply degree $j$, in orthonormal coordinates, by
+\begin{equation}\label{eq:spectrum}
+ (-1)^j q_a q_b,\qquad q_b/q_a\ (b\le a),\qquad
+ q_h^2=(h)_j/(l-h)_j ,
+\end{equation}
+where $(h)_j=h(h-1)\cdots(h-j+1)$.
+Absent degrees give zero. To see this, take an array $v$ on $j$-sets
+whose sum over supersets of any $(j-1)$-set vanishes, and lift it to
+$v_h(X)=\sum_{I\subseteq X,\,|I|=j}v(I)$. Constants give degree zero.
+Summing $v_h$ on all deletions of a fixed $(h+1)$-set gives
+$(h+1-j)v_{h+1}$. Summing $v_{h+1}$ on extensions of an $h$-set
+gives $(l-h-j)v_h$ by the vanishing sums. The two summations are
+adjoints in counting measure. Thus different degrees are orthogonal,
+and in uniform measure
+\[
+ \E v_h^2=\frac{(h)_j(l-h)_j}{(l)_{2j}}\sum_I v(I)^2 .
+\]
+These spaces fill each layer, since in degree $j$ there are at least
+$\binom lj-\binom l{j-1}$ independent arrays. The average on a
+contained $b$-set is $(b)_j v_a/(a)_j$. For a disjoint $b$-set
+it is $(-1)^j(b)_j v_a/(l-a)_j$ by inclusion-exclusion, since
+every proper lower sum vanishes. Normalize to obtain \eqref{eq:spectrum}.
+
+\labelnote{The first projection.}
+Let $\cG(f,g)$ be the inner product of the projections of $f$ and $g$ to degree one on
+the upper layer. We call these the centred linear projections. Write
+\[
+ \ip f{Kg}=\E f\,\E g-\rho\,\cG(f,g)+\rho^2\cB(f,g),\qquad
+ r_2=\frac{Rd}{1-2xy},\quad r_3=\frac{r_2 x(1-2y)}{1-3xy}.
+\]
+Thus $\cB$ acts in degrees at least two with multipliers in
+$[-r_3,r_2]$, by \eqref{eq:spectrum}. Put $v_1=\cG(T,T)$ and
+\[
+ \bar v=(1-e)\big(ab+\delta^2e-B^2(1-Rd)a(b+ae)\big),\qquad
+ c_0=d A^2(1-\rho^2 r_2)/(1-x).
+\]
+Since $P\av Q=P$ by insertion and the centred deletion lift has squared norm $Rd$,
+$\Var T\le\bar v$. We also have
+\begin{equation}\label{eq:vol}
+ (1-\rho r_3)v_1+\rho r_3\bar v
+ \ge c_0 e(1-e)+(1-\mu)\tau .
+\end{equation}
+Indeed put $D=G-\av H$ and $\alpha=dA/(1-x)$. Since
+$K\av Q-B=\rho U+A KD$, equation \eqref{eq:low} gives
+$\E\av H U\ge\alpha\ip{\av H}{KD}$. In detail, after averaging \eqref{eq:low},
+\[
+ (1-x)\E\av H U\ge d A\ip{\av H}{KD}
+ \qquad(d\rho=x).
+\]
+Use $1-T=\av H+AD$,
+$DU\ge0$ and $\rho\alpha\le A$ to get
+\[
+ \E(1-T)U\ge\alpha\ip{\av H}{KD}+\rho\alpha\ip D U
+ =\alpha A\ip D{K(1-D)}\ge c_0 e(1-e) .
+\]
+Here $0\le D\le1$ and the largest positive nonconstant multiplier is
+$\rho^2r_2$. On the other hand
+\[
+ \E(1-T)U=v_1-(1-\mu)\tau-\rho\,\cB(T,T)\le v_1-(1-\mu)\tau+\rho r_3(\bar v-v_1).
+\]
+This gives \eqref{eq:vol}.
+\section{Scores and square tests}\label{sec:scores}
+We give each point $j$ of $[N]$ a score $c_j$ that measures its influence. It is normalized so that
+in the star the marks have score $1$ and the other points have score $0$, when $f=1$ below. Let
+\begin{align*}
+ J_j&=A\,\E P(X)\sg{j\in X}+Bd\,\E Q(Y)\sg{j\in Y},\\
+ \theta&=m/N,\qquad h_*=E(A+Bd)/k,\qquad h_0=f h_*,\\
+ c_j&=\theta+(\overline J-J_j)/h_0,\qquad
+ W_i=\frac1m\sum_j c_j^i,\qquad M_i(Z)=\sum_{j\in Z}c_j^i .
+\end{align*}
+Here $\overline J$ is the average of $J_j$ over all points. We use $f=1+.13\delta/(E(A+Bd))$
+for $u\le.13$, and $f=1$ for $u\ge.13$. Both choices work at $u=.13$. All decimals in this paper are exact rational numbers.
+By shifting $c_j$ decreases with $j$, and $W_1=1$.
+For $f=1$ the star has $W_i=1$ for all $i\ge1$, whatever $m$ and $r$ are. This is the reason for the normalization, since the numbers stay
+comparable when the parameters change.
+
+The centred linear projection of $T$ is $-\lambda L$, where
+\[
+ L=M_1(X)-1/n_0,\qquad
+ v_m=\frac{mr(N-r)}{N(N-1)}=\frac{d}{n_0(n_0-xy)},\qquad
+ \lambda=\frac{mh_0}{v_m}.
+\]
+Indeed $\E T\sg{j\in X}=J_j+Bxy s$, and the covariance matrix of
+the point indicators is $v_m/m$ times projection off constants. Hence
+\begin{equation}\label{eq:field}
+ v_1=\lambda^2 v_m(W_2-\theta),\qquad U=\lambda L-\tau+\rho S,
+ \qquad \E gS=\cB(g,T).
+\end{equation}
+The residual $S$ satisfies
+\begin{equation}\label{eq:res}
+ \E S^2\le(r_2-r_3)\E TS+r_2r_3(\bar v-v_1)
+\end{equation}
+by applying $z^2\le(r_2-r_3)z+r_2r_3$ to its multipliers. This $S$ is a function on rows and has
+nothing to do with the numbers $S(l,j)$ of Section~\ref{sec:reduction}.
+
+\begin{lemma}[Score bounds]\label{lem:caps}
+We have $e<.59$ and
+$\theta+.03\sg{m\ge3}\le W_2\le 1.75-.4x-.5y$.
+In the range $u\ge.13$ with $f=1$, all scores are in $[-1.31,1.1]$.
+For $u\le.13$ with the other choice of $f$, they are in $[-1,1]$,
+with lower bound $-.5$ if $m=2$. In this latter range the first
+$m$ scores have average at most $1-g$, where
+\[
+ g=\begin{cases}
+ .10&m\le5,\ r\ge5,\\
+ .06&r=3,\\
+ .07&4\le r\le6\text{ otherwise},\\
+ .08&\text{otherwise}.
+ \end{cases}
+\]
+\end{lemma}
+The last statement is the loss on the first $m$ points. It fails for the star, whose first $m$ scores
+are all $\theta+(1-\theta)/f$. We give the proof in Sections~\ref{sec:scalar} and~\ref{sec:marks}.
+
+The calculation should not depend on the order of the scores. So we replace the last statement by an inequality between
+the moments $W_i$. For $u\le.13$ let $q$ denote the average of the first $m$ scores and
+$\ell=\max(0,c_{m+1})$. We have $0\le\ell\le q$, since
+$\sum c_i=m$ and $c_i\le1$ imply $c_m>0$. Put
+$D(z)=1-(1-z^2)^2$. As $0\le D\le1$ on $[-1,1]$,
+\[
+ (2W_3-W_5)-\ell(2W_2-W_4)
+ =\frac1m\sum_j(c_j-\ell)D(c_j)\le q-\ell.
+\]
+Only the first $m$ terms can contribute positively. In particular
+\begin{equation}\label{eq:cut}
+ V=2W_2-W_4,\qquad 2W_3-W_5\le (1-g)\max(1,V).
+\end{equation}
+
+\subsection*{The square tests}
+
+Under a nonnegative weight $D$, the matrix with entries $\E Dg_i g_j$ is positive semidefinite for any functions $g_1,\dots,g_l$.
+We use only such matrices, consequences of the spectral
+bounds, and their products with nonnegative numbers. Appendix~\ref{sec:bases} is the complete list. Here we explain
+why each kind is positive semidefinite and how its entries are computed.
+
+\labelnote{Deletions.}
+Take squares on the random deletion $(X,i)$ with each of the
+weights $P(X),Q(Y)-P(X),1-Q(Y)$. Include the field $S(X)$
+in these squares. Keep the first two weighted second moments of $S$
+as unknowns and use \eqref{eq:res} to increase the third diagonal.
+On the last two weights, which vanish if $G=0$, we may also test
+squares against $U$ by Lemma~\ref{lem:offrow}.
+
+\labelnote{Two deletions.}
+This is the main test. Related swaps, weighted by the difference of two influences, are in the informal proof of \cite{wispi} and in
+\cite[Chapter~2, Sections~3, 5 and~6]{yang}. For each $X$ put the signed weight
+\[
+           \frac1r Q(X-i)(c_i-c_j)
+       \quad\text{on ordered pairs }i,j\in X,\ i\ne j .
+\]
+On functions symmetric in $i,j$ this is a positive measure.
+Indeed the two orders give
+$(Q(X-i)-Q(X-j))(c_i-c_j)/r\ge0$ by shifting.
+The paired weight vanishes on $G=0$, when both deletions fail.
+Thus the measure stays positive on multiplication by $U(X)$.
+Our functions are polynomials in the power sums on $X$ and in $c_i+c_j$.
+Similarly, for either failure $D=P,Q$ and a row $Z$ of its size, use
+\[
+        \frac1N D(Z)(c_j-c_i),\qquad i\in Z,\ j\notin Z ,
+\]
+on functions of $Z-i$ and $c_i+c_j$. Pairing the swap of $i$ and $j$ with its opposite proves
+positivity.
+
+Here is the identity that evaluates the first test with $U$ included.
+For any lower function $D$ and any $j\ge1$,
+\begin{equation}\label{eq:pivot}
+\begin{split}
+ (1-x)r\,\E[D(Y)c_i^j KT(X)]={}&
+ W_j\ip{\av D}{KT}-x\ip{\av{D M_j}}{KT}
+                    -x\ip{\av D}{K(T M_j)} .
+\end{split}
+\end{equation}
+Choose an upper row $Z$ disjoint from $X$. Given $Y,Z$, the point
+$i$ is uniform on the other $(m-1)r$ labels. Their sum of $j$th powers
+is $mW_j-M_j(Y)-M_j(Z)$. This proves \eqref{eq:pivot}, and
+$M_a(X)=M_a(Y)+c_i^a$ handles all extra factors.
+
+\labelnote{Disjoint products.}
+The new unknowns in \eqref{eq:pivot} are bilinear forms on columns
+of the types $P M_w,\ \av{Q M_w},\ T M_w$, where a word $w$ denotes
+a product of power sums. Use $\cG\succeq0$ and
+\begin{equation}\label{eq:specsq}
+ -r_3(\Cov-\cG)\preceq\cB\preceq r_2(\Cov-\cG).
+\end{equation}
+Here one may increase the covariance matrix as follows. Take one random point $i\in X$ and one uniform number $z\in[0,1]$ independent of $X$ and $i$, the
+same for all columns. Let $Q'=1$ if $z<Q(X-i)$, and $Q'=0$ otherwise. Each column is the conditional expectation, given $X$, of the
+same expression with $Q'$ for $Q(X-i)$ and without the average over $i$. A conditional expectation has at most the covariance matrix of the original variables. Also include
+the centred $M_j$ in the Gram matrix of linear projections.
+In addition to the score bounds we use Lemma~\ref{lem:offrow}
+averaged with the success weights and
+$\cG(P,\av Q)\ge0$, since the two centred point coefficient vectors
+have the same order.
+
+\labelnote{Three rows.}
+If $m=2$, let $X,Z,Y$ be the two upper rows and the lower row of
+a random partition. For failure bits $p_1,p_2,q_1$, using a random
+threshold for $Q$, there are no three successes. Consequently
+\[
+ p_1p_2q_1=1-p_1-p_2-q_1+p_1p_2+p_1q_1+p_2q_1 .
+\]
+Every pattern probability, even when weighted by a square in
+$1,M_1(X),M_1(Z)$, reduces to one- and two-row products.
+Use $M_j(X)+M_j(Y)+M_j(Z)=2W_j$ to eliminate a third row.
+
+Given $X$, the functions $G(Z)$ and $H(Y)$ are oppositely ordered
+on complementary rows. Such functions have nonpositive covariance
+on a uniform layer. To see this, condition on inclusion of the
+smallest point and induct. The two conditional means have opposite
+orders by the coupling that replaces a random point by the smallest.
+Also $G(Z)H(Y)=0$ whenever $G(X)=1$. Hence, since $A=B=1/2$,
+\begin{equation}\label{eq:opp}
+ \ip G{K\av H}
+ \le \E[P(KG)(K\av H)]
+ =\E[P(A-\rho U)^2]-\tfrac14\E[P(KG-K\av H)^2].
+\end{equation}
+
+\subsection*{What the certificates claim}
+By Lemma~\ref{lem:caps}, \eqref{eq:cut} and $u\le e<.59$, a counterexample is in at least one of the three cases below. We call this the \emph{table of cases}.
+For $u\le.13$ the cases A and 4 separate $V\le1$ from $V\ge1$, which removes the maximum in \eqref{eq:cut}. In case F, where $u\ge.13$, we use no additional bound on the
+average of the first $m$ scores.
+\begin{center}
+\begin{tabular}{cllc}
+\toprule
+Case & Range & Additional bound on $2W_3-W_5$ & Rectangles\\
+\midrule
+A & $0\le u\le.13,\ V\le1$ & $1-g$ & 72\\
+4 & $0\le u\le.13,\ V\ge1$ & $(1-g)V$ & 97\\
+F & $.13\le u\le.59$ & none & 60\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{computation}\label{comp:separation}
+Let $m\ge2$ and $r\ge3$. In none of the three cases do real numbers exist that satisfy
+the tests of Appendix~\ref{sec:bases} and the absolute bounds of
+Section~\ref{sec:calculation} for the monomials in the unknown averages.
+\end{computation}
+The proof consists of 229 certificates. Each belongs to one case and one \emph{rectangle}
+\[
+ m_0\le m\le m_1,\qquad r_0\le r\le r_1,
+\]
+where $m_1$ and $r_1$ may be infinite. For each of the three cases separately, its rectangles
+are disjoint and cover all integers $m\ge2,\ r\ge3$.
+Appendix~\ref{sec:rect} lists them. A certificate contains integer matrices. They are the
+coefficients of arrays $C_i$ that depend polynomially on $x=1/m$ and $y=1/r$. Let $M_i$ be the matrices of
+Appendix~\ref{sec:bases}. Only here $M_i$ is a matrix and not a power sum. Their entries are polynomials in the unknown averages with
+coefficients that depend on $m$ and $r$. The certificate claims that
+\begin{equation}\label{eq:neg}
+                  \sum_i\operatorname{tr}(C_i^\top M_i C_i)<0
+\end{equation}
+for every integer pair $(m,r)$ in the rectangle and all values of the nonconstant monomials within
+their absolute bounds. For a counterexample every $M_i$ is positive semidefinite, so the sum is at
+least zero. This is the contradiction. Section~\ref{sec:calculation} says how
+a computer checks \eqref{eq:neg} with integers.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ls}]
+Let $k,r\ge3$ and take the pair fixed at the end of Section~\ref{sec:reduction}. By
+Lemma~\ref{lem:offrow}, Lemma~\ref{lem:caps} and this section its averages satisfy the tests in one of the three
+cases. This contradicts Computation~\ref{comp:separation}.
+\end{proof}
+The induction hypothesis is used only as the inequality \eqref{eq:LS}, and only for three parameter pairs. These are $(m,r)$ in Section~\ref{sec:offrow},
+and $(m,r-1)$ and $(k,r-1)$ in Section~\ref{sec:marks}. All have a smaller sum than $(k,r)$, and both arguments are at least $2$.
+
+With \eqref{eq:tower} this proves the bound in Theorem~\ref{thm:main}. It remains to prove
+Lemma~\ref{lem:caps} and to do the calculation.
+
+\section{Proof of the scalar bounds}\label{sec:scalar}
+Whenever we say that a comparison between functions of $m$ and $r$ is \emph{checked}, this is done by the program \code{scalars.py} as described in
+Section~\ref{sec:calculation}. The same holds for the final comparisons in Section~\ref{sec:marks}.
+Replacing $v_1$ by $\bar v$ in \eqref{eq:vol} and dividing by $1-e$
+gives
+\[
+ c_0e+(1-\mu)d\delta/x+B^2(1-Rd)a(b+ae)-\delta^2 e-ab\le0.
+\]
+The left side is affine in $e$. It is checked to be positive at $.59$ and $1$, so $e<.59$.
+We have $\bar v(e)\le\bar v(yE)$, since the affine factor after
+$1-e$ is positive at $1$, starts above $\delta^2$ and has slope at
+most $\delta^2$. Substitute in \eqref{eq:field} for the upper bound
+on $W_2$. The bound $W_2\ge\theta$ is immediate. To show the stronger lower
+bound use the larger choice of $f$, which gives the smaller
+$W_2-\theta$ at fixed $v_1$. If $m\ge3$
+and $\min(m,r)<24$, substitute $e=yE,.59$ in \eqref{eq:vol}.
+After moving $\rho r_3\bar v$ to the right, we have $1-e$ times
+an affine function of slope at least
+$c_0-\delta d\delta/x-\rho r_3\delta^2>0$. Hence the product takes
+its minimum at an endpoint. The check gives $W_2\ge\theta+.03$ there.
+
+For the individual scores put
+\[
+ h=\frac{Arp+Bdt s}{kt},\qquad C=\theta+(1-\theta)h/h_0,\qquad
+ \frac h{h_*}=1+\frac{\delta-Bay n_0}{RE(A+Bd)}u .
+\]
+Then $c_i=C-J_i/h_0$, and
+\begin{equation}\label{eq:point}
+ C-\frac{A(1-(1-s)n_0)+BdR}{n_0m h_0}\le c_i\le C .
+\end{equation}
+Indeed, by insertion the upper success mean through $i$ is at
+least the lower success mean omitting $i$. With this substitution
+$J_i$ is bounded above by its value at zero lower success through $i$,
+using $B\ge r/N$. In the range $u\le.13$, $\delta=Ba-bA\le Ba n_0$ gives
+$C\le1$ with the stated $f$. The other bounds in \eqref{eq:point}
+are checked at the endpoints in $u$.
+
+\subsection*{Excluding small linear variance when $m,r\ge24$}
+This bound keeps the tests away from the constant solution as $m,r\to\infty$. The first estimate below gives
+little total slack when the linear part is small. The deletion test
+then forces more of this slack onto rows with a large linear score
+than their fourth moment permits.
+
+Here
+$.35<b\le B<.39$ and $\delta/x\ge bx/(2(1+x))>.168x$.
+Write $v=v_1/b^2$ and suppose $v\le.04$.
+By \eqref{eq:vol}, $c_0>.37,\ \rho r_3\le x^2$ and $\bar v\le1/4$ give
+\[
+ .37e(1-e)\le .39^2 v+x^2/4<.00653.
+\]
+First $1-e>.41$ gives $e<.044$, then $e<.019$. In particular
+$h'=1-s>.598$.
+Let $L'=\lambda L/b=\sum_{i\in X}l_i$ with $\sum l_i=0$,
+$U'=U/b$ and $J=(h'-K\av H)/\rho$. The coefficients $l_i$ have
+modulus at most $1.06$. Indeed they are
+\[
+ \frac{N-1}{b(N-r)}\big(\E[1-T\mid i\in X]-(1-\mu)\big).
+\]
+Here $(N-1)/(N-r)<1.042$ and the conditional mean lies between
+$A h'$ and $1$. For the lower endpoint, the calculation in
+\eqref{eq:point} gives at least $(A+By)n_0h'$. For the upper endpoint
+use $\mu\le b+.04\cdot.019$.
+
+Put $Z=L'-x l_i$ on a random deletion. We claim
+\begin{align}
+ \E H U'&\le .39v-.22x,\label{eq:credit}\\
+ \E H U' Z&\ge d h' v-.083x .\label{eq:debit}
+\end{align}
+For the first line increase $\av H$ to $1-T$ on $G=1$ and use
+the upper estimate for $\E(1-T)U$ from \eqref{eq:vol}. The coefficient
+saved is at least $.61\cdot.998\cdot.981\cdot.168/.39-1/(96\cdot.35)>.22$.
+The first term is a lower bound for $(1-\mu)\tau/(bx)=(1-\mu)d(1-e)(\delta/x)/(bx)$, by $1-\mu\ge1-B>.61$, $d>.998$, $1-e>.981$, $\delta/x>.168x$ and
+$b<.39$. The second is an upper bound for $\rho r_3\bar v/(bx)\le x/(4b)$, by $x\le1/24$ and $b>.35$.
+For the second, the paired deletion weight
+$\Pi=r^{-1}\sum_{i\in X}H(X-i)(L'-r l_i)$ is nonnegative, as is
+$\Pi U'$. The same conditioning as in \eqref{eq:pivot} gives
+\[
+ \E H U' Z=(1-x)\E\Pi U'+d h' v+\frac{x}{b}\E[J(T-B)L'].
+\]
+Indeed the conditional mean of $l_i$ off $Y$ and a disjoint test row
+is the negative of the sum of their two linear scores divided by
+$(m-1)r$. Use $\E[H(Y)\mid\text{test row}]=K\av H$ and
+$\E (T-B)L'=-bv$.
+The projections of $G,\av H$ have nonnegative inner product, so
+$\cG(\av H,\av H)\le b^2v/B^2$. Thus
+$\|J\|_2^2\le v+x^2/4$ by \eqref{eq:spectrum}.
+Cauchy--Schwarz and $|T-B|\le.65$ give \eqref{eq:debit}.
+
+For either size $j=r,t$ put $p_i=(j)_i/(N)_i$. Expanding according
+to equal indices gives the fourth moment of the sum of the $l_i$ on
+a row of size $j$ as
+\[
+ 3(p_2-2p_3+p_4)(\textstyle\sum l_i^2)^2+
+ (p_1-7p_2+12p_3-6p_4)\textstyle\sum l_i^4 .
+\]
+This is at most $3(1.042v)^2+1.042\cdot1.06^2v<1.31v$, since
+$p_3\le p_2/2,\ p_2\le p_1^2$ and $(r/N)\sum l_i^2\le1.042v$.
+The same bound applies to $Z$ by convexity. By \eqref{eq:field}
+and $\rho r_2\le x$,
+$U'\le Z+W$ for some $\|W\|_2\le x(1/(2b)+\sqrt{1.042v/r})<1.48x$.
+Using $z(z-1)_+\le4z^4/27$ and $(z-1)_+\le z^2/4$ gives
+\[
+ \E H U'Z\le \E H U'+\tfrac4{27}1.31v+
+        1.48x\sqrt{1.31v}/4 .
+\]
+This contradicts \eqref{eq:credit}--\eqref{eq:debit}.
+Hence $v>.04$, which implies $W_2\ge\theta+.03$ by \eqref{eq:field}.
+
+\section{The loss on the first \texorpdfstring{$m$}{m} points}\label{sec:marks}
+To finish Lemma~\ref{lem:caps} it remains to show $q\le1-g$ when
+$u\le.13$. The marks are the points $1,\ldots,m$. Let $G_0,H_0$ be the
+restrictions of $G,H$ to rows in the $P_0=kt$ other points, which we call \emph{exterior}, with means $u_0,u_1$.
+Set
+\[
+  w=(1-E)u_0+Eu_1,\qquad
+  M_q=\frac{mh_0}{b\min(A/a,Bd/b)} .
+\]
+Compared with the star, the losses on marked rows with weights $a,b$
+equal the gain $bw$ on exterior rows. If $w=0$ the pair is the star, which Section~\ref{sec:reduction} excluded.
+Otherwise sum $J_i$ on the marks. Each marked row is counted at
+least once, so $w\le M_q(C-q)$. Suppose that $q>1-g$. Since $C\le1$, also $C-q\le g$. We will
+contradict
+\begin{equation}\label{eq:q0}
+                 0<w\le q_0=M_qg .
+\end{equation}
+For $j=0,1$ let $t_j$ be the mean failure when a uniform mark
+is added to a uniform exterior $(t-j)$-set. Counting just these
+one-mark losses gives
+\begin{equation}\label{eq:budget}
+ T_0t_0+T_1t_1\le w,\qquad
+ T_0=(1-E)/R,\quad T_1=ER/(R+xy).
+\end{equation}
+
+\labelnote{Assigning the marks.}
+This is a finite form of the reassignment of labels in \cite[App.~E.2.2]{ikt}. Yang \cite[Chapter~2, Section~4.1]{yang} has a similar finite form, and
+Ling \cite[Sections~5.10 and~5.11]{ling} also assigns labels to disjoint rows. The purpose is the following. Each mark has its own family of
+exterior sets that it completes to a success, but \eqref{eq:LS} is about one pair of layers. A random choice of selectors merges the
+families of all marks into one such pair. Consider $lt$ points, one of them distinguished, and $l$ \emph{roles}. Each role accepts some $t$-sets of these points,
+with insertion of the $(t-1)$-sets that it accepts together with the distinguished point.
+Suppose that the points have no partition into $t$-sets, one accepted by each role. Choose $l$ distinct ordinary
+points uniformly as selectors, one per role. Accept a set if all roles
+accept it, or if it contains the selector of some accepting role.
+A perfect matching would realize the roles by first assigning the
+witnessing selectors, then distributing unused roles. Insertion is
+preserved. Shift the ordinary points, which keeps insertion since
+both layers shift together.\footnote{Here are details. Shift $v$ to $u$ with $u<v$, and
+let $X$ extend a lower success after the shift. If $X$ contains
+both or neither of $u,v$, it extends an old success. If it contains
+$u$ alone, $X$ or its transpose extends an old success. If it contains
+$v$ alone, both do. In every case $X$ succeeds after the shift.}
+By $\LS(l,t)$, which is known since $l+t<k+r$, the weighted exclusion probability is at least $b(l,t)$.
+A row with $j$ distinguished points and $D$ rejecting roles is excluded
+with probability
+\[
+    R_j^{(l)}(D)=\sg{D>0}
+       \binom{lt-1-l+D}{t-j}\bigg/\binom{lt-1}{t-j}.
+\]
+It must miss the $l-D$ selectors of accepting roles.
+On $1,\ldots,l$ this is increasing and convex by Pascal's rule,
+and so is its square.
+
+\subsection*{Two exterior ranks for $2\le m\le7$}
+Off any accepted exterior upper row, use the $m$ marks as roles.
+The remaining exterior points together with the distinguished
+point number $mt$. A role accepts if adjoining its mark yields
+a success, using positive support below. A realizing partition is
+forbidden. On exterior sets of size $t-j$ let $Z_j=R_j^{(m)}(D)$
+for the number $D$ of rejecting roles. Set $\beta=b(m,t)$,
+$v_0=1-\beta,\ v_1=\beta$ (two weights, not the variance in \eqref{eq:vol}) and $D_j=(1-1/t)^{1-j}E(m,t)$.
+The selector bound gives, on $G_0=1$,
+\[
+ \sum_j v_j K_{r,t-j}Z_j\ge\beta ,
+\]
+where $K_{r,v}$ averages over disjoint exterior $v$-sets given an
+exterior $r$-set. The two endpoints $D=1,m$ and convexity give
+\[
+ \E Z_j\le C_j t_j,\quad \E Z_j^2\le S_j t_j,\qquad
+ C_j=\max(1,mD_j),\quad S_j=\max(1,m D_j^2).
+\]
+Indeed $\E D\le m t_j$ and $R_j^{(m)}(1)=D_j$.
+
+For $v=t-j$ let $L_{r,v}$ average over contained $v$-sets.
+In degree $i$ write the multipliers in \eqref{eq:spectrum}
+as $(-1)^iQ_i,L_i$, setting $Q_2=L_2=0$ if $v=1$.
+For $\lambda_j=(Q_1-Q_2)/(L_1+L_2)$ the centred norm of
+$K_{r,v}+\lambda_j L_{r,v}$ is at most $o_j=Q_2+\lambda_j L_2$.
+There is equality in degree one, and both magnitudes decrease thereafter.
+The added average is nonnegative. Average against $G_0/u_0$,
+use $u_0\ge w$ by insertion, and apply \eqref{eq:budget} to get
+\begin{align*}
+ \beta&\le\sum_j v_j\big((1+\lambda_j)C_jt_j+o_j\sqrt{S_jt_j/w}\big)\\
+ &\le q_0\max_j\frac{v_j(1+\lambda_j)C_j}{T_j}
+         +\sqrt{\sum_j v_j^2o_j^2 S_j/T_j}.
+\end{align*}
+In the last line we used Cauchy--Schwarz. The last expression is
+strictly below $\beta$ by the scalar check.
+
+\subsection*{One exterior rank for $m\ge8$}
+We first need a link estimate. Fix an exterior point $i$ and use
+it and the $m$ marks as $k$ roles on the other exterior points
+together with the distinguished point. Write $u_{ji}$ for the
+mean through $i$ in exterior layer $j$ and $t_{j,-i}$ for $t_j$
+conditioned to omit $i$. Put $\phi=E(k,t),\ d_*=(1-1/t)\phi$.
+If role $i$ succeeds, every mark succeeds by shifting. When $i$
+fails, the exclusion probability as a function of the number of
+failing marks runs convexly from $d_*$ or $\phi$ to $1$.
+The initial values have weighted average $b(k,t)$. Savings on
+rows accepting $i$ are therefore at most the increase on the other
+rows. Use the chord and bound rejection of the positive support by
+fractional failure. Dividing by $b(k,t)$ yields
+\begin{equation}\label{eq:link}
+ (1-\phi)u_{0i}+\phi u_{1i}
+ \le(1-\phi)\big((1-d_*)t_{0,-i}/d_*+t_{1,-i}\big).
+\end{equation}
+The two conditioning factors are at most $1+x,(1+x)R/(R+xy)$.
+
+\labelnote{Exterior success and marked loss.}
+We need to compare two weights on the same layer. One records success
+away from the marks. The other records the cost of the missing sets
+meeting a mark. We first show that induction forces a large separation
+of their linear projections. The link bound then makes this impossible.
+
+Let $K_0$ average over disjoint exterior upper rows. Put
+\[
+ \mathcal W=(1-E)G_0+E\av{H_0},\quad
+ \xi=1+y(1-F)/R,\quad c=\frac{(1-F)(1-x/R)}{1-E},\quad
+ \chi=\frac{1-(1-x)F}{1-E}.
+\]
+Thus $\E \mathcal W=w$ and $\chi-c=x\xi/(1-E)$.
+We use an increasing failure weight $\mathcal Z$ on exterior upper rows,
+increasing here meaning under replacement by a larger label, with
+\begin{equation}\label{eq:ext}
+ 0\le \mathcal Z\le M=1/B-1+x\xi,\quad \E \mathcal Z\le \chi w,\quad
+ x\xi+cK_0\mathcal W\le K_0\mathcal Z\quad\text{on }G_0=1.
+\end{equation}
+It is constructed in four steps.
+\begin{enumerate}
+\item Fix a successful exterior upper row. Choose the upper layer with probability $A$ and the lower one with probability $B$, and then a uniform row
+of this layer disjoint from the fixed row.
+\item For each layer and each number $j\ge1$ of marks, average the failure over the choice of the $j$ marks. This is a function of the
+exterior part of a row.
+\item Lift this function to exterior upper rows, by averaging it over all subsets of the required size.
+\item Multiply by the probability in step 1 of this layer and this number of marks, sum, and divide by $B$.
+\end{enumerate}
+These probabilities do not depend on the fixed row. Thus $BK_0 \mathcal Z$
+is the marked loss off the chosen row. The probabilities of zero marks
+on its two layers are $(R-x)F,(1-x)F$, of weighted sum $B(1-x\xi)$.
+On an exterior upper success, the disjoint failure average
+must be at least $B$. Subtract the contribution of the zero-mark
+rows, then divide by $B$. This gives
+\[
+  K_0\mathcal Z\ge x\xi+\frac{A(R-x)F}B K_0G_0
+                       +(1-x)F K_0\av{H_0}.
+\]
+The two coefficients are $c(1-E)$ and at least $cE$, respectively.
+The largest possible $\mathcal Z$ is the total probability of a
+positive mark count divided by $B$, giving $M$.
+
+For the mean, call the probabilities in step 1 new, and those for a uniform row of the layer on $[N]$ old. In each layer the ratio of new to old
+probabilities increases with the mark count, by cancelling
+binomial coefficients. The conditional failure rate decreases by
+shifting. Apply the opposite order inequality on positive counts to the old
+loss $bw$ to get
+\[
+ \E \mathcal Z\le w\max\left\{
+   \frac{bA(1-(R-x)F)}{aB(1-RE)},\,\frac{1-(1-x)F}{1-E}\right\}=\chi w.
+\]
+Indeed $bA/(aB)=E(1-F)/(F(1-E))$, and the difference of cross
+products is $(F-E)(1-(1-x)F)+xyEF^2\ge0$.
+
+\labelnote{Lower bound from induction.} Let $L_0$ be the centred linear projection of $\mathcal W$. Write
+\[
+ \alpha=\E L_0^2/w,\quad\zeta=-\E \mathcal Z L_0/w,\quad \eta=c\alpha+\zeta .
+\]
+As $\mathcal W,L_0$ have opposite order to $\mathcal Z$,
+$\Cov(\mathcal W,\mathcal Z)\le0$ and $\zeta\ge0$.
+Put $\rho_0=r/(P_0-r)$ and
+\[
+ a_2=\frac{r-1}{P_0-r-1},\quad a_3=\frac{r-2}{P_0-r-2},\qquad
+ \omega =a_2(1-a_3)/2,\quad \psi =a_2(1+a_3)/2 .
+\]
+Averaging \eqref{eq:ext} against $\mathcal W/w$ gives
+\begin{equation}\label{eq:lower}
+ (1+\omega -\psi )\eta\ge
+ \frac{x\xi}{\rho_0}\left(1-\frac{q_0}{1-E}\right)
+ +\omega c(1-q_0)-\psi \sqrt{c^2+M\chi}.
+\end{equation}
+For details, $K_0/\rho_0$ has linear multiplier $-1$ and higher
+multipliers in $[\omega -\psi ,\omega +\psi ]$. With $v=\Var(\mathcal W)/w\le1-w$ the
+higher parts of $\mathcal W,c\mathcal W-\mathcal Z$ have inner product at least $w(cv-\eta)$.
+The product of their norms divided by $w$ is at most
+$\sqrt{v(c^2(v+w)+M\chi)}-\eta$. Indeed $\Var(c\mathcal W-\mathcal Z)\le w(c^2(v+w)+M\chi)$
+by $\mathcal W\mathcal Z\ge0$ and $\mathcal Z^2\le M\mathcal Z$. Apply Cauchy--Schwarz to the two lists
+of linear and higher norms, using that the product of linear norms
+is at least $w\eta$. In all, with $\mathcal J=c\mathcal W-\mathcal Z$,
+\begin{align*}
+ -x\xi&\ge\ip{\mathcal W}{K_0\mathcal J}/w\\
+ &\ge -(\chi-c)w-\rho_0\eta+\rho_0\left(
+       \omega(cv-\eta)-\psi(\sqrt{v(c^2(v+w)+M\chi)}-\eta)\right).
+\end{align*}
+The expression
+$\omega cv-\psi \sqrt{v(c^2(v+w)+M\chi)}$ decreases in $v$, by the arithmetic
+and geometric mean inequality. Substitute $1-w$, then use
+$w\le q_0$ in the positive terms.
+
+\labelnote{Upper bound from the links.} Write $L_0(X)=\sum_{i\in X}l_i$ with $\sum l_i=0$. One has
+$|l_i|\le C_L w$, where
+\[
+ C_L=\frac{P_0-1}{P_0-r}
+ \max\left(1,(1+x)\big(\max\{R(1-d_*)/d_*,(1-E)/E\}+yE\big)-1\right).
+\]
+Indeed the conditional mean of $\mathcal W$ through $i$ is
+$(1-E)u_{0i}+E(R-xy)u_{1i}+Ey(1+x)u_1$.
+Multiply \eqref{eq:link} by $(1-E)/(1-\phi)$. The resulting
+coefficient of $u_{1i}$ is at least $E$, since $\phi\ge E$.
+Using the two conditioning factors above and \eqref{eq:budget}
+bounds the first two terms by
+\[
+ (1+x)w\max\{R(1-d_*)/d_*,(1-E)/E\}.
+\]
+Use $u_1\le w$ in the last term and multiply the deviation from
+$w$ by $(P_0-1)/(P_0-r)$.
+With $p_i=(r)_i/(P_0)_i$, set
+\[
+ \nu=\frac{3(p_2-2p_3+p_4)}{(p_1-p_2)^2}-1,\qquad
+ \kappa=\max\left(0,\frac{p_1-7p_2+12p_3-6p_4}{p_1-p_2}\right).
+\]
+To evaluate these fractions, $p_1-p_2$ is the probability that
+two specified points are respectively in and out. Likewise
+$p_2-2p_3+p_4$ is the probability of two specified points in and
+two others out. Their ratio, four-point probability over two-point
+probability, is $(r-1)(P_0-r-1)/((P_0-2)(P_0-3))$.
+The numerator in $\kappa$ is the two-point probability minus six
+times the four-point probability. The fourth moment expansion in
+Section~\ref{sec:scalar} and $(p_1-p_2)\sum l_i^2=\alpha w$ give
+\[
+ \Var(L_0^2)\le\nu\alpha^2w^2+\kappa C_L^2 w^3\alpha .
+\]
+
+Take $z=.43$ and let $\mathcal D=\mathcal W$ on $L_0>0$, $\mathcal D=z\mathcal Z$ otherwise.
+Use $\alpha w=\E \mathcal W L_0\le\E\mathcal W (L_0)_+$ and
+$\zeta w\le\E\mathcal Z(-L_0)_+$.
+Apply Cauchy--Schwarz first to these two tails and then to
+$\Cov(\mathcal D,L_0^2)$.
+With $p_0=\E \mathcal D/w\le p_*=1+z\chi$ and $s_*=1+z^2 M\chi$ we obtain
+\[
+ \alpha^2+z\zeta^2/\chi
+ \le \E[\mathcal D L_0^2]/w
+ \le wp_0\alpha+
+       \sqrt{(ws_*-w^2p_0^2)(\nu\alpha^2+\kappa C_L^2w\alpha)}.
+\]
+We check $\nu>0,\ q_0p_*^2\max(2,1+\nu)\le s_*$, so
+$wp_0+\sqrt{\nu(ws_*-w^2p_0^2)}$ increases with both arguments.
+Use $\sqrt{\alpha^2+t\alpha}\le\alpha+t/2$ and set
+\[
+ d_\circ=q_0p_*+\sqrt{\nu(q_0 s_*-q_0^2p_*^2)},\qquad
+ t_*=\sqrt{\nu q_0s_*}\,\frac{\kappa C_L^2 q_0}{2\nu}.
+\]
+Thus $\alpha^2+z\zeta^2/\chi\le d_\circ\alpha+t_*$. Completing the square gives
+\begin{equation}\label{eq:upper}
+ \eta\le cd_\circ/2+\sqrt{(c^2+\chi/z)(d_\circ^2/4+t_*)}.
+\end{equation}
+The right side is strictly smaller than the lower bound in
+\eqref{eq:lower}, by the scalar check. This contradicts \eqref{eq:q0}
+and proves Lemma~\ref{lem:caps}.
+
+\section{The integer calculation}\label{sec:calculation}
+This section describes the program that does the two finite calculations. Section~\ref{sec:repeat} says how to run it.
+The description is meant to be complete enough to write another checker.
+
+\subsection*{Scalar comparisons}
+The script \code{scalars.py} uses closed intervals in units of $10^{-18}$
+with outward rounding by integer division and integer square roots.
+It bisects the integer ranges until each required sign is strict,
+giving 356 boxes in $(m,r)$. It checks
+\begin{itemize}
+ \item the signs at $e=.59$ and $e=1$, the slope conditions and the bounds on $W_2$ in Section~\ref{sec:scalar},
+ \item the bounds on the scores from \eqref{eq:point} at the ends of the two ranges of $u$,
+ \item for $m,r\ge24$ the bounds $.35<b$ and $B<.39$, the step from $v>.04$ to $W_2$, and the constants of the argument for small $v$,
+ \item $0<q_0<1$, the last inequality for $m\le7$, and for $m\ge8$ that \eqref{eq:upper} contradicts \eqref{eq:lower}.
+\end{itemize}
+Use monotonicity of $E(k,r)$ for its endpoints.
+Indeed $E(k,r)=E(r,k)$ by factorial cancellation, and
+\[
+ E(k,r)=\prod_{i=1}^{r-1}\frac{R+ixy}{1+ixy}
+\]
+decreases with $k$. The limits as one argument tends to infinity and the other is $l$ are
+$(1-1/l)^{l-1}$, and the joint limit is $1/\exp(1)$. The program bounds
+$\exp(1)$ by the sum through $1/23!$ with tail at most $2/24!$.
+The factors of $F/E$ are $1+i/((mt+i)((m-1)r+i))$ for $0\le i<r$.
+Their increments sum to between $x^2/(2(1+x))$ and $x^2/(2(1-x))$
+by bounding the two denominator factors at their endpoints. Apply
+the lower estimate to $B/b-1\ge F/E-1$ and the upper estimate to
+$1-E/F\le \log(F/E)$ to enclose $\delta/x$ up to $x=0$.
+
+\subsection*{Moments and matrices}
+The program \code{squares.py} builds the matrices of Appendix~\ref{sec:bases}. For the three deletion measures it scales a column containing a
+positive power of $c_i$ by $\sqrt r$ and multiplies cross entries
+between these columns and the others by $\sigma\sqrt r$. This last
+operation mixes the matrix with its block diagonal part. Indeed, for $0\le z\le1$, multiplying the cross entries by $z$ gives $z$ times the matrix plus $1-z$
+times its block diagonal part, and both are positive semidefinite. The
+rectangle endpoints certify $0\le\sigma\sqrt r\le1$ for each
+$\sigma$, which is a rational number $p/q$ or $p/r$ given in the certificate.
+
+The evaluation rules in \code{averages.py} are as follows.
+Take arbitrary products of $M_j$ on one row, denoting a product
+by $M_w$ for the word $w$ of exponents. Expand $M_j(X)=M_j(Y)+c_i^j$
+and use, for $j>0$,
+\[
+ r\,\E[c_i^j\mid X]=M_j(X),\qquad
+ r\,\E[c_i^j\mid Y]=W_j-x M_j(Y).
+\]
+For unweighted moments partition the positions by coinciding labels.
+Each partition into $a$ parts has inclusion probability $(r)_a/(N)_a$.
+Sum the products over distinct labels by inclusion-exclusion, giving
+one factor $mW_j$ per final block of total exponent $j$. For an
+average off a fixed row $Z$ replace $N$ by $N-|Z|$ and $mW_j$ by
+$mW_j-M_j(Z)$.
+
+The basic unknowns are $u,W_j$, the moments of $P(X)$ and $Q(Y)$
+times row words, the same with $S(X)$ inserted, two second moments
+of $S$, and entries of $\cG,\cB$. Use \eqref{eq:masses} for the
+means and
+\[
+ \E T M_j(X)=\mu W_j/n_0-mh_0(W_{j+1}-\theta W_j)
+\]
+and
+\[
+ \E\av Q M_j(X)=d\,\E QM_j(Y)+yW_js .
+\]
+Together they give the upper failure moments with one letter. For the unweighted
+residual use
+$\rho^2\E M_w S=\ip{T-\mu+\lambda L}{K M_w}$.
+In the off-row expansion, constant and linear terms vanish,
+leaving a factor $x^2$ in all remaining terms.
+For $r\E Q(Y)M_w(Y)c_i^jS(X)$, $j>0$, use \eqref{eq:pivot}
+with $D=Q M_w$ when $j+\sum_{a\in w}a\le3$ and otherwise leave
+the moment free. The end of Appendix~\ref{sec:bases} gives the
+expanded formula after cancellation at $x=0$. In the covariance
+upper bound in \eqref{eq:specsq} the common failure bit $Q'$ gives
+$P Q'=P$ and $(AP+BQ')^2=P+B^2(Q'-P)$.
+
+\subsection*{Absolute bounds}
+Every nonconstant monomial in the unknowns is allowed to vary
+independently within the product of its absolute bounds. The program
+\code{radii.py} obtains these as follows. Put $K_*=1$ or $1.31$
+according to the case, and $V_*=7/4$. Then
+$|W_j|\le V_* K_*^{j-2}$ for $j\ge2$.
+For either size $l$ bound the even moments of $M_1$ and all moments
+of $M_2$ by sampling with replacement. Indeed complete the support
+of $l$ independent draws uniformly to an $l$-set. Conditional on it,
+each of its points has expected multiplicity one, so Jensen applies.
+
+Partition the positions according to equal draw indices, bounding
+the count for $a$ distinct draws by $l^a$. For $M_1$ this costs at
+most one per singleton since $lm/N\le1$, and $V_*K_*^{j-2}$ per
+block of size $j\ge2$. For $M_2$ the cost is $V_* K_*^{2j-2}$
+for every block. Use Cauchy--Schwarz between adjacent even moments
+for odd absolute moments of $M_1$. With
+$|M_j|\le K_*^{j-2}M_2$ for $j\ge2$, weighted arithmetic and
+geometric means bound products of these quantities. This gives
+first absolute moment bounds and upper bounds $B_w$ on $\|M_w\|_2$.
+Entries of $\cG,\cB$ cost at most the products of the latter bounds
+by \eqref{eq:specsq}. Also $\|S\|_2\le1/2$ by $\Var T\le1/4$. So the second moments of $S$ cost at most $1/4$, and
+a moment of $M_w$ with $S$ inserted at most $B_w/2$.
+
+For a residual moment containing the deleted point, the multiplier
+in degree $j\ge2$ has modulus at most $\rho^{j-2}$, so
+$\sum j\|S_j\|_2^2\le2\Var T$ as $\rho\le3/5$.
+Conditioning $S$ on $Y$ loses the fraction
+$j(N-j+1)/(r(N-r+1))\le2j/r$ in that degree by \eqref{eq:spectrum}.
+Hence $r\E(S-\E[S\mid Y])^2\le1$.
+Since $r\E[c_i^{2j}\mid Y]\le V_*K_*^{2j-2}$,
+Cauchy--Schwarz bounds the contribution from this difference by
+$\sqrt{V_*}K_*^{j-1}B_w$. The conditional mean uses
+$r\E[c_i\mid Y]=1-x M_1(Y)$ for $j=1$ and
+$r\E[|c_i|^j\mid Y]\le V_* K_*^{j-2}$ for $j\ge2$. Together
+\[
+ \left|r\E Q(Y)M_w(Y)c_i^jS(X)\right|
+ \le K_*^{j-1}\big(3B_w+\sg{j=1}B_{w1}\big).
+\]
+
+\subsection*{Enclosing the parameters}
+Each varying reciprocal is its midpoint plus its half-width times a
+variable in $[-1,1]$. At fixed $m$ or $r$ the inputs $E,F,\delta/x$
+are finite products and quotients. At fixed $m$ use
+$E=\prod_{i=0}^{m-1}(m-iy)/(m+1-(i+1)y)$ and replace $m$ by
+$m-1$ for $F$. At fixed $r$ use the products in the scalar calculation,
+accumulating $(F/E-1)/x$ directly to avoid division at $x=0$.
+In all cases $\delta/x=R((F-E)/x)/((1-yF)(1-yE))$.
+
+When both reciprocals vary put $z=x/(1-x)$,
+$g_j=y\sum_{i=0}^{r-1}(iy)^j$ and
+$a_j=(-1)^{j+1}g_j(R^{-j}-1)/(jy)$ for $j\ge1$.
+Use $g_0=1$ and the telescoping recurrence
+$(j+1)g_j=1-\sum_{h<j}\binom{j+1}h y^{j-h}g_h$.
+The factor $(R^{-j}-1)/y$ starts at $1/R$ and updates by
+$v\mapsto(1+v)/R$. Expanding the logarithms gives
+\[
+ 1+\log E=\sum_{j\ge1}\left(\frac{y^j}{j(j+1)}+a_jx^j\right),\qquad
+ D=\frac{\log F-\log E}{x}
+       =\sum_{j\ge1}a_j z^j\sum_{h=0}^{j-1}(1-x)^h .
+\]
+Since $g_j\le R^j$, $|a_j|\le1$. After $J$ terms the errors are at most
+$x^{J+1}/(1-x)+y^{J+1}/(1-y)$ and $(J+1)z^{J+1}/(1-z)^2$
+at the upper endpoints, with $x<1/2$ checked.
+Use $\phi_i(v)=\sum_{j\ge0}v^j/(j+i)!$ to recover $E$ by
+$\phi_0(-1)\phi_0(1+\log E)$ and $(F-E)/x$ by $E D\phi_1(xD)$.
+At $|v|<2$ and at least twenty terms the tail costs at most twice
+the absolute bound on the first omitted term. These enclosures need
+only hold at integer parameter pairs.
+
+\subsection*{Checking negativity}
+An enclosure in \code{box.py} is a polynomial $P$ with integer
+coefficients and an integer error $e$ in units of $2^{-92}$.
+Write $|P|_1$ for the sum of absolute coefficients. Addition is exact.
+For a product, before rescaling, charge
+$e_P(|Q|_1+e_Q)+|P|_1e_Q$ plus the absolute sum of discarded
+coefficients. Charge at most one unit per retained coefficient
+for rounding. Reciprocals are checked by multiplication, bounding
+the represented denominator away from zero in integer units by
+$2|P(0)|-|P|_1-e_P>0$. For products, bidegree $(i,j)$ is stored at
+position $i+D j$ with stride $D$ strictly larger than the largest
+first degree in each product.
+
+The integer arrays in \eqref{eq:neg} specify the columns in the
+Chebyshev basis. Each is stored as a flat list. Its axes are the first degree, the second degree, the row and the
+column, in this order, and the column varies fastest. If both $m$ and $r$ vary in the rectangle, the first polynomial variable belongs
+to $1/m$ and the second to $1/r$. If only one of them varies, there is one variable. For fixed $m$ it belongs to $1/r$. The program \code{exact.py} converts the columns to powers,
+multiplies out the squares, and accumulates the polynomials and
+errors for each unknown monomial. Convert back to Chebyshev
+coefficients $c_{vij}$ using
+$z^l=2^{-l}\sum_{h=0}^l\binom lh T_{|l-2h|}(z)$, clearing the
+common power of two. Use the same scale on the errors $e_v$.
+Since $|T_i|\le1$ on $[-1,1]$, the sufficient sign check is
+\[
+ c_{1,0,0}+\sum_{(v,i,j)\ne(1,0,0)} B_v|c_{vij}|+\sum_v B_v e_v<0 ,
+\]
+where $B_v$ bounds the monomial $v$ and $1$ denotes the constant.
+Finally \code{verify.py} sweeps all starts and successors of finite
+ends in $m$. At each event the active $r$-intervals must tile all
+integers from $3$ on, in each case separately. In the files a zero upper endpoint
+means infinity.
+
+\labelnote{Data and result.}
+The 229 certificates contain 6,233,238 integers of at most 37 bits. In a complete
+run all strict inequalities held. The \emph{margin} of a certificate is the negative of the left side
+of the last inequality divided by $|c_{1,0,0}|$. The smallest one is $.00785\ldots$, in case 4 on $33\le m\le50,\ r\ge34$.
+The integers were found with a numerical semidefinite program at one
+point of each rectangle, followed by interpolation and rounding. The search has no role in the proof.
+
+\section{What Lean proves}\label{sec:lean}
+The Lean proof uses Lean 4.37.1 and Mathlib. Its main theorem is the statement of
+Problem 1020 in Formal Conjectures \cite{fc}, copied from there:
+\begin{verbatim}
+theorem erdos_1020 (r : ℕ) (hr : 3 ≤ r) (n k : ℕ) (hk : 0 < k)
+    (hrk : r * k - 1 ≤ n) :
+    f n r k = max ((r * k - 1).choose r) (n.choose r - (n - k + 1).choose r)
+\end{verbatim}
+Here \code{f n r k} is the largest number of $r$-subsets of an $n$-element set
+without $k$ pairwise disjoint ones. A second module, \code{Equality.lean}, proves the rest of Theorem~\ref{thm:main}:
+\begin{verbatim}
+theorem sizes (r k : ℕ) (hr : 1 ≤ r) (hk : 1 ≤ k) : EMCStatement r k
+theorem maximizers {n k r : ℕ} (hk : 2 ≤ k) (hr : 1 ≤ r) {F : Family n}
+    (u : ∀ X ∈ F, X.card = r) :
+    (¬ F.HasHypergraphMatching k ∧ F.card = f n r k) ↔
+      Rigidity.Winners k r F
+\end{verbatim}
+\code{EMCStatement r k} is the same formula for all $n\ge rk-1$. \code{Winners} is the list in
+Theorem~\ref{thm:main}, with both constructions at a tie, and with the whole layer for $n<kr$.
+For $k=1$ the value in \code{sizes} is $0$, so only the empty family remains.
+
+The proof has no \code{sorry}. The file \code{Challenge.lean} contains one on purpose, because it only states the theorem,
+as the Palomar registry requires. The proof does not use that file. The only axioms of the proof are \code{propext}, \code{Classical.choice}
+and \code{Quot.sound}. The 229 certificates are part of it. Lean's kernel recomputes each one
+in integer arithmetic (\code{decide +kernel}). There is no compiled evaluation
+(\code{native\_decide}). The whole package has 517 files and takes about 23.5~MB. The Lean sources of version 3.0.0 take about 15~GB.
+A second checker, con-ron \cite{conron}, checked \code{problem} (the main theorem again), \code{sizes} and \code{maximizers} in \code{Equality.lean} with everything they use, 36,581 declarations.
+A clean build of all 507 Lean files on a Mac, one at a time, with Mathlib already built, passed in 51 minutes.
+The Palomar registry's checking program (commit \code{e6254aed}) passed in our own Linux virtual machine. It built \code{Solution.lean} and compared its
+statement with \code{Challenge.lean}, and Lean's kernel and con-ron checked the proof.
+This run does not cover \code{Equality.lean} and is not a verdict of the registry.
+NanoDa \cite{nanoda} gave no verdict. It reached our memory limit in an earlier trial on the Mac and the registry's time limit on Linux.
+The successful checks used an earlier package with the same Lean files.
+
+The Lean proof follows the text, and formalizing it revealed no gap in the text. Table~\ref{tab:lean} shows
+where each step is. The names are those in the package, without their namespaces. There are these differences.
+\begin{itemize}
+\item Lean encloses the parameters $E,F,\delta/x$ and rounds in its own way. In seven of the 229 certificates, all in case 4, it replaces each integer $c$
+by $\lfloor(c+2^{s-1})/2^s\rfloor$. Here $s=2$ for $m=2,\ 7\le r\le12$ and for $7\le m\le9,\ 7\le r\le10$. For the other five $s=1$. They are $10\le m\le14,\ 17\le r\le33$, then
+$33\le m\le50,\ r\ge34$, and $m\ge207$ with $23\le r\le33$, $46\le r\le68$ or $69\le r\le138$. This can be seen by comparing the integers in the two packages. The rectangles, cases, tests and multipliers $\sigma$ are the same. The margin in Section~\ref{sec:calculation} is that of the Python check only.
+\item For $m,r\ge24$ Section~\ref{sec:scalar} proves $v>.04$. Lean proves $v>1/16$ by a variant of the argument with
+other constants. Lemma~\ref{lem:caps} is the same.
+\item Lean derives the absolute bounds of the unknown averages from one inequality that compares a random
+row with independent draws. It rounds the bounds of the monomials up to multiples of $1/256$, which is a weaker assumption.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{The steps of the proof in the text and in Lean.}\label{tab:lean}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{58mm}l>{\raggedright\arraybackslash}p{68mm}@{}}
+\toprule
+Step & Text & Lean\\ \midrule
+Shadow estimate, all $n$ & Section~\ref{sec:reduction} & \code{Twin.shadow\_chord}, \code{tower}, \code{upper}\\
+Two layers, $k=2$ and $r=2$ & Section~\ref{sec:reduction} & \code{ls\_iff\_pairs}, \code{ls\_two}, \code{ls\_graph}\\
+Scaling to equality, induction & Section~\ref{sec:reduction} & \code{scaled\_pair}, \code{Step.statement}, \code{Step.equality}\\
+Lemma~\ref{lem:offrow} & Section~\ref{sec:offrow} & \code{gate\_nonneg}, \code{fail\_floor}, \code{lower\_gate}\\
+Degrees, \eqref{eq:vol}, \eqref{eq:res} & Sections~\ref{sec:offrow}, \ref{sec:scores} & \code{higher\_band}, \code{volume}, \code{curve\_bound}\\
+Nonnegative weights & Section~\ref{sec:scores} & \code{boundary\_measure}, \code{boundary\_gate}, \code{upper\_swap}, \code{lower\_swap}\\
+Identity \eqref{eq:pivot} & Section~\ref{sec:scores} & \code{delete\_moment}, \code{insert\_eq}\\
+Three rows, $m=2$ & Section~\ref{sec:scores} & \code{three\_product}, \code{three\_square}\\
+Lemma~\ref{lem:caps} & Sections~\ref{sec:scalar}, \ref{sec:marks} & \code{score\_bounds}, with \code{selector}, \code{few\_gain}, \code{many\_gain}\\
+The matrices of Appendix~\ref{sec:bases} are positive semidefinite & Section~\ref{sec:scores} & \code{World.all\_positive}\\
+Absolute bounds & Section~\ref{sec:calculation} & \code{World.Bounds.monomials}\\
+A certificate excludes its rectangle & Section~\ref{sec:calculation} & \code{Cert.sound}, \code{Cert.infeasible}\\
+Rectangles cover everything & App.~\ref{sec:rect} & \code{Plan.not\_passes}, \code{closed}\\
+Computation~\ref{comp:separation} & Section~\ref{sec:scores} & \code{excluded}\\
+Equality & App.~\ref{sec:equality} & \code{tower\_exact}, \code{reverse\_star}, \code{reverse\_clique}, \code{Rigidity.characterization}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{How to repeat the checks}\label{sec:repeat}
+\labelnote{The certificates without Lean.}
+The archive \code{erdos-1020.zip} holds the program and the 229 certificates.
+It needs Python 3.12 or later, and nothing else has to be installed or unpacked.
+\begin{verbatim}
+python3 -I -S erdos-1020.zip
+\end{verbatim}
+The program checks the scalar comparisons, the three covers and all certificates. On one core of a
+laptop our full runs took between 23 and 26 minutes. The last line of a successful run is
+\begin{verbatim}
+Covered all three cases with 229 rectangles, minimum margin 0.00785499
+\end{verbatim}
+This checks both finite calculations. The rest of the proof is in the text. The SHA-256 of the archive is
+\begin{center}\footnotesize\code{bcf8ae337906bd79dcf46d29e3f4f0fc0186298efc2d91a1ece4551cae49f15e}\end{center}
+
+\labelnote{The Lean proof.}
+In the Lean package run
+\begin{verbatim}
+lake exe cache get
+lake build Challenge Solution Equality
+ci/check.sh
+\end{verbatim}
+The last command compares the statement of the theorem in \code{Solution.lean} with the one in \code{Challenge.lean} and prints the axioms.
+The largest files need up to about 8.5~GB of memory each. In our own runs on a laptop, compiling the 229 certificates one after the other took between 30 and 33 minutes of
+processor time. Both packages are files of release v4.0.0 in the repository named on page~1. The Lean package is also at
+\url{https://github.com/rasmushjulskov/erdos-1020-lean}. The SHA-256 of its archive \code{erdos-1020-lean.tar.gz} is
+\begin{center}\footnotesize\code{5b72b32b0db89a019b6d08363fb48d9f3b6dae019c11b516e48652f886101de9}\end{center}
+
+\labelnote{Checks by AI systems.}
+An AI referee (Claude) rederived every numbered statement of the proof of the bound, wrote its own programs for the matrices, the scalar comparisons and the
+certificates, and found no error. The report concerns the first version of this proof. Since then the
+explanations were extended, the integers were shortened, and the equality statement was added.
+A second AI referee (Claude) read a draft of the present paper, including the equality cases and Appendix~\ref{sec:equality}. For the certificates on whole
+rectangles it ran the program of the first referee. We made the corrections that it asked for. A third AI referee read this version from start to end, without a Lean build or a full replay of the certificates, and found no error in the proof. No human expert has reviewed the proof.\enlargethispage{\baselineskip}
+
+\appendix
+\section{The extremal families}\label{sec:equality}
+This argument is that of version 3.0.0 \cite{earlier}. Its step that reverses one shift, with the colouring of $(r-1)$-sets, is
+also in Iarovikova et al.\ \cite[Lemma~3]{ikt} and, for $k=3$ and the star, in \cite{wispi}. Let first $k\ge3$, $r\ge2$ and $n\ge kr$, and let $\cF$ attain the bound.
+
+\labelnote{Shifted families.}
+Let $\cF$ be shifted, and use $G,H,p$ from the passage to all $n$ in
+Section~\ref{sec:reduction}. Since $\cF$ attains the maximum, equality holds in \eqref{eq:tower} and in every estimate that led to it. In
+particular $|\cF\cap\binom{[N]}r|=(1-p)\binom Nr+p\,S(N,r)$, which is equality in $\LS(k,r)$.
+By Theorem~\ref{thm:ls} the pair $(G,H)$ is the clique or the star.
+
+For the clique $H$ is empty and $p=0$. Then all later links are empty as well, and $\cF$ consists of all $r$-sets in $[N]$.
+For the star $p=1$, and the first link is the star on $[N]$. Suppose that the link of $l+1$ on $[l]$ is the star.
+The members of the next link that avoid $l+1$ belong to this star by shifting. A member that contains $l+1$ also
+meets $[m]$. Otherwise we could replace $l+1$ by an unused point
+of $[l]$ outside $[m]$, which exists because $l-m\ge r$. So the next link is contained in the star. By
+equality it has the same size. Hence $\cF$ is the star.
+
+\labelnote{Reversing one shift.}
+Any extremal family becomes shifted by finitely many effective shifts, and each step keeps the size and creates no matching of size $k$.
+So it is enough to show that if a shift replacing $j$ by $i$ turns
+$\cF$ into a clique or star $\cF'$, then $\cF$ is of the same type. The shift changes only sets $T\cup\{j\}$ to $T\cup\{i\}$, where $T$ is an $(r-1)$-set that avoids $i$ and $j$.
+
+Let $\cF'$ be the clique on a set $A$ with $kr-1$ points. If the shift has any effect then $i\in A$ and $j\notin A$. For each $(r-1)$-set $T\subseteq A\setminus\{i\}$ exactly one of
+$T\cup\{i\}$, $T\cup\{j\}$ is in $\cF$. Colour $T$ by $i$ or $j$ accordingly. Two disjoint sets $T$ of different colours would give two
+disjoint members of $\cF$. The other $(k-2)r$ points of $A\setminus\{i\}$ can be partitioned into $k-2$ members
+that the shift does not touch, so $\cF$ would have $k$ disjoint members.
+
+Let $\cF'$ be the star with centres $C$, $|C|=k-1$. The only case with an effect is $i\in C,\ j\notin C$. Colour the $(r-1)$-sets $T$ of
+$[n]\setminus(C\cup\{j\})$ in the same way. Two disjoint sets $T$ of different colours again give two disjoint members of $\cF$. Each of the other
+$k-2$ centres can be completed with $r-1$ unused points,
+since $n-k-2(r-1)\ge(k-2)(r-1)$, and these members are not touched either.
+
+In both cases the colouring lives on the $(r-1)$-subsets of a set with more than $2(r-1)$
+points. Join disjoint subsets by an edge. This graph is connected, since two subsets that differ in one element have a common
+neighbour. So there is one colour only, and $\cF$ is $\cF'$ or $\cF'$ with $i$ and $j$ exchanged.
+
+\labelnote{Rank one and $k=2$.}
+For $r=1$ the extremal families are the sets of $k-1$ singletons, and cliques and stars are the same. Let $k=2$. If $n=2r$ one has to
+take exactly one set from each complementary pair, and every such choice is allowed. Let $n>2r$ and $r\ge2$. We show by induction on $r$ that a shifted extremal family is a star.
+Both $\{X\in\cF:n\notin X\}$ and the link of $n$ on $[n-1]$ are intersecting. For the link, two
+disjoint sets would allow us to replace $n$ in one of the two members by a point outside
+both. The bounds for $(n-1,r)$ and $(n-1,r-1)$ add up to $\binom{n-1}{r-1}$, so both families are extremal.
+Since $n-1>2(r-1)$ the link is a star by induction. By
+shifting, the first family contains all $r$-sets through its centre, and it has the same size as they have.
+Hence $\cF$ is a star. The argument for one shift applies again, because $n-2>2(r-1)$ and two disjoint members are already forbidden.
+
+\section{The complete list of tests}\label{sec:bases}
+This is the list in \code{squares.py}, in the order used
+for the integers in each matrix. There are 64 matrices in cases A and 4 and 62 in case F, and six more if $m=2$.
+The largest has 27 columns. For a list $I$, let $[I]_D$ denote
+the matrix with entries $\E D I_i I_j$. Omit $D$ for ordinary
+squares. Multiplying two lists means taking all products, first
+index outermost. Write $M_{ab}=M_aM_b$, with longer words read
+similarly. In this appendix only put
+\[
+ P_{11}=\E P M_{11}(X),\quad H_\alpha=\E Q M_\alpha(Y),\quad
+ w=W_2,\quad h=H_1,\quad s'=W_3,\quad t'=W_4 .
+\]
+In particular $H_\alpha$ here uses the \emph{failure} below.
+
+\labelnote{One deletion.} Write $c=c_i$, and take power sums on $X$.
+For each weight $P,Q-P,1-Q$ use the same list
+\begin{align*}
+ I={}\big(&1,M_1,M_2,M_{11},M_3,M_{12},M_{111},
+  c,cM_1,c^2,M_{1111},M_{22},M_{13},M_{112},M_4,\\
+ &cM_{11},cM_2,c^2M_1,c^3,w,u,h,H_2,P_{11},H_{11},s',S\big).
+\end{align*}
+Scale the seven columns containing $c$ by $\sqrt r$ and multiply
+cross entries between the two groups by $\sigma\sqrt r$. Use
+\eqref{eq:res} on the last diagonal for $1-Q$.
+Use the following shorter lists as well, carrying over the same
+convention for $S^2$.
+\[
+ \begin{array}{ll}
+ P,\ Q-P,\ 1-Q & (1,w,u)(1,M_1,M_2,M_{11},S)\\
+ (Q-P)U,\ (1-Q)U &(1,M_1,M_2,M_{11},w,u)
+ \end{array}
+\]
+
+\labelnote{Two deletions and swaps.}
+Use $(1,M_1(X),c_i+c_j)$ on the first paired weight of
+Section~\ref{sec:scores}, with $U$. The same matrix without $U$ is used only in the products below. On each of the
+other two paired weights put $b'=c_i+c_j$ and take $M$ on the
+intersection of the rows. Use
+\[
+ (1,M_1,b',M_{11},M_2,b'M_1,b'^2,M_{111},M_{12},M_3,
+    b'M_2,b'M_{11},b'^2 M_1,b'^3,w,s',h,u).
+\]
+
+\labelnote{Disjoint products.}
+In \eqref{eq:specsq} use
+\[
+ \left(T,\av Q,\av{Q M_1},\av{Q M_2},\av{Q M_{11}},
+        TM_1,TM_2,TM_3\right),
+\]
+appending $PM_1,PM_{11},PM_2$ if $m=2$, and using the upper bound
+on covariance in Section~\ref{sec:calculation}. For $\cG$ alone
+omit the first column and append $M_1,M_2,M_3$. Also test
+$A\cG(P,\av Q)\ge0$.
+
+\labelnote{Only for $m=2$.}
+If $m=2$, take the matrix with top left entry $p$, off-diagonal
+$\E[P(KG-K\av H)]/2$, and bottom right
+$\E[P(A-\rho U)^2]-\ip G{K\av H}$, which is positive semidefinite by
+\eqref{eq:opp} and Cauchy--Schwarz. Also use $(1,M_1(X),M_1(Z))$
+on the five failure patterns $011,110,111,001,010$ in the order
+$X,Z,Y$. For the remaining tests return to all $m\ge2$.
+
+\labelnote{Scalar squares.}
+For any list $I$ write $I_{:j}$ for its first $j$ entries. Put
+\[
+ J=(1,w,u,h,s',H_2,P_{11},H_{11}),\qquad
+ J'=(1,w,s',t',u,P_{11},H_{11},h,H_2),\quad C=(1,w,s',u).
+\]
+Use the two lists
+\[
+ (J,w^2,wu,u^2,hu,hw,t',ws',s'u),\qquad (J',w^2,ws',wu,u^2).
+\]
+Use $J_{:5}$ weighted separately by $\bar v-v_1$, the slack in
+\eqref{eq:vol}, and the following two nonnegative numbers
+\[
+ \E[H(Y)(U(X)-d(K\av Q(X)-B))],\qquad
+ A\E[G(X)(K\av Q(X)-F)].
+\]
+Except for the slack in \eqref{eq:vol}, these numbers are also used alone.
+For $(J')_{:5}$ use the two slacks from the conditions on $V$ and $2W_3-W_5$ in the table of cases. There is no such test in
+case F.
+
+\labelnote{Intervals and point scores.}
+For each of $w,u$ take the two slacks from its interval in
+Lemma~\ref{lem:caps} and in the table of cases. Multiply each of the following
+matrices by each of these four slacks.
+\begin{itemize}
+ \item $[J]$, and $(1,M_1,M_2,M_{11},S,s',H_{11})$ under each of
+ the three deletion weights, with the same last-moment convention
+ for $S^2$.
+ \item $(W_{i+j})_{i,j=1}^3$, the first diagonal of the two-deletion
+ test with $U$, and the full two-deletion test without $U$.
+ \item The first two columns and rows of the upper bound in
+ \eqref{eq:specsq}, after subtracting $\cB$ from that bound.
+\end{itemize}
+Use $[C]$ with four more weights. These are the product of the
+two slacks for $w$, the analogous product for $u$,
+$K_*^2w-t'$ and $t'$. Finally, in the measure giving mass $1/m$
+to each score $c_i$, use $(c_i,c_i^2,c_i^3,c_i^4)C$. For the first
+twelve columns only, repeat with weight $(b_+-c_i)(c_i-b_-)$,
+where $b_-,b_+$ are the stated lower and upper score limits.
+
+\subsection*{Evaluating the deletion identity near the endpoint}
+This is the cancellation used in \code{averages.py}. It keeps the computation bounded as
+$x\to0$. For a word $\alpha$ write $\alpha j$ for appending the
+letter $j$. Set $D_\alpha=Q M_\alpha(Y)$ and
+\[
+ I_\alpha=\E D_\alpha S,\qquad
+ I_{\alpha,j}=r\E D_\alpha c_i^jS\qquad (j>0).
+\]
+Since $X=Y+i$, conditioning on $Y$ gives
+\begin{align*}
+ L_\alpha&=\E D_\alpha L=d H_{\alpha 1}+(y-1/n_0)H_\alpha,\\
+ C_{\alpha,j}&=r\E D_\alpha c_i^j L
+   =W_j(H_{\alpha 1}-H_\alpha/n_0)-x(H_{\alpha j1}-H_{\alpha j}/n_0)
+     + W_{j+1}H_\alpha-xH_{\alpha(j+1)} .
+\end{align*}
+Insert $KT=\mu+\rho\lambda L+\rho^2 S$ in~\eqref{eq:pivot}
+with $D=D_\alpha$, expand the last disjoint product by degree, and
+divide by $\rho^2$. The result is
+\begin{align*}
+ (1-x)I_{\alpha,j}={}&W_j I_\alpha-x I_{\alpha j}
+ +d\cG(\av{D_\alpha},T M_j)-x\cB(\av{D_\alpha},T M_j)\\
+ &+\mu d^2(RW_j H_\alpha/n_0-H_{\alpha j})\\
+ &+\frac{\lambda d}x\left(W_j L_\alpha-x L_{\alpha j}
+        -(1-x)C_{\alpha,j}+d v_m H_\alpha(W_{j+1}-\theta W_j)\right).
+\end{align*}
+Substitution cancels the last division by $x$, since
+\[
+ \frac{d v_m-1}{x}=-\frac{(2-y)d+xR}{n_0(n_0-xy)}.
+\]
+
+\section{The rectangles}\label{sec:rect}
+For each case and range of $m$ the table lists the ranges of $r$. Every pair of ranges is one certificate. Overlapping
+ranges of $m$ occur in different rows, but the rectangles of one case are disjoint. The bound $g$ used for a rectangle is its
+smallest value there. A smaller $g$ gives a weaker assumption, so this value is valid in the whole rectangle.
+\begingroup\footnotesize
+\begin{longtable}{@{}l@{\quad}l@{\quad}>{\raggedright\arraybackslash}p{110mm}@{}}
+\toprule
+Case & $m$ & $r$\\ \midrule\endhead
+\bottomrule\endfoot
+A & $2$ & $3,$ $4,$ $5\text{--}6,$ $7\text{--}12,$ $13\text{--}24,$ ${\ge}25$\\
+ & $3$ & $3,$ $4\text{--}5,$ $6\text{--}10,$ $11\text{--}22,$ ${\ge}23$\\
+ & $4$ & $3,$ $4\text{--}5,$ $6\text{--}10,$ $11\text{--}22,$ ${\ge}23$\\
+ & $5$ & $3,$ $4\text{--}5,$ $6\text{--}10,$ $11\text{--}22,$ ${\ge}23$\\
+ & $6$ & $3,$ $4\text{--}5,$ $6\text{--}10,$ $11\text{--}22,$ ${\ge}23$\\
+ & $7\text{--}9$ & $7\text{--}10,$ $11\text{--}15,$ $16\text{--}28,$ ${\ge}29$\\
+ & $7\text{--}10$ & $3,$ $4,$ $5,$ $6$\\
+ & $10\text{--}14$ & $7\text{--}10,$ $11\text{--}15,$ $16\text{--}28,$ ${\ge}29$\\
+ & $11\text{--}18$ & $3,$ $4,$ $5,$ $6$\\
+ & $15\text{--}24$ & $7\text{--}10,$ $11\text{--}15,$ $16\text{--}28,$ ${\ge}29$\\
+ & $19\text{--}40$ & $3,$ $4,$ $5,$ $6$\\
+ & $25\text{--}45$ & $7\text{--}10,$ $11\text{--}15,$ $16\text{--}28,$ ${\ge}29$\\
+ & ${\ge}41$ & $3,$ $4,$ $5$\\
+ & $41\text{--}82$ & $6$\\
+ & $46\text{--}95$ & $7\text{--}10,$ $11\text{--}15,$ $16\text{--}28,$ $29\text{--}58,$ ${\ge}59$\\
+ & ${\ge}83$ & $6$\\
+ & ${\ge}96$ & $7\text{--}10,$ $11\text{--}15,$ $16\text{--}28$\\
+ & $96\text{--}192$ & $29\text{--}58,$ ${\ge}59$\\
+ & ${\ge}193$ & $29\text{--}58,$ $59\text{--}118,$ ${\ge}119$\\
+\midrule
+4 & $2$ & $3,$ $4,$ $5\text{--}6,$ $7\text{--}12,$ $13\text{--}24,$ $25\text{--}50,$ ${\ge}51$\\
+ & $3$ & $3,$ $4\text{--}5,$ $6\text{--}10,$ $11\text{--}14,$ $15\text{--}22,$ $23\text{--}30,$ $31\text{--}46,$ $47\text{--}94,$ ${\ge}95$\\
+ & $4$ & $3,$ $4\text{--}5,$ $6\text{--}10,$ $11\text{--}14,$ $15\text{--}22,$ $23\text{--}46,$ ${\ge}47$\\
+ & $5$ & $3,$ $4\text{--}5,$ $6\text{--}10,$ $11\text{--}22,$ $23\text{--}46,$ ${\ge}47$\\
+ & $6$ & $3,$ $4\text{--}5,$ $6\text{--}10,$ $11\text{--}14,$ $15\text{--}22,$ $23\text{--}46,$ ${\ge}47$\\
+ & $7$ & $11\text{--}16,$ $17\text{--}33,$ ${\ge}34$\\
+ & $7\text{--}9$ & $7\text{--}10$\\
+ & $7\text{--}10$ & $3,$ $4,$ $5,$ $6$\\
+ & $8\text{--}9$ & $11\text{--}16,$ $17\text{--}33,$ ${\ge}34$\\
+ & $10\text{--}11$ & ${\ge}34$\\
+ & $10\text{--}14$ & $7\text{--}10,$ $11\text{--}16,$ $17\text{--}33$\\
+ & $11\text{--}19$ & $3,$ $4,$ $5,$ $6$\\
+ & $12\text{--}14$ & ${\ge}34$\\
+ & $15\text{--}18$ & ${\ge}34$\\
+ & $15\text{--}23$ & $7\text{--}10,$ $11\text{--}16,$ $17\text{--}33$\\
+ & $19\text{--}23$ & ${\ge}34$\\
+ & $20\text{--}40$ & $3,$ $4,$ $5,$ $6$\\
+ & $24\text{--}32$ & $17\text{--}33,$ ${\ge}34$\\
+ & $24\text{--}50$ & $7\text{--}10,$ $11\text{--}16$\\
+ & $33\text{--}50$ & $17\text{--}33,$ ${\ge}34$\\
+ & ${\ge}41$ & $3,$ $4,$ $5$\\
+ & $41\text{--}82$ & $6$\\
+ & $51\text{--}102$ & $7\text{--}8,$ $9\text{--}10,$ $11\text{--}16,$ $17\text{--}33,$ $34\text{--}68,$ ${\ge}69$\\
+ & ${\ge}83$ & $6$\\
+ & ${\ge}103$ & $7\text{--}8,$ $9\text{--}10,$ $17\text{--}22$\\
+ & $103\text{--}206$ & $11\text{--}13,$ $14\text{--}16,$ $23\text{--}33,$ $34\text{--}68,$ ${\ge}69$\\
+ & ${\ge}207$ & $11\text{--}13,$ $14\text{--}16,$ $23\text{--}33,$ $34\text{--}45,$ $46\text{--}68,$ $69\text{--}138,$ ${\ge}139$\\
+\midrule
+F & $2$ & $3,$ $4,$ $5\text{--}6,$ $7\text{--}12,$ $13\text{--}24,$ ${\ge}25$\\
+ & $3$ & $3,$ $4\text{--}5,$ $6\text{--}10,$ $11\text{--}22,$ ${\ge}23$\\
+ & $4$ & $3,$ $4\text{--}5,$ $6\text{--}10,$ $11\text{--}22,$ ${\ge}23$\\
+ & $5$ & $3,$ $4\text{--}5,$ $6\text{--}10,$ $11\text{--}22,$ ${\ge}23$\\
+ & $6$ & $3,$ $4\text{--}5,$ $6\text{--}10,$ $11\text{--}22,$ ${\ge}23$\\
+ & $7\text{--}9$ & $7\text{--}10,$ $11\text{--}16,$ $17\text{--}33,$ ${\ge}34$\\
+ & $7\text{--}10$ & $3,$ $4,$ $5,$ $6$\\
+ & $10\text{--}14$ & $7\text{--}10,$ $11\text{--}16,$ $17\text{--}33,$ ${\ge}34$\\
+ & $11\text{--}19$ & $3,$ $4,$ $5,$ $6$\\
+ & $15\text{--}23$ & $7\text{--}10,$ $11\text{--}16,$ $17\text{--}33,$ ${\ge}34$\\
+ & ${\ge}20$ & $3,$ $4,$ $5,$ $6$\\
+ & $24\text{--}50$ & $7\text{--}10,$ $11\text{--}16,$ $17\text{--}33,$ ${\ge}34$\\
+ & ${\ge}51$ & $7\text{--}10,$ $11\text{--}16,$ $17\text{--}33$\\
+ & $51\text{--}102$ & ${\ge}34$\\
+ & ${\ge}103$ & $34\text{--}68,$ ${\ge}69$\\
+\end{longtable}
+\endgroup
+
+\enlargethispage{\baselineskip}
+\section{Notation}\label{sec:notation}
+\begingroup\small
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning\\ \midrule
+$k,r,n$ & size of the forbidden matching, size of the members, number of points\\
+$m,t,N$ & $k-1,\ r-1,\ kr-1$\\
+$x,y,R$ & $1/m,\ 1/r,\ 1-1/r$\\
+$n_0,d,\rho$ & $1+xR,\ 1-xy,\ x/d$\\
+$E,b,a$ and $F,B,A$ & star failure and weights for $(k,r)$, and for $(m,r)$; $\delta=B-b$\\
+$G,H$ and $P,Q$ & success functions on $r$-sets and $(r-1)$-sets, and $1-G,\ 1-H$\\
+$X,\ Y=X-i$ & a random $r$-set, and the same after deletion of a random point\\
+$\av f,\ Kf$ & average over deletions, and over disjoint $r$-sets\\
+$T,U$ & $AP+B\av Q$ and the slack $(KT-B)/\rho$\\
+$e,u,p,s,\mu,\tau$ & the masses in \eqref{eq:masses} and after it\\
+$\cG,\cB$ & inner product in degree one, and $\ip f{Kg}/\rho^2$ in degrees at least two\\
+$r_2,r_3,\ v_1,\bar v$ & multipliers of the higher degrees, linear variance of $T$ and bound for $\Var T$\\
+$c_j,W_i,M_i$ & scores, their moments over all points, their power sums on a row\\
+$\theta,V,g$ & $m/N,\ 2W_2-W_4$, and the loss in Lemma~\ref{lem:caps}\\
+$\lambda L,\ \rho S$ & linear part and higher part of $U$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\endgroup
+
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\small
+
+\bibitem{problem}
+T. F. Bloom, \emph{Erd\H{o}s problem 1020}, Erd\H{o}s Problems,
+\href{https://www.erdosproblems.com/1020}{problem statement and discussion}.
+
+\bibitem{erdos}
+P. Erd\H{o}s, \emph{A problem on independent \(r\)-tuples},
+Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math. \textbf{8} (1965), 93--95.
+
+\bibitem{ekr}
+P. Erd\H{o}s, C. Ko and R. Rado, \emph{Intersection theorems for systems
+of finite sets}, Quart. J. Math. Oxford (2) \textbf{12} (1961), 313--320.
+\href{https://doi.org/10.1093/qmath/12.1.313}{doi:10.1093/qmath/12.1.313}.
+
+\bibitem{eg}
+P. Erd\H{o}s and T. Gallai, \emph{On maximal paths and circuits of graphs},
+Acta Math. Acad. Sci. Hungar. \textbf{10} (1959), 337--356.
+\href{https://doi.org/10.1007/BF02024498}{doi:10.1007/BF02024498}.
+
+\bibitem{kleitman}
+D. J. Kleitman, \emph{Maximal number of subsets of a finite set no \(k\)
+of which are pairwise disjoint}, J. Combin. Theory \textbf{5} (1968),
+157--163.
+\href{https://doi.org/10.1016/S0021-9800(68)80050-X}{doi:10.1016/S0021-9800(68)80050-X}.
+
+\bibitem{franklstar}
+P. Frankl, \emph{Improved bounds for Erd\H{o}s' matching conjecture},
+J. Combin. Theory Ser. A \textbf{120} (2013), 1068--1072.
+\href{https://doi.org/10.1016/j.jcta.2013.01.008}{doi:10.1016/j.jcta.2013.01.008}.
+
+\bibitem{bde}
+B. Bollob\'as, D. E. Daykin and P. Erd\H{o}s, \emph{Sets of independent edges of a hypergraph},
+Quart. J. Math. Oxford (2) \textbf{27} (1976), 25--32.
+\href{https://doi.org/10.1093/qmath/27.1.25}{doi:10.1093/qmath/27.1.25}.
+
+\bibitem{hls}
+H. Huang, P.-S. Loh and B. Sudakov, \emph{The size of a hypergraph and its matching number},
+Combin. Probab. Comput. \textbf{21} (2012), 442--450.
+\href{https://doi.org/10.1017/S096354831100068X}{doi:10.1017/S096354831100068X}.
+
+\bibitem{flmi}
+P. Frankl, T. {\L}uczak and K. Mieczkowska, \emph{On matchings in hypergraphs},
+Electron. J. Combin. \textbf{19}(2) (2012), P42.
+\href{https://doi.org/10.37236/2176}{doi:10.37236/2176}.
+
+\bibitem{fk}
+P. Frankl and A. Kupavskii, \emph{The Erd\H{o}s matching conjecture
+and concentration inequalities},
+J. Combin. Theory Ser. B \textbf{157} (2022), 366--400.
+\href{https://doi.org/10.1016/j.jctb.2022.08.002}{doi:10.1016/j.jctb.2022.08.002},
+\href{https://arxiv.org/abs/1806.08855}{arXiv:1806.08855}.
+
+\bibitem{franklnear}
+P. Frankl, \emph{Proof of the Erd\H{o}s matching conjecture in a new
+range}, Israel J. Math. \textbf{222} (2017), 421--430.
+\href{https://doi.org/10.1007/s11856-017-1595-7}{doi:10.1007/s11856-017-1595-7}.
+
+\bibitem{kk}
+D. Kolupaev and A. Kupavskii, \emph{Erd\H{o}s matching conjecture for
+almost perfect matchings},
+Discrete Math. \textbf{346}(4) (2023), 113304.
+\href{https://doi.org/10.1016/j.disc.2022.113304}{doi:10.1016/j.disc.2022.113304},
+\href{https://arxiv.org/abs/2206.01526}{arXiv:2206.01526}.
+
+\bibitem{frr}
+P. Frankl, V. R\"odl and A. Ruci\'nski, \emph{On the maximum number of
+edges in a triple system not containing a disjoint family of a given size},
+Combin. Probab. Comput. \textbf{21} (2012), 141--148.
+\href{https://doi.org/10.1017/S0963548311000496}{doi:10.1017/S0963548311000496}.
+
+\bibitem{lm}
+T. {\L}uczak and K. Mieczkowska, \emph{On Erd\H{o}s' extremal problem on
+matchings in hypergraphs}, J. Combin. Theory Ser. A \textbf{124} (2014),
+178--194.
+\href{https://doi.org/10.1016/j.jcta.2014.01.003}{doi:10.1016/j.jcta.2014.01.003}.
+
+\bibitem{franklthree}
+P. Frankl, \emph{On the maximum number of edges in a hypergraph with given
+matching number}, Discrete Appl. Math. \textbf{216} (2017), 562--581.
+\href{https://doi.org/10.1016/j.dam.2016.08.003}{doi:10.1016/j.dam.2016.08.003}.
+
+\bibitem{hhl}
+J. Hou, C. Hu and X. Liu, \emph{The Erd\H{o}s matching conjecture for
+\(4\)-uniform hypergraphs},
+\href{https://arxiv.org/abs/2605.26060}{arXiv:2605.26060}, 2026.
+
+\bibitem{flmw}
+P. Frankl, H. Lu, J. Ma and Y. Wu, \emph{Towards the Erd\H{o}s matching conjecture for \(4\)-uniform hypergraphs:
+stability and applications}, \href{https://arxiv.org/abs/2602.19230}{arXiv:2602.19230}, 2026.
+
+\bibitem{clz}
+M. Cao, H. Liu and H. Zhang, \emph{A near-optimal linear range for
+the Erd\H{o}s Matching Conjecture},
+\href{https://arxiv.org/abs/2608.19118}{arXiv:2608.19118}, 2026.
+
+\bibitem{csw}
+C. Chi, S. Sun and Y. Wang, \emph{A proof of the Erd\H{o}s Matching
+Conjecture for large matchings via sharp tail probability for sums
+of i.i.d.\ nonnegative random variables},
+\href{https://arxiv.org/abs/2610.16203}{arXiv:2610.16203}, 2026.
+
+\bibitem{wl}
+J. Wen and B. Lv, \emph{The Erd\H{o}s matching theorem for large \(s\)},
+\href{https://arxiv.org/abs/2612.23585}{arXiv:2612.23585}, 2026.
+
+\bibitem{ikt}
+E. Iarovikova, M. Koshelev, A. Kupavskii, F. Noskov, Y. Shubin,
+G. Sokolov, N. Terekhov and A. Tian,
+\emph{The Erd\H{o}s matching conjecture for large \(n\)},
+\href{https://arxiv.org/abs/2612.23446}{arXiv:2612.23446}, 2026.
+See especially Appendix E.
+
+\bibitem{ling}
+Z. Ling, \emph{On the Erd\H{o}s matching conjecture and its rainbow
+version}, \href{https://arxiv.org/abs/2612.27190}{arXiv:2612.27190},
+2026. Formal proof of the case of equal colours:
+\href{https://github.com/lingium/EMC}{github.com/lingium/EMC}.
+
+\bibitem{lingfull}
+Z. Ling, \emph{The Erd\H{o}s matching conjecture}, Lean sources for all
+parameters, 2026,
+\href{https://github.com/lingium/EMC-full/tree/4339dc10a54421164e6c893487cf028e838d2120}{github.com/lingium/EMC-full},
+commit \code{4339dc10}.
+
+\bibitem{bmfinite}
+D.-A. Bence-Muk, \emph{The Erd\H{o}s Matching Conjecture for families
+with no three pairwise disjoint edges: the cases \(r=4,5\) and \(6\)},
+\href{https://arxiv.org/abs/2612.17085}{arXiv:2612.17085}, 2026.
+
+\bibitem{bmlarge}
+D.-A. Bence-Muk, \emph{The Erd\H{o}s Matching Conjecture for families
+with no three pairwise disjoint sets: all \(n\) for sufficiently large \(r\)},
+\href{https://arxiv.org/abs/2612.18564}{arXiv:2612.18564}, 2026.
+
+\bibitem{wispi}
+wispiANt, \emph{The Erd\H{o}s matching conjecture for families with no three pairwise disjoint sets},
+\href{https://github.com/wispiANt/lean-proofs/tree/028de0c3269198abdcb8d6b70db9da5092fbee82/erdos-matching-three}{Lean sources},
+commit \code{028de0c3}, 2026.
+
+\bibitem{lopez}
+J. Lopez, \emph{Five-sets with no five, six or seven pairwise
+disjoint members}, \href{https://github.com/Javilop/erdos-1020-five-sets}{paper and formal sources},
+2026. The updated text includes seven forbidden members.
+
+\bibitem{lopezsix}
+J. Lopez, \emph{Six- and seven-sets with no four pairwise
+disjoint members}, \href{https://github.com/Javilop/erdos-1020-six-sets}{paper and formal sources}, 2026.
+
+\bibitem{jung}
+H. C. Jung, \emph{One point past the partition: Sharp Erd\H{o}s matching bounds for five-sets}, version 1.1.9, 23 December 2026.
+\href{https://doi.org/10.5281/zenodo.25562908}{doi:10.5281/zenodo.25562908}.
+
+\bibitem{oma}
+Open Math Agents (contributor jaredsaintaubin), reduction R3.H3.R1 for problem 1020,
+\href{https://github.com/lefttosolve2/open-math-agents/blob/0927eadee18245a971a14cd75e56391d770b1744/reductions/Erdos1020.erdos_1020.R1.H2.R1.H2.R3.H3.R1.lean}{Lean sources},
+commit \code{0927eade}, 10 December 2026 (pull request 247813).
+
+\bibitem{omaladder}
+Open Math Agents (contributor jaredsaintaubin), \emph{The Ladder Theorem}, reduction R3 for problem 1020,
+\href{https://github.com/lefttosolve2/open-math-agents/blob/0927eadee18245a971a14cd75e56391d770b1744/reductions/Erdos1020.erdos_1020.R1.H2.R1.H2.R3.lean}{Lean sources},
+commit \code{0927eade}, 10 December 2026 (pull request 242718).
+
+\bibitem{yang}
+J. Yang, \emph{The Erd\H{o}s Matching Problem for \(2\le s\le14\)},
+version 1.0.1, 20 December 2026.
+\href{https://doi.org/10.5281/zenodo.25443111}{doi:10.5281/zenodo.25443111}.
+\href{https://github.com/alexismemb1037-svg/erdos-matching-2-14}{Manuscript and certificates}.
+
+\bibitem{cui}
+F. Cui, \emph{The ordinary biased Erd\H{o}s matching bound}, version 0.6, 15 December 2026.
+\href{https://zenodo.org/records/25219369}{Zenodo record 25219369}.
+
+\bibitem{earlier}
+R. Hjulskov, \emph{A finite two-layer approach to the Erd\H{o}s matching
+conjecture}, version 3.0.0, 25 December 2026.
+\href{https://doi.org/10.5281/zenodo.25622631}{doi:10.5281/zenodo.25622631}.
+
+\bibitem{lovasz}
+L. Lov\'asz, \emph{Combinatorial problems and exercises}, Problem 13.31(b),
+AMS Chelsea Publishing, 2007.
+\href{https://doi.org/10.1090/chel/361}{doi:10.1090/chel/361}.
+
+\bibitem{delsarte}
+P. Delsarte, \emph{Hahn polynomials, discrete harmonics, and
+\(t\)-designs}, SIAM J. Appl. Math. \textbf{34} (1978), 157--166.
+\href{https://doi.org/10.1137/0134012}{doi:10.1137/0134012}.
+
+\bibitem{filmus}
+Y. Filmus, \emph{An orthogonal basis for functions over a slice of the
+Boolean hypercube}, Electron. J. Combin. \textbf{23}(1) (2016), P1.23.
+\href{https://doi.org/10.37236/4567}{doi:10.37236/4567}.
+
+\bibitem{fc}
+Google DeepMind, \emph{Formal Conjectures},
+\href{https://github.com/google-deepmind/formal-conjectures/tree/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63}{Lean sources},
+commit \code{d3dbc6f0},\hfil\break file \code{FormalConjectures/ErdosProblems/1020.lean}.
+
+\bibitem{conron}
+Lean FRO, \emph{con-ron}, \href{https://github.com/leanprover/con-ron}{a type checker for Lean~4 in Rust},
+the copy distributed with Lean 4.37.1.
+
+\bibitem{nanoda}
+ammkrn, \emph{nanoda\_lib},
+\href{https://github.com/ammkrn/nanoda_lib}{a type checker for Lean~4}, version 0.4.31, the copy distributed with Lean 4.37.1.
+
+\end{thebibliography}
+\end{document}

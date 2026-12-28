@@ -1,5 +1,7 @@
 # Contents of the review materials
 
+> **This page is about v3.0.0 and its earlier versions, not about the current proof.** The recommended proof is v4.0.0. Start with the [README](../../README.md). Use the commands on this page in a clone of the [tag v3.0.0](https://github.com/rasmushjulskov/erdos-matching-conjecture/tree/v3.0.0).
+
 The [repository README](../../README.md) records the current scope. The proof is computer-assisted, and no human has refereed it.
 
 - Read the [paper](FiniteMatching.pdf) with the [two-page guide](../../ReviewGuide.pdf) and the [concordance](../../THEOREMS.md).

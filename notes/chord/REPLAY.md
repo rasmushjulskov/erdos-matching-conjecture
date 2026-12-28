@@ -1,5 +1,7 @@
 # Supplementary arithmetic checks
 
+> **This page is about v3.0.0 and its earlier versions, not about the current proof.** The recommended proof is v4.0.0. Start with the [README](../../README.md). Use the commands on this page in a clone of the [tag v3.0.0](https://github.com/rasmushjulskov/erdos-matching-conjecture/tree/v3.0.0).
+
 The [main reproduction path](../../VERIFYING.md) runs the Lean verifier directly. These checks cover separate parts of the [paper](FiniteMatching.pdf). They are useful for inspecting the arithmetic and comparing it with the moment formulas. Run the commands from the repository root with Python assertions enabled.
 
 ## Source-only checks

@@ -1,5 +1,7 @@
 # A finite two-layer approach to the Erdős matching conjecture
 
+> **This page is about v3.0.0 and its earlier versions, not about the current proof.** The recommended proof is v4.0.0. Start with the [README](../../README.md). Use the commands on this page in a clone of the [tag v3.0.0](https://github.com/rasmushjulskov/erdos-matching-conjecture/tree/v3.0.0).
+
 The [paper](FiniteMatching.pdf) presents a computer-assisted proof. No human has refereed it. Start with the [review guide](../../REVIEW.md) or go directly to the [theorem index](../../THEOREMS.md).
 
 ## Statement
