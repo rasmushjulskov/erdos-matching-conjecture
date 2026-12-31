@@ -36,9 +36,9 @@ Lean's kernel recomputes all 229 certificates. The proof has no `sorry` and no `
 
 The [checking program of the Palomar registry](https://github.com/PalomarRegistry/PalomarSubmission/tree/e6254aed82dfc3bace3b4a7109c2c29a1cca56e8) also passed, in our own run in a Linux virtual machine. It built `Solution.lean`, compared its statement with `Challenge.lean` and checked the axioms, and Lean's kernel and con-ron both checked `Erdos1020.erdos_1020` (36,385 declarations in con-ron), without an error. This took 150 minutes. The run does not cover `Equality.lean`. It is not a verdict of the registry: we used one ARM processor, and the registry uses 16 x86-64 processors and does not accept a machine like ours.
 
-Another checker, NanoDa, has given no verdict. It was stopped at our memory limit of 12 GB in an earlier trial on the Mac, before the package had its present form, and at the registry's time limit of 30 minutes in the Linux run, where its result is only advisory.
+A third checker, NanoDa, accepted `Erdos1020.erdos_1020` in the [Palomar registry's own run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/52281578986) on 28 December 2026, after v4.0.0 was published. It had run out of time or memory in our earlier runs. It has not checked `Equality.lean`. The registry's review is still pending.
 
-The successful checks used an earlier state of the package with the same Lean files. Only its notice, README, `formalization.yaml` and the script `ci/check.sh` have changed since.
+The other checks above used an earlier state of the package with the same Lean files. Only its notice, README, `formalization.yaml` and the script `ci/check.sh` have changed since.
 
 Lean does not check that the paper explains the proof well, or that it credits earlier work correctly.
 
